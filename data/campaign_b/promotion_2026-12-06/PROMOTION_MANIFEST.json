@@ -1,0 +1,50 @@
+{
+  "promoted_at": "2026-12-06T18:36:40+01:00",
+  "scope": "Campaign B, Re=1000, N=728, n=2 and n=8 ext1 continuations",
+  "procedure": "dedicated promotion; --apply was never used on the tagged case ids",
+  "originals": "unchanged (NPZ, result, provenance, manifest row, A-005 negative audit)",
+  "manifest_snapshot_pre": "manifest_campaign_b_pre_promotion.csv",
+  "manifest_snapshot_pre_sha256": "1afb9d76e60c02e900319f61261a9d43490e6af530d5e21a83ee3a224fa05dc5",
+  "cases": [
+    {
+      "tag": "se_n2p0_Re1000_N728_diffusive_ext1",
+      "parent": "se_n2p0_Re1000_N728_diffusive",
+      "sha256": "1b344b3da712957c265a6b8664a7a689e046d29083cdd240391e66d35581c573",
+      "R_u_max": 6.149366200230305e-09,
+      "R_u_last": 4.2092303102278315e-09,
+      "dU_max_last": 1.2939124034369587e-10,
+      "iters": 3916800,
+      "wall_s": 20723.0
+    },
+    {
+      "tag": "se_n8p0_Re1000_N728_diffusive_ext1",
+      "parent": "se_n8p0_Re1000_N728_diffusive",
+      "sha256": "b270a1e8cd5dd610df9fec7833d77970f7b3c2b98f8104c2550edf199ea82635",
+      "R_u_max": 6.836005965529598e-09,
+      "R_u_last": 6.836005965529598e-09,
+      "dU_max_last": 1.8315484415568073e-10,
+      "iters": 3292700,
+      "wall_s": 23759.0
+    }
+  ],
+  "evidence": {
+    "audit_ext1_se_n2p0_Re1000_N728_diffusive.json": "763758d7f37f6efa6f84587e9527b84158292c9812e70578a78077f8c4a294f4",
+    "audit_ext1_se_n8p0_Re1000_N728_diffusive.json": "87bbb48f5cec23a0617f75a488aa5f1d2d0cd78c82676a97adbaf4882ff8c08d",
+    "dumax_ext1.log": "c3766003a00d2f0a50071b40d0bf3316825893350d58b53058b9e2f69d12dff1",
+    "dumax_ext1_report.json": "c9b3dc136e9988d690015d57155a3d24faae598886aab4604a518d9a7e286da6",
+    "ext1_integrity_and_audits.json": "aa088bcaefac4efa19868dbd04c48bc5e1560fb0c1d5375500a5d9e7b2716e00",
+    "gate_ext1_reports.json": "861df59acfcff8dc59e259440cbc3f663a13e4ca345a9973b85c8b2eb5331ab7",
+    "manifest_campaign_b_post_promotion.csv": "61599b950462e718edb688b729ea852a500ae9b517a166711f62fe1c39b48be7",
+    "manifest_campaign_b_pre_promotion.csv": "1afb9d76e60c02e900319f61261a9d43490e6af530d5e21a83ee3a224fa05dc5",
+    "promotion_check_ext1.log": "ed7ef96399323354728e47ae6e8226a75da0d4b805d08d48a986e20bdc1930b8",
+    "provenance_fields.csv": "0480822aa638b34caddbc015e39e294f6be41281b055df3c344d3a29c3b71e05",
+    "provenance_items.csv": "132ae58d247ab77676420ff46f0f90acb8ea9097a5c96f73d5547e107b933239",
+    "PROVENANCE_MATRIX.md": "5605292cddad4bb28b9e0fc20f23cb1a60db4759f5664475762ee11eb0f5b05e",
+    "result_se_n2p0_Re1000_N728_diffusive_ext1.json": "82111b6badb2deb1d04073cc276f051f61670fa0e427822b94e4ce0e44a399ec",
+    "result_se_n8p0_Re1000_N728_diffusive_ext1.json": "cb52a4d5621c78f679a2d6305a4c1d832374544191b66204ef4b165751dc262c",
+    "se_n2p0_Re1000_N728_diffusive_ext1.robust_provenance.json": "14967d28d43c60215ff15f038715a275f57b35c47fe377dbb389221f50669ca5",
+    "se_n2p0_Re1000_N728_diffusive_ext1_history.json": "bb0648b2b28368425afcd915c1484edc31e50dae45fc071688ac0b123ca32204",
+    "se_n8p0_Re1000_N728_diffusive_ext1.robust_provenance.json": "9ae4bef3303a308ac72af51055ca3334204db3e6af36ec5e8931663c81a259eb",
+    "se_n8p0_Re1000_N728_diffusive_ext1_history.json": "29eb3e1ede6782bcb7eccc40cde575be6219129ea935fcb41cb4d083cc6e71bb"
+  }
+}

@@ -32,16 +32,15 @@ C_DIR = ROOT / "05_dataset" / "data_regularized_lid"
 OUT_DATA = PKG / "data" / "campaign_c"
 OUT_FIG = PKG / "figures" / "campaign_c"
 
+# Restricted on 2026-12-04 to the five independently accepted C fields.
+# The N=1024 cases were stopped (too slow for the revision deadline) and are
+# archived as provenance only.
 C_CASES = (
     (4.0, 1000.0, 0.05, 256),
     (4.0, 1000.0, 0.05, 512),
-    (4.0, 1000.0, 0.05, 1024),
     (4.0, 1000.0, 0.025, 512),
-    (4.0, 1000.0, 0.025, 1024),
     (2.0, 1000.0, 0.05, 512),
-    (2.0, 1000.0, 0.05, 1024),
     (8.0, 1000.0, 0.05, 512),
-    (8.0, 1000.0, 0.05, 1024),
 )
 FOCUS_DELTA = 0.05
 FOCUS_R0 = 0.0625
@@ -166,8 +165,12 @@ def uniform_comparison() -> list[dict]:
     for n, re in CB.B_CASES:
         if re != 1000.0:
             continue
-        p = CB.find_b_field(n, re)
-        f = CB.make_field(p, "diffusive_N1024", "uniform_campaign_B")
+        try:
+            p = CB.find_b_field(n, re)
+        except FileNotFoundError:
+            continue
+        f = CB.make_field(p, f"diffusive_N{CB.CASE_N[(round(n, 9), round(re, 9))]}",
+                          "uniform_campaign_B")
         out.append({
             "n": n, "Re": re, "N": f["N"], "scheme": "uniform_lid",
             "source": f["rel"], "D_full": full_dissipation(f),

@@ -42,7 +42,7 @@
 
 \maketitle
 
-\noindent\textbf{Content.} This document contains supporting fluid-physics material: solver verification, dataset consistency checks, observable definitions, the reference-field atlas, wall-curvature diagnostics, the additive wall/core budget, common-support LBM/FEM dissipation, fixed junction-disk radii and descriptive logarithmic junction fits, junction and energy conventions, moving-wall geometry, campaign inventories, fit and crossing diagnostics up to $N=512$, corner-eddy analysis, the targeted projected-lid control, detailed tables moved from the main article, and a production-family diffusive-scaling check with a fixed-physical-wall-support diagnostic. Sections, figures and tables carry an S prefix; key supporting items are cited from the main article, and every item is cited within this supplement.
+\noindent\textbf{Content.} This document contains supporting fluid-physics material: solver verification, dataset consistency checks, observable definitions, the reference-field atlas, wall-curvature diagnostics, the additive wall/core budget, common-support LBM/FEM dissipation, fixed junction-disk radii and descriptive logarithmic junction fits, junction and energy conventions, moving-wall geometry, campaign inventories, fit and crossing diagnostics up to $N=512$, corner-eddy analysis, the targeted projected-lid control, detailed tables moved from the main article, and a production-family diffusive-scaling check with a fixed-physical-wall-support diagnostic\color{revblue}, and a temporal convergence certificate for the two $Re=1000$, $N=728$ continuations\color{black}. Sections, figures and tables carry an S prefix; key supporting items are cited from the main article, and every item is cited within this supplement.
 
 \noindent\textbf{Additional supporting items.} The analytical circle and geometry-only curvature metrics are given in Table~\ref{tab:circle} and Table~\ref{tab:curvgeom}, with the corresponding correlations in Table~\ref{tab:currcorr} and the enlarged wall-band panels in Figure~\ref{fig:nearwall_large}. The extended core/wall comparison is shown in Figure~\ref{fig:corewall}, and the finite-element mesh ladder in Table~\ref{tab:femmesh}. Moving-wall arclengths and campaign counts are reported in Table~\ref{tab:lmov} and Table~\ref{tab:inventory}. Fit-window, crossing and matched-field diagnostics are collected in Table~\ref{tab:fit_sens}, Table~\ref{tab:fit_fine}, Table~\ref{tab:crossingdiag}, Table~\ref{tab:fit_moved}, Table~\ref{tab:crossing_moved} and Table~\ref{tab:kinetic_moved}; directly integrated finite-element dissipation is given in Table~\ref{tab:fem_moved}. The $Re=400$ velocity comparison is shown in Figure~\ref{fig:lbmfem400}, the projected-lid dissipation density in Figure~\ref{fig:projtarget}, and the resolution sensitivity of near-wall diagnostics in Figure~\ref{fig:wallrefine}.
 
@@ -86,8 +86,12 @@ $\mathbf{u}_{\mathrm{lid}}=U_{\mathrm{lid}}(m_y,-m_x)$ on the interpolated
 boundary nodes. Steady state is declared when the maximum over the fluid
 nodes of the change of the streamwise velocity, measured at every 100th
 iteration, satisfies
-$\mathrm{d}u_{\max}<10^{-8}$, the check becoming active only after 500
-iterations. No iteration cap is applied to any run: convergence is the only
+$\mathrm{d}u_{\max}\color{revblue}\equiv\max_{\mathrm{fluid}}|u_x(k)-u_x(k-100)|\color{black}<10^{-8}$, the check becoming active only after 500
+iterations.\color{revblue}\ This is the historical production diagnostic; the
+vector-valued variant
+$\max_{\mathrm{fluid}}|\mathbf{u}(k)-\mathbf{u}(k-100)|_2$ was evaluated only
+for the two $Re=1000$, $N=728$ continuation fields certified in
+Sec.~\ref{sec:temporal}.\color{black}\ No iteration cap is applied to any run: convergence is the only
 stopping criterion, and \color{revred}every \color{revblue}each\color{black} \color{revred}archived \color{revblue}converged\color{black} field therefore \color{revred}stores \color{revblue}carries\color{black} its own
 iteration count \color{revred}together \color{revblue}and\color{black} \color{revred}with \color{revblue}stopping residual. Across\color{black} the \color{revred}residual \color{revblue}retained\color{black} \color{revred}at \color{revblue}final\color{black} \color{revred}which \color{revblue}fields\color{black} \color{revred}it \color{revblue}listed\color{black} \color{revred}stopped. \color{revblue}in\color{black} \color{revred}Auditing \color{revblue}Sec.~S11,\color{black} \color{revred}the \color{revblue}each indexed by\color{black}
 \color{revred}archived \color{revblue}its\color{black} \color{revred}fields \color{revblue}exponent,\color{black} \color{revred}(772 \color{revblue}Reynolds\color{black} \color{revred}files \color{revblue}number,\color{black} \color{revred}covering \color{revblue}resolution\color{black} \color{revred}376 \color{revblue}and\color{black} \color{revred}distinct \color{revblue}lid law, every stopping residual\color{black}
@@ -1884,6 +1888,71 @@ certification.\color{black}
 \tabbox{\input{dcore_fixed_wall_table}}
 \end{table}
 \noindent{\small\textit{Alt text:} Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This diagnostic separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}\par
+
+\color{revblue}
+\section{Temporal convergence certificate for the $Re=1000$, $N=728$ continuations}
+\label{sec:temporal}
+
+The two Campaign-B fields at $Re=1000$ and $N=728$ ($n=2$ and $n=8$) were
+continued from their archived states ($3\,766\,800$ and $3\,142\,700$
+iterations, respectively) for up to $150\,000$ additional steps. No
+iteration cap was applied: each continuation stopped only when the robust
+criterion was met, and the recorded stopping reason is
+\texttt{threshold\_streak\_reached} in both cases. The parent fields and
+their negative audit are preserved unchanged; the continuations carry
+separate identifiers (\texttt{\_ext1}), and only these continuation fields
+are considered here.
+
+Convergence is measured by the normalized velocity residual
+\begin{equation}
+R_u(k)=\frac{\lVert\mathbf{u}(k)-\mathbf{u}(k-100)\rVert_2}
+{U_{\mathrm{lid}}\sqrt{N_f}},
+\end{equation}
+where the norm runs over the $N_f$ fluid nodes and $k$ is the iteration
+index. The criterion is $R_u<10^{-8}$ on ten consecutive $100$-step windows,
+with the streak reset by any failing window. An independent, read-only
+re-evolution of ten consecutive $100$-step windows from each saved field,
+which never modifies the saved array, gives
+$R_{u,\max}=6.149\times10^{-9}$ for $n=2$ and
+$R_{u,\max}=6.836\times10^{-9}$ for $n=8$ (Table~\ref{tab:temporal}). The
+final windows are $4.209\times10^{-9}$ and $6.836\times10^{-9}$,
+respectively; for $n=8$ the last window is also the maximum, so the
+certificate does not rest on a favourable trough.
+
+The full window histories ($1500$ windows per continuation) show a decaying
+envelope rather than a single lucky window. They start above the threshold
+at $1.0212\times10^{-8}$ ($n=2$) and $1.0564\times10^{-8}$ ($n=8$), and the
+final runs of consecutive passing windows extend over $1453$ and $1338$
+windows, respectively; the window immediately preceding each run is above
+$10^{-8}$. The historical scalar $\mathrm{d}u_{\max}$ was also recomputed on
+the same ten windows with the production definition, and remains far below
+the threshold ($8.74\times10^{-11}$ and $1.31\times10^{-10}$); the
+vector-valued variant differs from it by at most $7\times10^{-12}$ in
+absolute value. Density positivity is a complementary diagnostic and is not
+used as an acceptance criterion.
+
+\begin{table}[H]
+\centering
+\caption{Temporal convergence certificate for the two Campaign-B
+$Re=1000$, $N=728$ continuations. $R_{u,\max}$ and
+$R_{u,\mathrm{last}}$ are the independent ten-window audit values;
+$\mathrm{d}u_{\max}$ is the historical scalar streamwise diagnostic and the
+vector column is the complementary vector-valued variant; the streak is the
+number of consecutive trailing $100$-step windows with $R_u<10^{-8}$ at the
+end of the continuation.}
+\label{tab:temporal}
+\tabbox{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & $n$ & Iterations & $R_{u,\max}$ & $R_{u,\mathrm{last}}$ &
+$\mathrm{d}u_{\max}$ (scalar) & $\mathrm{d}u_{\max}$ (vector) & Streak \\
+\midrule
+Campaign B & 2 & $3\,916\,800$ & $6.149\times10^{-9}$ & $4.209\times10^{-9}$ & $8.743\times10^{-11}$ & $8.744\times10^{-11}$ & 1453 \\
+Campaign B & 8 & $3\,292\,700$ & $6.836\times10^{-9}$ & $6.836\times10^{-9}$ & $1.313\times10^{-10}$ & $1.316\times10^{-10}$ & 1338 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\noindent{\small\textit{Alt text:} Temporal convergence certificate for the two Campaign-B $Re=1000$, $N=728$ continuations, listing the independent ten-window normalized velocity residual, the historical streamwise and vector-valued $dU_{\max}$ diagnostics, and the trailing passing streak; both fields satisfy $R_u<10^{-8}$ on ten consecutive windows and the streamwise diagnostic stays far below $10^{-8}$.}\par
+\color{black}
 
 \section*{Data availability}
 The post-processed data, analysis scripts, regenerated figures, result tables,

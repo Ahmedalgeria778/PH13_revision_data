@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Campagne B -- N=1024 fixed-support and junction diagnostics.
+"""Campagne B -- high-resolution fixed-support and junction diagnostics.
 
-Answers: do the N=128..512 trends survive at N=1024?
-  * fixed physical support D_delta,r0 for each new N=1024 field,
-  * paired 512 -> 1024 changes with explicit scheme tags,
-  * paired geometry differences Delta_2,4 and Delta_4,8 at N=1024,
+Answers: do the N=128..512 trends survive at N=728?
+  * fixed physical support D_delta,r0 for each new high-resolution field,
+  * paired 512 -> 728 changes with explicit scheme tags,
+  * paired geometry difference Delta_2,8 with the resolution of each member
+    recorded (both at N=728; the Re=1000 comparison is two geometries, see the
+    B_CASES note: n=4, Re=1000 is archived as protocol-invalid),
   * junction annuli D_j(r,2r) against ln r and r|S|.
 
-The N=1024 fields are produced by 05_dataset/generate_campaign_b_cases.py.
+Fields are produced by 05_dataset/generate_campaign_b_cases.py.
 No frozen directory is written.  Archived N=512 fields are read-only.
 """
 from __future__ import annotations
 
 import csv
+import json
 import math
 import sys
 import time
@@ -29,12 +32,37 @@ import campaign_a_fixed_support as CA  # noqa: E402
 ROOT = CA.ROOT
 PKG = CA.PKG
 DATA_ROOT = ROOT / "05_dataset"
-B_DIR = DATA_ROOT / "data_diffusive_N1024"
 OUT_DATA = PKG / "data" / "campaign_b"
 OUT_FIG = PKG / "figures" / "campaign_b"
+MANIFEST_B = DATA_ROOT / "data_diffusive_N728" / "manifest_campaign_b.csv"
 
-B_CASES = ((2.0, 1000.0), (4.0, 1000.0), (8.0, 1000.0), (4.0, 100.0))
-N_TARGET = 1024
+# Resolution fallback (2026-12-04).  The original plan kept the single n=4,
+# Re=1000 reference at N=1024.  That run was launched with an invalid
+# pre-relaxation cap (--pre-max-iter 50000, below the driver's CONV_MIN_ITER
+# = 120000), so pre_converged could never be True; it was stopped and archived
+# under 05_dataset/data_diffusive_N1024/_aborted_protocol_prefail/.  Its final
+# residual was still ~2e-3 after 1.375M iterations (~105 h), so a clean N=1024
+# restart could not converge under the two-phase protocol before 14 December.
+# Reduced Re=1000 set (2026-12-05).  n=4, Re=1000 could not satisfy the locked
+# two-phase protocol: pre-relaxation hit its 300000-step cap with
+# pre_converged=False, so the field can never pass the acceptance gate.  It was
+# stopped and archived under
+#   05_dataset/data_diffusive_N728/_archived_n4p0_Re1000_pre_cap_2026-12-05/
+# with tag "protocol_invalid_pre_cap".  That is a protocol non-compliance, NOT a
+# physical negative result, and it enters no contrast.  The Re=1000 geometry
+# comparison is therefore the two geometries n=2 and n=8 at N=728 (a two-point
+# comparison, not three); n=4 is retained only at Re=100 (N=728).  The N=1024
+# reference is retained as provenance only and is not used in any B contrast.
+B_CASES = ((2.0, 1000.0), (8.0, 1000.0), (4.0, 100.0))
+CASE_N = {(2.0, 1000.0): 728, (8.0, 1000.0): 728, (4.0, 100.0): 728}
+# Geometry pair available at Re=1000 with the reduced set (4.0 is absent).
+RE1000_PAIRS = ((2.0, 8.0),)
+N_VALUES = tuple(sorted(set(CASE_N.values())))
+
+
+def field_dir(N: int) -> Path:
+    return DATA_ROOT / ("data_diffusive_N1024" if N == 1024
+                        else f"data_diffusive_N{N}")
 PREFERRED_512 = (
     "data_convHR", "data_corner", "data_convHR_extB", "data_conv256",
     "data_convHR_ext", "data_all190", "data", "data_re_ext",
@@ -78,13 +106,61 @@ def make_field(path: Path, scheme: str, tag: str) -> dict:
     return field
 
 
+def _manifest_accepted(row: dict) -> bool | None:
+    """Return the manifest ``accepted`` flag, or None when the column is blank.
+
+    Older accepted cases (e.g. n=4, Re=100) predate this column and leave it
+    empty; their acceptance is recorded in the case provenance instead.
+    """
+    value = str(row.get("accepted", "")).strip().lower()
+    if value == "":
+        return None
+    return value in ("true", "1", "yes")
+
+
 def find_b_field(n: float, re: float) -> Path:
-    name = (f"se_n{n_token(n)}_Re{int(round(re))}_N{N_TARGET}"
-            f"_diffusive.npz")
-    path = B_DIR / name
-    if not path.exists():
-        raise FileNotFoundError(f"Campagne B final field missing: {path}")
-    return path
+    """Return the manifest-accepted N=728 field for ``(n, Re)``.
+
+    The archived initial fields stay on disk and in the manifest with
+    ``accepted=False``/blank because their audit was negative; the verified
+    ``_ext1`` continuations carry ``status="accepted"`` in their provenance.
+    Acceptance is therefore read from each case's canonical provenance, and an
+    explicit ``accepted=False`` in the manifest vetoes the case.  Selection
+    never reconstructs a filename, so the original and continuation
+    identifiers are not conflated.
+    """
+    N = CASE_N[(round(n, 9), round(re, 9))]
+    matches = []
+    with MANIFEST_B.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if int(row["N"]) != N:
+                continue
+            if abs(float(row["n"]) - n) > 1e-9:
+                continue
+            if abs(float(row["Re"]) - re) > 1e-9:
+                continue
+            if _manifest_accepted(row) is False:
+                continue
+            path = field_dir(N) / f"{row['case']}.npz"
+            prov = field_dir(N) / f"{row['case']}.robust_provenance.json"
+            if not path.exists() or not prov.exists():
+                continue
+            try:
+                status = json.loads(prov.read_text(encoding="utf-8")).get("status")
+            except (OSError, ValueError):
+                continue
+            if status != "accepted":
+                continue
+            matches.append((row["case"], path))
+    if not matches:
+        raise FileNotFoundError(
+            f"No accepted Campaign-B field for n={n:g}, Re={re:g}, "
+            f"N={N} in {MANIFEST_B}")
+    if len(matches) > 1:
+        raise RuntimeError(
+            "Ambiguous accepted Campaign-B fields for "
+            f"n={n:g}, Re={re:g}: {[case for case, _ in matches]}")
+    return matches[0][1]
 
 
 def find_512_field(n: float, re: float, want_diffusive: bool = False) -> Path | None:
@@ -98,7 +174,8 @@ def find_512_field(n: float, re: float, want_diffusive: bool = False) -> Path | 
     for folder in DATA_ROOT.iterdir():
         if not folder.is_dir() or folder.name.startswith("_"):
             continue
-        if folder.name in ("data_diffusive_N1024", "data_regularized_lid"):
+        if folder.name.startswith("data_diffusive_N") or folder.name in (
+                "data_regularized_lid",):
             continue
         for p in folder.glob(f"*n{nt}_Re{reint}_N512.npz"):
             if "_ckpt" in p.name:
@@ -205,19 +282,23 @@ def geometry_pairs(rows_b: list[dict], paired_a_path: Path) -> list[dict]:
     out = []
     for key, by_n in by_case.items():
         frac, r0 = key
-        for ni, nj in ((2.0, 4.0), (4.0, 8.0), (2.0, 8.0)):
+        for ni, nj in RE1000_PAIRS:
             if ni not in by_n or nj not in by_n:
                 continue
             di, dj = by_n[ni], by_n[nj]
+            Ni = CASE_N[(ni, 1000.0)]
+            Nj = CASE_N[(nj, 1000.0)]
             s512 = signs_512.get((frac, r0, ni, nj), "n/a")
-            s1024 = "+" if di > dj else ("-" if di < dj else "0")
+            s_hi = "+" if di > dj else ("-" if di < dj else "0")
             out.append({
-                "Re": 1000.0, "N": N_TARGET, "delta_fraction": frac,
+                "Re": 1000.0, "N_i": Ni, "N_j": Nj,
+                "mixed_resolution": int(Ni != Nj),
+                "delta_fraction": frac,
                 "delta": CA.L_C_DEFAULT * frac, "r0": r0,
                 "n_i": ni, "n_j": nj, "D_i": di, "D_j": dj,
                 "delta_D": di - dj, "ratio": di / dj if dj else float("nan"),
-                "sign_1024": s1024, "sign_512": s512,
-                "sign_stable": int(s512 == s1024),
+                "sign_highres": s_hi, "sign_512": s512,
+                "sign_stable": int(s512 == s_hi),
             })
     out.sort(key=lambda r: (r["delta_fraction"], r["r0"], r["n_i"], r["n_j"]))
     return out
@@ -231,19 +312,21 @@ def minimum_stability(rows_b: list[dict], res_pairs: list[dict]) -> list[dict]:
     grouped = defaultdict(dict)
     for r in rows_b:
         key = (r["Re"], r["delta_fraction"], r["r0"])
-        grouped[key][round(r["n"], 9)] = r["D_core"]
+        grouped[key][round(r["n"], 9)] = (int(r["N"]), r["D_core"])
     out = []
     for key, by_n in grouped.items():
         if len(by_n) < 2:
             continue
         re, frac, r0 = key
-        ordered = sorted(by_n.items(), key=lambda t: t[1])
-        (n1, d1), (n2, d2) = ordered[:2]
+        ordered = sorted(by_n.items(), key=lambda t: t[1][1])
+        (n1, (N1, d1)), (n2, (N2, d2)) = ordered[:2]
         u = max([abs(v) for k in ((re, n1, frac, r0), (re, n2, frac, r0))
                  for v in spread.get(k, [0.0])] or [0.0])
         gap = d2 - d1
         out.append({
-            "Re": re, "N": N_TARGET, "delta_fraction": frac, "r0": r0,
+            "Re": re, "N_min": N1, "N_runner_up": N2,
+            "mixed_resolution": int(N1 != N2),
+            "delta_fraction": frac, "r0": r0,
             "n_min": n1, "D_min": d1, "n_runner_up": n2, "D_runner_up": d2,
             "gap_abs": gap, "gap_rel": gap / d1 if d1 else float("nan"),
             "max_rel_resolution_change": u,
@@ -259,16 +342,17 @@ def make_figures(rows_b, geo, annuli) -> None:
     import matplotlib.pyplot as plt
 
     OUT_FIG.mkdir(parents=True, exist_ok=True)
-    markers = {2.0: "o", 4.0: "s", 8.0: "^"}
+    markers = {2.0: "o", 8.0: "^"}
 
     fig, ax = plt.subplots(figsize=(5.0, 3.4))
-    for n in (2.0, 4.0, 8.0):
+    for n in (2.0, 8.0):
         vals = [r for r in rows_b if (r["Re"] == 1000.0 and r["n"] == n
                 and r["delta_fraction"] == 0.05 and r["r0"] == 0.0625)]
         if vals:
             ax.plot([r["N"] for r in vals], [r["D_core"] for r in vals],
                     marker=markers[n], ls="-", color="0.2", label=f"n={n:g}")
-    ax.set_xscale("log", base=2)
+    ax.set_xticks([512, 728])
+    ax.set_xlim(480, 780)
     ax.set_xlabel("N")
     ax.set_ylabel(r"$D_{\mathrm{core}}$")
     ax.legend(frameon=False, fontsize=8)
@@ -278,9 +362,7 @@ def make_figures(rows_b, geo, annuli) -> None:
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(5.0, 3.4))
-    for (ni, nj), mk, ls in (((2.0, 4.0), "o", "-"),
-                             ((4.0, 8.0), "s", "--"),
-                             ((2.0, 8.0), "^", "-.")):
+    for (ni, nj), mk, ls in (((2.0, 8.0), "^", "-"),):
         vals = [r for r in geo if r["n_i"] == ni and r["n_j"] == nj
                 and r["delta_fraction"] == 0.05]
         vals.sort(key=lambda r: r["r0"])
@@ -299,15 +381,18 @@ def make_figures(rows_b, geo, annuli) -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.4))
     for ax, key, ylab in zip(axes, ("D_annulus", "mean_r_S"),
-                             (r"$D_j(r,2r)$", r"$r|\mathbf S|$")):
-        for n, mk in ((2.0, "o"), (4.0, "s"), (8.0, "^")):
-            vals = [a for a in annuli if a["N"] == N_TARGET
+                             (r"$D_j(r,2r)$", r"$r|\mathbf{S}|$")):
+        for n, mk in ((2.0, "o"), (8.0, "^")):
+            N = CASE_N[(n, 1000.0)]
+            vals = [a for a in annuli if a["N"] == N
                     and a["Re"] == 1000.0 and a["n"] == n
                     and a["junction"] == "right"]
             vals.sort(key=lambda r: r["r"])
             if vals:
+                ls = {2.0: "--", 8.0: "-."}[n]
                 ax.plot([v["ln_r"] for v in vals], [v[key] for v in vals],
-                        marker=mk, ls="-", color="0.25", label=f"n={n:g}")
+                        marker=mk, ls=ls, color="0.25",
+                        label=f"n={n:g}, N={N}")
         ax.set_xlabel(r"$\ln r$")
         ax.set_ylabel(ylab)
         ax.legend(frameon=False, fontsize=7)
@@ -319,17 +404,19 @@ def make_figures(rows_b, geo, annuli) -> None:
     alt = [
         ("fig_campaign_b_core_resolution.png",
          "Black-and-white line plot of fixed-support core dissipation versus "
-         "grid resolution N=512 and 1024 for n=2, 4 and 8 at Re=1000, "
-         "delta/Lc=0.05 and r0=0.0625; circle, square and triangle markers "
-         "identify the three geometries."),
+         "grid resolution N=512 and 728 for n=2 and 8 at Re=1000, "
+         "delta/Lc=0.05 and r0=0.0625; circle and triangle markers identify "
+         "the two geometries, both at the same N=728 high-resolution grid."),
         ("fig_campaign_b_geometry_differences.png",
-         "Black-and-white plot of paired core-dissipation differences "
-         "D(n_i)-D(n_j) against r0 at N=1024, with distinct markers and line "
-         "styles for the pairs 2-4, 4-8 and 2-8."),
+         "Black-and-white plot of the paired core-dissipation difference "
+         "D(n_i)-D(n_j) against r0 at the high-resolution fields, all at "
+         "N=728, for the pair 2-8; both members are at N=728, so this is a "
+         "same-resolution comparison."),
         ("fig_campaign_b_junction_annuli.png",
          "Two black-and-white panels showing junction annulus dissipation and "
-         "mean r|S| against ln r at N=1024 for n=2, 4 and 8; markers are "
-         "circles, squares and triangles."),
+         "mean r|S| against ln r at N=728 for n=2 and 8; markers are circles "
+         "and triangles, and the curves use distinct line styles (dashed, "
+         "dash-dot)."),
     ]
     (OUT_FIG / "alt_text_campaign_B.txt").write_text(
         "\n\n".join(f"{name}: {text}" for name, text in alt) + "\n",
@@ -344,14 +431,16 @@ def write_report(diss, res, geo, stab, annuli) -> None:
     rep.sort(key=lambda r: r["n"])
     g = pick(geo, delta_fraction=0.05, r0=0.0625)
     lines = [
-        "# Campagne B -- raffinement selectif N=1024",
+        "# Campagne B -- raffinement selectif N=728",
         "",
-        "Question : les tendances identifiees sur N=128, 256, 512 se maintiennent-elles a N=1024 ?",
+        "Question : les tendances identifiees sur N=128, 256, 512 se maintiennent-elles a N=728 ?",
+        "",
+        "Les deux cas de geometrie a Re=1000 (n=2 et n=8) sont a N=728, donc a resolution unique et comparable ; la comparaison a Re=1000 est donc une comparaison a deux geometries, pas a trois. Le cas n=4, Re=1000 a ete archive avec le tag `protocol_invalid_pre_cap` (la pre-relaxation a atteint son plafond de 300000 pas avec pre_converged=False) : ce n'est pas un resultat physique negatif, c'est un calcul non conforme au protocole, et il n'entre dans aucun contraste. n=4 est conserve uniquement a Re=100 (N=728). La reference n=4 a N=1024 a ete tentee puis abandonnee pour un defaut de protocole de pre-relaxation (pre_converged impossible) ; elle est conservee uniquement comme provenance et n'entre dans aucun contraste. Les signes et les amplitudes sont compares a la serie appariee N=512.",
         "",
         "## Supports fixes",
         "",
-        "| n | D_core N=1024 | D_core N=512 (source) | changement |",
-        "|---:|---:|---|---:|",
+        "| n | N | D_core high-res | D_core N=512 (source) | changement |",
+        "|---:|---:|---:|---|---:|",
     ]
     for r in rep:
         matches = [p for p in res if p["n"] == r["n"]
@@ -359,21 +448,23 @@ def write_report(diss, res, geo, stab, annuli) -> None:
         if matches:
             p = matches[0]
             lines.append(
-                f"| {r['n']:g} | {r['D_core']:.6e} | {p['D_lo']:.6e} "
-                f"({p['scheme_lo']}) | {100*p['rel_change']:+.2f}% |")
+                f"| {r['n']:g} | {int(r['N'])} | {r['D_core']:.6e} | "
+                f"{p['D_lo']:.6e} ({p['scheme_lo']}) | "
+                f"{100*p['rel_change']:+.2f}% |")
         else:
-            lines.append(f"| {r['n']:g} | {r['D_core']:.6e} | n/a | n/a |")
+            lines.append(f"| {r['n']:g} | {int(r['N'])} | "
+                         f"{r['D_core']:.6e} | n/a | n/a |")
     lines += [
         "",
         "## Differences geometriques appariees (Re=1000, delta/Lc=0.05, r0=0.0625)",
         "",
-        "| paire | Delta N=1024 | signe N=512 | signe N=1024 |",
-        "|---|---:|---|---|",
+        "| paire | N_i | N_j | Delta high-res | signe N=512 | signe high-res |",
+        "|---|---:|---:|---:|---|---|",
     ]
     for r in g:
         lines.append(
-            f"| {r['n_i']:g}-{r['n_j']:g} | {r['delta_D']:+.6e} | "
-            f"{r['sign_512']} | {r['sign_1024']} |")
+            f"| {r['n_i']:g}-{r['n_j']:g} | {r['N_i']} | {r['N_j']} | "
+            f"{r['delta_D']:+.6e} | {r['sign_512']} | {r['sign_highres']} |")
     stable = sum(r["sign_stable"] for r in geo)
     lines += [
         "",
@@ -411,7 +502,9 @@ def main() -> int:
     diss = []
     annuli = []
     for n, re in B_CASES:
-        fb = make_field(find_b_field(n, re), "diffusive_N1024", "campaign_B_N1024")
+        N = CASE_N[(round(n, 9), round(re, 9))]
+        fb = make_field(find_b_field(n, re), f"diffusive_N{N}",
+                        f"campaign_B_N{N}")
         fields_b.append(fb)
         diss.extend(analyse_tagged(fb))
         annuli.extend(annulus_tagged(fb))
@@ -426,17 +519,17 @@ def main() -> int:
             fields_ref.append(fr)
             diss.extend(analyse_tagged(fr))
 
-    print(f"[B] loaded {len(fields_b)} N=1024 and {len(fields_ref)} N=512 fields",
+    print(f"[B] loaded {len(fields_b)} N=728 and {len(fields_ref)} N=512 fields",
           flush=True)
 
     res = resolution_pairs(
-        [r for r in diss if r["campaign_tag"] == "campaign_B_N1024"],
+        [r for r in diss if r["campaign_tag"].startswith("campaign_B_N")],
         [r for r in diss if r["campaign_tag"].startswith("archived_N512")])
     geo = geometry_pairs(
-        [r for r in diss if r["campaign_tag"] == "campaign_B_N1024"],
+        [r for r in diss if r["campaign_tag"].startswith("campaign_B_N")],
         CA.OUT_DATA / "campaign_a_paired_differences.csv")
     stab = minimum_stability(
-        [r for r in diss if r["campaign_tag"] == "campaign_B_N1024"], res)
+        [r for r in diss if r["campaign_tag"].startswith("campaign_B_N")], res)
 
     write_csv(OUT_DATA / "campaign_b_dissipation.csv", diss, [
         "campaign_tag", "source_tag", "scheme", "n", "Re", "N", "h",
@@ -448,19 +541,19 @@ def main() -> int:
         "scheme_lo", "scheme_hi", "source_lo", "source_hi", "D_lo",
         "D_hi", "rel_change", "abs_change", "q_lo", "q_hi", "rel_change_q"])
     write_csv(OUT_DATA / "campaign_b_geometry_pairs.csv", geo, [
-        "Re", "N", "delta_fraction", "delta", "r0", "n_i", "n_j",
-        "D_i", "D_j", "delta_D", "ratio", "sign_1024", "sign_512",
-        "sign_stable"])
+        "Re", "N_i", "N_j", "mixed_resolution", "delta_fraction", "delta",
+        "r0", "n_i", "n_j", "D_i", "D_j", "delta_D", "ratio",
+        "sign_highres", "sign_512", "sign_stable"])
     write_csv(OUT_DATA / "campaign_b_minimum_stability.csv", stab, [
-        "Re", "N", "delta_fraction", "r0", "n_min", "D_min",
-        "n_runner_up", "D_runner_up", "gap_abs", "gap_rel",
-        "max_rel_resolution_change", "identifiable"])
+        "Re", "N_min", "N_runner_up", "mixed_resolution", "delta_fraction",
+        "r0", "n_min", "D_min", "n_runner_up", "D_runner_up",
+        "gap_abs", "gap_rel", "max_rel_resolution_change", "identifiable"])
     write_csv(OUT_DATA / "campaign_b_annuli.csv", annuli, [
         "scheme", "campaign_tag", "n", "Re", "N", "junction", "r", "ln_r",
         "n_cells", "D_annulus", "mean_r_S", "max_r_S", "source"])
 
     make_figures(
-        [r for r in diss if r["campaign_tag"] == "campaign_B_N1024"],
+        [r for r in diss if r["campaign_tag"].startswith("campaign_B_N")],
         geo, annuli)
     write_report(diss, res, geo, stab, annuli)
     print(f"[B] rows={len(diss)} res={len(res)} geo={len(geo)} "

@@ -1,0 +1,2 @@
+case,scheme,n,Re,N,U_lid,n_fluid,window,n_windows,R_u_max,R_u_last,E_k_span_rel,D_core_span_rel,D_mask_span_rel,psi_max_span_rel,D_core_slope_rel,D_mask_slope_rel,residual_ok,observables_stable,no_systematic_drift,accepted
+se_n4p0_Re100_N728_diffusive,diffusive_N728,4.0,100.0,728,0.008791208791208791,489672,50,3,0.01518929369070601,0.012792101607267826,0.0049200534919377715,0.08322517826236228,0.1869687940138394,0.012546576393075527,0.027413330993395,0.03545931291611015,0,0,0,0
