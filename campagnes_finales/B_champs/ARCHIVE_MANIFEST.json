@@ -1,0 +1,48 @@
+{
+  "archived_at": "2026-12-06T09:18:54",
+  "reason": "Extension initiated following independent continuation audits revealing residual peaks above the prescribed threshold, despite successful completion of the original ten-window stopping rule. Original datasets and audit reports have been preserved unchanged.",
+  "files": [
+    {
+      "file": "se_n2p0_Re1000_N728_diffusive.npz",
+      "sha256_source": "1b78a2341eb867b60a15df5f0f05b1c032400c5dd942e19beaa63d04cb0cbd0e",
+      "sha256_archive": "1b78a2341eb867b60a15df5f0f05b1c032400c5dd942e19beaa63d04cb0cbd0e",
+      "bytes": 59949445
+    },
+    {
+      "file": "result_se_n2p0_Re1000_N728_diffusive.json",
+      "sha256_source": "59655625a88cba220dd4b6055a2582ea3fe8069ccf1d6a476f09386d0d55a3fd",
+      "sha256_archive": "59655625a88cba220dd4b6055a2582ea3fe8069ccf1d6a476f09386d0d55a3fd",
+      "bytes": 143017
+    },
+    {
+      "file": "se_n2p0_Re1000_N728_diffusive.robust_provenance.json",
+      "sha256_source": "f1ae3cd85f1c4f12243b6179882989568b2565e23e0b9a7bfca6169f85ed0bb3",
+      "sha256_archive": "f1ae3cd85f1c4f12243b6179882989568b2565e23e0b9a7bfca6169f85ed0bb3",
+      "bytes": 991
+    },
+    {
+      "file": "se_n8p0_Re1000_N728_diffusive.npz",
+      "sha256_source": "d7f98567aaf8f8fb78707803dc1004e364bea6397ee2a55942e346ac89207126",
+      "sha256_archive": "d7f98567aaf8f8fb78707803dc1004e364bea6397ee2a55942e346ac89207126",
+      "bytes": 59939725
+    },
+    {
+      "file": "result_se_n8p0_Re1000_N728_diffusive.json",
+      "sha256_source": "b4d06c9bad6d3ea140e109e9ec8c348fd6275269a5058119363826e35cd235ce",
+      "sha256_archive": "b4d06c9bad6d3ea140e109e9ec8c348fd6275269a5058119363826e35cd235ce",
+      "bytes": 114063
+    },
+    {
+      "file": "se_n8p0_Re1000_N728_diffusive.robust_provenance.json",
+      "sha256_source": "51576f1bcde153e29207aaf4c3da2da92463490c11d9a6525f08ab99bc29dbf9",
+      "sha256_archive": "51576f1bcde153e29207aaf4c3da2da92463490c11d9a6525f08ab99bc29dbf9",
+      "bytes": 992
+    },
+    {
+      "file": "manifest_campaign_b_2026-12-06_snapshot.csv",
+      "sha256_source": "1afb9d76e60c02e900319f61261a9d43490e6af530d5e21a83ee3a224fa05dc5",
+      "sha256_archive": "1afb9d76e60c02e900319f61261a9d43490e6af530d5e21a83ee3a224fa05dc5",
+      "bytes": 1457
+    }
+  ]
+}

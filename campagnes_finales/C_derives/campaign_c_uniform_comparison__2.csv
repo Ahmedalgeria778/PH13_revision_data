@@ -1,0 +1,3 @@
+n,Re,N,scheme,source,D_full,ell_over_Lc
+2.0,1000.0,728,uniform_lid,05_dataset/data_diffusive_N728/se_n2p0_Re1000_N728_diffusive_ext1.npz,0.0403858318417966,0.0
+8.0,1000.0,728,uniform_lid,05_dataset/data_diffusive_N728/se_n8p0_Re1000_N728_diffusive_ext1.npz,0.044609243792355965,0.0

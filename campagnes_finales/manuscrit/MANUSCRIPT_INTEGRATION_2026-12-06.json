@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-06T18:53:54+01:00",
+  "package": "C:\\Users\\user\\Documents\\Default Project\\GIRVD (revised)\\08_operator_results\\PH13_manuscript\\submission_package",
+  "pre_integration_freeze": "C:\\Users\\user\\Documents\\Default Project\\GIRVD (revised)\\08_operator_results\\PH13_manuscript\\FROZEN_2026-12-06_pre_ext1_integration",
+  "changes": {
+    "Supplementary_Article_File.tex": {
+      "pre_sha256": "c385508d7e0fad831214faeaca6e00efd9ccf2e8a8bb8843ddc85a429cffcfa5",
+      "post_sha256": "d18984a088c9c734aff5773d6b7cbbd45ef495fc005cbbd668c66005b06b3929",
+      "change": "S1.5 now states the historical streamwise dU_max definition and scopes the vector-valued variant to the two Re=1000, N=728 _ext1 continuations; new Sec. S18 and Table S35 add the temporal convergence certificate."
+    },
+    "Supplementary_Article_File.pdf": {
+      "pre_sha256": "c7442612d7a2320a1d144b00c8304705a00909bcb12438a7ea7443f3efb4db65",
+      "post_sha256": "ac60fd187e9b20b3a790787ba5c1ecb2da0bf5cc2c3612360f83ef5dc2cee621",
+      "pages": 39,
+      "undefined_references": 0
+    },
+    "Marked-Up_Supplementary.tex": {
+      "pre_sha256": "a091037ca81938e3e17c011a94372fa9f38a37a2db8f8d3116466bc537405cc9",
+      "post_sha256": "3b008263840243205e878bd565d6d84f6f1d7fccd1c9f61b17f795b3987c4650",
+      "change": "The S1.5 scoping sentence and Sec. S18/Table S32 certificate are added as blue tracked additions."
+    },
+    "Marked-Up_Supplementary.pdf": {
+      "pre_sha256": "6ec7edc9d594dfae84a352a7e0c951e4caac1fcb3295e0ac6aa2d70dfdc7a20f",
+      "post_sha256": "9782645e44fd5001675d5ee12e78be3af218b957c9458996e66f82ef39adec01",
+      "pages": 35,
+      "undefined_references": 0
+    }
+  },
+  "unchanged": {
+    "Article_File.tex": "395ff9647eef8c4fc4d49f5215d167d1546af7091e35af6a30368c7cea3d5184",
+    "Article_File.pdf": "fdcb26d1cc1639d43be4cd26f0acd853e5f79d3b87fa77fcf054e77a7af65a5f",
+    "Marked-Up_Manuscript.tex": "a7ad6a5e0b9539a24eb5c151bd56e9905fbf271629446af0f95155187a48a3b8",
+    "Marked-Up_Manuscript.pdf": "c5e881f32022daaf6fe053a1878484717a40fe130f4ea270174f1ff8020b2f9b"
+  },
+  "scientific_values": {
+    "criterion": "R_u < 1e-8 on ten consecutive 100-step windows",
+    "n2": {
+      "iterations": 3916800,
+      "R_u_max": 6.149366200230305e-09,
+      "R_u_last": 4.209e-09,
+      "history_max": 1.021176e-08,
+      "streak_windows": 1453,
+      "du_ux_max": 8.742956272150826e-11,
+      "du_vec_max": 8.744175994577457e-11
+    },
+    "n8": {
+      "iterations": 3292700,
+      "R_u_max": 6.836005965529598e-09,
+      "R_u_last": 6.836005965529598e-09,
+      "history_max": 1.056447e-08,
+      "streak_windows": 1338,
+      "du_ux_max": 1.3127354368466793e-10,
+      "du_vec_max": 1.3158787874932476e-10
+    },
+    "note": "R_u_max/R_u_last are the independent read-only ten-window audits. The historical acceptance diagnostic is the streamwise dU_max; the vector-valued variant was applied only to these two fields."
+  }
+}

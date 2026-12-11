@@ -1,0 +1,6 @@
+{
+  "npz_sha256": "f76069a52850b0609964c2fb76f062a5965a6e1cd49ab2eec1350ec75afd4693",
+  "manifest_sha256_before_promotion": "b4d9801ca63cdc6dfe488a9ab6106a40a17fa329a709bd6fa12c8dab43bf090b",
+  "manifest": "data_diffusive_N256/manifest_campaign_b.csv",
+  "apply_executed": false
+}

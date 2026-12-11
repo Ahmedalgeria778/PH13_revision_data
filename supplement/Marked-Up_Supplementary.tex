@@ -42,7 +42,7 @@
 
 \maketitle
 
-\noindent\textbf{Content.} This document contains supporting fluid-physics material: solver verification, dataset consistency checks, observable definitions, the reference-field atlas, wall-curvature diagnostics, the additive wall/core budget, common-support LBM/FEM dissipation, fixed junction-disk radii and descriptive logarithmic junction fits, junction and energy conventions, moving-wall geometry, campaign inventories, fit and crossing diagnostics up to $N=512$, corner-eddy analysis, the targeted projected-lid control, detailed tables moved from the main article, and a production-family diffusive-scaling check with a fixed-physical-wall-support diagnostic\color{revblue}, and a temporal convergence certificate for the two $Re=1000$, $N=728$ continuations\color{black}. Sections, figures and tables carry an S prefix; key supporting items are cited from the main article, and every item is cited within this supplement.
+\noindent\textbf{Content.} This document contains supporting fluid-physics material: solver verification, dataset consistency checks, observable definitions, the reference-field atlas, wall-curvature diagnostics, the additive wall/core budget, common-support LBM/FEM dissipation, fixed junction-disk radii and descriptive logarithmic junction fits, junction and energy conventions, moving-wall geometry, campaign inventories, fit and crossing diagnostics up to $N=512$, corner-eddy analysis, the targeted projected-lid control, detailed tables moved from the main article, and a production-family diffusive-scaling check with a fixed-physical-wall-support diagnostic\color{revblue}, and a temporal convergence certificate for the two $Re=1000$, $N=728$ continuations, and a spatial-resolution sensitivity study of the certified B-diffusive triplets\color{black}. Sections, figures and tables carry an S prefix; key supporting items are cited from the main article, and every item is cited within this supplement.
 
 \noindent\textbf{Additional supporting items.} The analytical circle and geometry-only curvature metrics are given in Table~\ref{tab:circle} and Table~\ref{tab:curvgeom}, with the corresponding correlations in Table~\ref{tab:currcorr} and the enlarged wall-band panels in Figure~\ref{fig:nearwall_large}. The extended core/wall comparison is shown in Figure~\ref{fig:corewall}, and the finite-element mesh ladder in Table~\ref{tab:femmesh}. Moving-wall arclengths and campaign counts are reported in Table~\ref{tab:lmov} and Table~\ref{tab:inventory}. Fit-window, crossing and matched-field diagnostics are collected in Table~\ref{tab:fit_sens}, Table~\ref{tab:fit_fine}, Table~\ref{tab:crossingdiag}, Table~\ref{tab:fit_moved}, Table~\ref{tab:crossing_moved} and Table~\ref{tab:kinetic_moved}; directly integrated finite-element dissipation is given in Table~\ref{tab:fem_moved}. The $Re=400$ velocity comparison is shown in Figure~\ref{fig:lbmfem400}, the projected-lid dissipation density in Figure~\ref{fig:projtarget}, and the resolution sensitivity of near-wall diagnostics in Figure~\ref{fig:wallrefine}.
 
@@ -1952,6 +1952,58 @@ Campaign B & 8 & $3\,292\,700$ & $6.836\times10^{-9}$ & $6.836\times10^{-9}$ & $
 \end{tabular}}
 \end{table}
 \noindent{\small\textit{Alt text:} Temporal convergence certificate for the two Campaign-B $Re=1000$, $N=728$ continuations, listing the independent ten-window normalized velocity residual, the historical streamwise and vector-valued $dU_{\max}$ diagnostics, and the trailing passing streak; both fields satisfy $R_u<10^{-8}$ on ten consecutive windows and the streamwise diagnostic stays far below $10^{-8}$.}\par
+\color{black}
+
+\color{revblue}
+\section{Spatial-resolution sensitivity of the certified B-diffusive triplets}
+\label{sec:spatial}
+
+The $N=256$ and $N=512$ B-diffusive fields at $Re=1000$ for $n=2$ and $n=8$
+were computed with the same diffusive lid law $U_{\mathrm{lid}}(N)=0.05\times128/N$
+and the same two-phase protocol as the certified $N=728$ continuations. Each
+new field passed the independent ten-window audit without application
+($R_{u,\max}=9.935$, $9.825$, $9.911$ and $9.874\times10^{-9}$ for
+$n=2,N=256$; $n=8,N=256$; $n=2,N=512$; $n=8,N=512$). The $n=4$, $N=256$ field
+likewise passed ($R_{u,\max}=9.921\times10^{-9}$) and was promoted; its
+$N=512$ and $N=728$ partners are not used here. Table~\ref{tab:spatial} lists
+two distinct normalized quantities on stated supports: the core-support mean
+$d_{\mathrm{core}}=D_{\mathrm{core}}/A_{\mathrm{core}}$ on
+$M_{\delta,r_0}$ ($\delta/L_c=0.05$, $r_0=0.0625$), and the full-mask mean
+$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ on $M_{r_0}$.
+They must not be conflated. The core quantity is comparatively stable
+($n=2$: $1.71032$, $1.69620$, $1.69588\times10^{-3}$; $n=8$: $3.35933$,
+$3.31229$, $3.29891\times10^{-3}$), whereas the full-mask quantity still
+increases with refinement ($n=2$: $9.4821$, $10.3415$, $10.5942\times10^{-3}$;
+$n=8$: $8.5914$, $9.4558$, $9.7262\times10^{-3}$). Non-uniform Richardson
+fits to $d_{\mathrm{mask}}$ give apparent orders $1.06$ ($n=2$) and $0.95$
+($n=8$) and fine-grid GCI estimates of $6.6\%$ and $8.7\%$; with three levels
+these are indicative only and do not establish an asymptotic regime.
+This is a resolution-sensitivity study, not a spatial-convergence
+certification. It establishes spatial behaviour for $n=2$ and $n=8$ only;
+it does not by itself locate the global minimum of $D/A$ as a function of $n$.
+
+\begin{table}[H]
+\centering
+\caption{Certified B-diffusive triplets at $Re=1000$: core-support mean
+$d_{\mathrm{core}}=D_{\mathrm{core}}/A_{\mathrm{core}}$ and full-mask mean
+$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ ($\delta/L_c=0.05$,
+$r_0=0.0625$; $h=2/(N-1)$). Values are post-processed without advancing the
+saved fields.}
+\label{tab:spatial}
+\tabbox{\begin{tabular}{@{}lcccc@{}}
+\toprule
+$n$ & $N$ & $d_{\mathrm{core}}$ & $d_{\mathrm{mask}}$ & $A_{\mathrm{mask}}$ \\
+\midrule
+2 & 256 & $1.71032\times10^{-3}$ & $9.4821\times10^{-3}$ & 3.086321 \\
+2 & 512 & $1.69620\times10^{-3}$ & $1.03415\times10^{-2}$ & 3.107647 \\
+2 & 728 & $1.69588\times10^{-3}$ & $1.05942\times10^{-2}$ & 3.114546 \\
+8 & 256 & $3.35933\times10^{-3}$ & $8.5914\times10^{-3}$ & 3.829419 \\
+8 & 512 & $3.31229\times10^{-3}$ & $9.4558\times10^{-3}$ & 3.866345 \\
+8 & 728 & $3.29891\times10^{-3}$ & $9.7262\times10^{-3}$ & 3.876873 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\noindent{\small\textit{Alt text:} Certified B-diffusive spatial triplets at Re=1000 for n=2 and n=8, listing core-support and full-mask mean dissipation densities at N=256, 512 and 728; the core quantity is comparatively stable whereas the full-mask quantity still increases with refinement.}\par
 \color{black}
 
 \section*{Data availability}

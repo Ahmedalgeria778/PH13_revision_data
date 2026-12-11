@@ -1,0 +1,14 @@
+{
+  "case": "se_n4p0_Re1000_N512_diffusive",
+  "npz_sha256": "2055e03020404d36c85b921f506822a06e14cc2899a24102aaecbe33eea1509f",
+  "manifest_sha256_before_promotion": "461a1d1ed2b7b17b894d0af61d4714a1d22ecad780e9fe3286814c684eb6daa2",
+  "manifest": "data_diffusive_N512/manifest_campaign_b.csv",
+  "audit_accepted": true,
+  "R_u_max": 9.962460706150389e-09,
+  "qualification": "accepted, marginal threshold clearance (0.38%)",
+  "apply_executed": false,
+  "manifest_sha256_after_promotion": "0863bea39d1a2dfe8f4e3b5f71ffe105808d0879314e394e20e89a3bd70bd82f",
+  "npz_sha256_after_promotion": "2055e03020404d36c85b921f506822a06e14cc2899a24102aaecbe33eea1509f",
+  "promotion": "accepted via verify_and_update.py --apply (local prov variable bug fixed before run)",
+  "post_promotion_status": "already_accepted"
+}
