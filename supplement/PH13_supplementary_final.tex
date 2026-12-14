@@ -1032,7 +1032,7 @@ absolute validation or a verified lid-power balance.
 \label{sec:fem_budget}
 
 The FEM solver is a Taylor--Hood P2/P1 Navier--Stokes implementation.
-The saddled system is assembled with $\nu=U_{\rm lid}L_c/Re$ and solved by
+The saddle-point system is assembled with $\nu=U_{\rm lid}L_c/Re$ and solved by
 Picard iteration with relaxation $1$ and a relative $L_2$ velocity tolerance
 $10^{-9}$. The verification ladder used $U_{\rm lid}=1$, $a=1$,
 $\nu=2/Re$, quadrature order $4$, $n\in\{1.25,2,4,8\}$,
@@ -1188,7 +1188,7 @@ establishes converged continuum dissipation or asymptotic log scaling.}
 \section{Energy identity, pressure convention and field-data diagnostic}
 \label{sec:energy}
 
-Three distinct statements must not be confused.
+We distinguish three statements.
 
 \begin{enumerate}
   \item \emph{Continuous identity.} For a smooth incompressible Newtonian
@@ -1271,7 +1271,7 @@ quantity. In the production LBM post-processing, the MEM link estimate is
   P_{\rm lid}^{\rm MEM}=\sum_{\text{moving links}}
   (\mathbf{e}_q\cdot\mathbf{u}_{\rm wall})
   \left(f_{\rm new,q}+f_{\rm post,q^{\rm opp}}\right),
-  \tag{S10}
+  \tag{8}
   \label{eq:plid_mem}
 \]
 which requires same-step distribution functions on the moving-wall links. The
@@ -1994,7 +1994,13 @@ $3.29891\times10^{-3}$), whereas $d_{\mathrm{mask}}$ still
 increases with refinement ($n=2$: $1.04590$, $1.21837$, $1.29201\times10^{-2}$;
 $n=4$: $0.89428$, $1.04334$, $1.10825\times10^{-2}$;
 $n=8$: $0.93388$, $1.08412$, $1.14732\times10^{-2}$), by $16.5\%$ and $6.0\%$
-($n=2$), $16.7\%$ and $6.2\%$ ($n=4$), and $16.1\%$ and $5.8\%$ ($n=8$). The
+($n=2$), $16.7\%$ and $6.2\%$ ($n=4$), and $16.1\%$ and $5.8\%$ ($n=8$). Non-uniform Richardson fits to $d_{\mathrm{core}}$
+($h=2/(N-1)$, $r_{12}=2.004$, $r_{23}=1.423$) give apparent orders $5.24$
+($n=2$), $1.19$ ($n=4$) and $1.06$ ($n=8$), with fine-grid GCI estimates of
+$0.004\%$, $0.56\%$ and $1.1\%$. They are indicative only: three grids do
+not prove that the asymptotic range is reached. The core density is
+nevertheless far better stabilized than the full-mask density, whose
+remaining change is concentrated near the wall. The
 indicative total mean grows more
 slowly ($n=2$: $9.4821$, $10.3415$, $10.5942\times10^{-3}$; $n=4$: $8.1491$,
 $8.9558$, $9.2186\times10^{-3}$; $n=8$: $8.5914$, $9.4558$,
