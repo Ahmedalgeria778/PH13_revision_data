@@ -266,7 +266,7 @@ is labeled as such below.
 Table~\ref{tab:campaigns} summarizes the campaigns. The 50-case local-refinement
 campaign uses $Re=\{300,325,350,500,850,875,900,1000\}$. The $N=256$ set contains 63 computed fields, of which 62 have an $N=128$ partner;
 the unmatched field is $n=4.25$, $Re=300$.
-Temporal certification of the $N=728$ $Re=1000$ continuations ($n=2$ and $n=8$) is reported in Supplementary Sec.~S18. The corresponding newly computed $N=256$ and $N=512$ B-diffusive fields complete spatial triplets for $n=2$, $n=4$ and $n=8$, whose fields satisfy the same ten-window audit; the $n=4$ fields at $N=256$ and $N=512$ passed that audit and were promoted. The $n=4$, $N=728$ continuation is accepted a posteriori: its independent gate gives $R_{u,\max}=7.256\times10^{-9}$ and a further continuation reproduces it, after a capped pre-relaxation documented in Supplementary Sec.~S19. The spatial sensitivity is reported there, without any claim of grid-independent dissipation.
+Temporal residual-audit results for the $N=728$ $Re=1000$ continuations ($n=2$ and $n=8$) are reported in Supplementary Sec.~S18. The corresponding newly computed $N=256$ and $N=512$ B-diffusive fields complete spatial triplets for $n=2$, $n=4$ and $n=8$, whose fields satisfy the same ten-window audit; the $n=4$ fields at $N=256$ and $N=512$ passed that audit and were promoted. The $n=4$, $N=728$ continuation is accepted a posteriori: its independent gate gives $R_{u,\max}=7.256\times10^{-9}$ and a further continuation reproduces it, after a capped pre-relaxation documented in Supplementary Sec.~S19. The spatial sensitivity is reported there, without any claim of grid-independent dissipation.
 
 \begin{table}[H]
 \centering
@@ -354,7 +354,7 @@ changes the distribution of shear as well as the domain area.}
 \color{revblue}Figure~\ref{fig:dissipation} summarizes the integrated dissipation and its
 area-normalized counterpart over the reference grid. $D$ varies strongly with
 $A(n)$; $D/A_{\rm mask}$ removes the trivial area growth and shows a shallow
-interior minimum at every Reynolds number. Table~\ref{tab:minima} gives the minima on the two matched grids on the two matched grids. The two quantities must not be
+interior minimum at every Reynolds number. Table~\ref{tab:minima} gives the minima on the two matched grids. The two quantities must not be
 confused: an interior minimum of $D/A_{\rm mask}$ coexists with an integrated
 minimum at substantially smaller $n$.
 \color{black}
@@ -588,8 +588,7 @@ reused from production. Values correspond to Supplementary Table~S34.}
 \toprule
 $N$ & $D_{\rm diff}(r_0=0.5)$ & $D_{\rm core}(0.05L_c)$ & $D_{\rm core}(0.10L_c)$ \\
 \midrule\color{black}
-\color{revred}Total       &126 &                        &                          \\ \color{black}
-\color{revblue}128 & 0.015117 & 0.008958 & 0.002817 \\ \color{black}
+\color{revred}Total       &126 &                        &                          &\color{black}\color{revblue}128 & 0.015117 & 0.008958 & 0.002817 \\
 256 & 0.017176 & 0.008796 & 0.002675 \\
 384 & 0.017859 & 0.008674 & 0.002645 \\
 512 & 0.018179 & 0.008714 & 0.002641\color{black} \\
@@ -1000,7 +999,7 @@ dissipation budget; common-support LBM/FEM dissipation; the finite-element
 mesh, iteration and junction budget; the energy identity, pressure convention
 and field-data check; moving-wall geometry and lid-power assessment;
 campaign inventories and matched-grid counts; fit-window and crossing tests; the
-corner-eddy study and vortex maps; the targeted projected-lid control; the detailed tables moved from the main article; a production-family diffusive-scaling check on a fixed physical wall support; temporal-convergence certificates for the $N=728$ continuations; and the certified B-diffusive spatial triplets, including the a posteriori-validated $n=4$ field.
+corner-eddy study and vortex maps; the targeted projected-lid control; the detailed tables moved from the main article; a production-family diffusive-scaling check on a fixed physical wall support; temporal-convergence certificates for the $N=728$ continuations; and the certified B-diffusive spatial triplets, including the $n=4$, $N=728$ field accepted under the separate a posteriori assessment.
 The supplement (Secs.~S1--S19) contains the solver verification, the data tables, the junction and resolution tests, and the projected-lid and diffusive-scaling controls.
 \color{black}
 \section*{Acknowledgments}

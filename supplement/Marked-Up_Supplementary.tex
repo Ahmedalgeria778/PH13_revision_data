@@ -65,7 +65,7 @@ residual maps kept out of the main text. The remaining operator material
 closes the document: the qualitative comparison plate of the operator fields
 (Fig.~S25), and the extrapolation protocol with its three coupled notions
 (Sec.~S10).
-\color{black}\color{revblue}\noindent\textbf{Content.} This supplement contains the solver verification, the data tables and the tests of junction treatment and resolution that support the main article. It also reports the projected-lid and diffusive-scaling controls and the temporal and spatial convergence tests of the $N=728$ series.
+\color{black}\color{revblue}\noindent\textbf{Content.} This supplement contains the solver verification, the data tables and the tests of junction treatment and resolution that support the main article. It also reports the projected-lid and diffusive-scaling controls, the temporal residual-acceptance checks for the $N=728$ continuations and the spatial-resolution sensitivity analysis of the B-diffusive triplets.
 \color{black}
 \color{revblue}\section{Reference solver verification}\label{sec:solver}
 The reference fields are computed with the lattice-Boltzmann
@@ -442,7 +442,7 @@ The FEM/LBM comparison of Sec.~\ref{sec:solverc} mixes two questions: how far a 
 
 For $n=2$, $D_{\rm FEM}$ is \emph{oscillatory} across the three grids ($D_4,D_5,D_6$ = 0.04366, 0.04206, 0.04238); the classical GCI is not applicable and the mesh spread 0.75\% is quoted as a sensitivity rather than a calibrated uncertainty. For $n=4$, $D_{\rm FEM}$ is monotone but the three-grid order is ill-conditioned ($p=9.14$; $D_5$ and $D_6$ differ by only 0.02\%), so the GCI is withheld and that mesh change is quoted as the sensitivity. For $n=8$, $D_{\rm FEM}$ decreases monotonically but the increments grow between the two finest grids ($D_4,D_5,D_6$ = 0.05588, 0.05486, 0.05277; $|\Delta_{23}|>|\Delta_{12}|$), so the triplet is not in the asymptotic range; the GCI is withheld and the 3.97\% mesh change is quoted as a sensitivity. 
 
-Table~\ref{tab:femgci_c} also reports the core ($\mathrm{dist}>\delta$) and wall-band ($\mathrm{dist}\le\delta$) dissipation with $\delta=0.05L_c=0.1$, the kinetic energy, the velocity-gradient norm and the streamfunction extremum. The wall band carries most of the dissipation; its convergence is the relevant test for the near-wall dynamics, while the core value is small and correspondingly more sensitive to the mesh. These are FEM-only quantities: they measure the numerical uncertainty of the reference solution, not the physical agreement with the lattice field.
+Table~\ref{tab:femgci_c} also reports the core ($\mathrm{dist}>\delta$) and wall-band ($\mathrm{dist}\le\delta$) dissipation with $\delta=0.05L_c=0.1$, the kinetic energy, the velocity-gradient norm and the streamfunction extremum. The wall band carries most of the dissipation and is therefore central to the near-wall comparison. The smaller core contribution must be assessed separately in relative terms. The GCI results are mixed: an admissible estimate is obtained for $D_{\rm core,FEM}$ at $n=4$ and $n=8$, but not at $n=2$. These are FEM-only quantities: they measure the numerical uncertainty of the reference solution, not the physical agreement with the lattice field.
 
 Where the three-grid GCI is applicable, the fine-grid discretization uncertainty is $D_{\rm wall,FEM}$ at $n=2$: 2.18\% ($p=0.55$); $E_{k,FEM}$ at $n=2$: 0.12\% ($p=2.60$); $|\psi|_{\max}$ at $n=2$: 0.06\% ($p=2.75$); $D_{\rm core,FEM}$ at $n=4$: 0.25\% ($p=3.87$); $D_{\rm core,FEM}$ at $n=8$: 1.93\% ($p=2.26$). Every other observable either oscillates or lies outside the asymptotic range, so only its $5\to6$ mesh change is quoted. In particular, $D_{\rm core,FEM}$ is the only dissipative observable that yields an admissible GCI for both $n=4$ and $n=8$; no admissible GCI was obtained for this quantity at $n=2$, where its sequence is oscillatory. The $D_{\rm wall,FEM}$ GCI at $n=2$ ($2.18\%$, $p=0.55$) is a low-order convergence indicator and is not interpreted as a calibrated uncertainty.
 
@@ -2036,7 +2036,7 @@ gradients on a fixed physical support. This check does not demonstrate convergen
 \end{table}
 \noindent{\small\textit{Alt text:} Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This test separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}\par
 
-\section{Temporal convergence certificate for the $Re=1000$, $N=728$ continuations}
+\section{Temporal residual-acceptance checks for the $Re=1000$, $N=728$ continuations}
 \label{sec:temporal}
 
 The two Campaign-B fields at $Re=1000$ and $N=728$ ($n=2$ and $n=8$) were
@@ -2110,8 +2110,7 @@ new field passed the ten-window audit without application
 $n=2,N=256$; $n=8,N=256$; $n=2,N=512$; $n=8,N=512$). The $n=4$ fields at
 $N=256$ and $N=512$ likewise passed ($R_{u,\max}=9.921\times10^{-9}$ and
 $9.962\times10^{-9}$) and were promoted. The $n=4$, $N=728$ field is the $ext1$
-continuation, accepted here under the a posteriori validation
-(Sec.~\ref{sec:temporal}): its independent gate gives
+continuation, accepted under the separate a posteriori assessment described below: its independent gate gives
 $R_{u,\max}=7.256\times10^{-9}$ over ten windows, and a further
 $50\,000$-step continuation under a separate identifier gives
 $6.712\times10^{-9}$ over ten windows ($5.99$--$6.71\times10^{-9}$). The
