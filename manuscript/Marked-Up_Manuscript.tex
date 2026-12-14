@@ -63,8 +63,9 @@ multiple-relaxation-time lattice Boltzmann (LBM) simulations at resolutions
 $N=128$--$512$, Taylor--Hood finite-element (FEM) calculations, and a control
 with a projected lid. On a common gradient-valid support, the dissipation
 splits additively into a wall-band and a core contribution. The wall-band
-contribution decreases with $n$ up to $n\approx6$, where it levels off,
-whereas the core contribution increases beyond $n\approx2$. At $Re=1000$ and
+contribution generally decreases with $n$ before reaching a shallow minimum or plateau whose
+location depends on the selected band thickness, whereas the core contribution
+increases beyond $n\approx2$. At $Re=1000$ and
 $N=256$, the core accounts for $88\%$ of the increase in the area-normalized
 dissipation $D/A_{\mathrm{mask}}$ between $n=4$ and $n=8$ ($74\%$ at $N=128$),
 where $A_{\mathrm{mask}}$ is the gradient-valid integration area. $D/A_{\mathrm{mask}}$ has a shallow low-loss band near
@@ -246,7 +247,7 @@ as $D$; $A(n)$ from Eq.~\eqref{eq:area} is reported separately. The integrated
 kinetic energy (KE) is instead evaluated on the full discrete fluid set
 $\Omega_{\rm fluid}^{\rm grid}$, which retains cells close to the wall:
 $KE=\tfrac12\int_{\Omega_{\rm fluid}^{\rm grid}}|\mathbf{u}|^2\,dA$, with
-$A_{\rm fluid}$ its area. $KE/A_{\rm fluid}$ and $D/A_{\rm mask}$ use
+$A_{\rm fluid}$ its area. $KE/A(n)$ and $D/A_{\rm mask}$ use
 different supports and differ.
 
 \subsection{Solvers and verification}
@@ -335,10 +336,7 @@ cited above.
 \color{black}\color{revblue}Figure~\ref{fig:fields} shows representative velocity and streamfunction fields
 at $Re=1000$. The primary vortex grows and saturates as $n$ increases, while the
 concentrated shear near the pointed upper vertices of the small-$n$ family is
-redistributed along the smoother upper arc of the larger-$n$ family. A
-secondary counter-rotating corner eddy above the $1\%$ detection level occurs
-in one of the 190 reference cases ($n=8$, $Re=1000$); it is
-reported as a $1\%$ detection-threshold crossing bracket.
+redistributed along the smoother upper arc of the larger-$n$ family. A secondary corner extremum is recovered at all four resolutions ($N=64$--$512$) in one of the 190 reference cases ($n=8$, $Re=1000$). Its magnitude falls below the $1\%$ detection threshold at $N=256$ and $N=512$, so no secondary vortex is counted at those resolutions under the adopted criterion; the classification therefore depends on the threshold.
 \color{black}
 \color{revblue}\begin{figure}[H]
 \centering
@@ -659,6 +657,8 @@ asymptotic logarithmic law.}
 \noindent{\small\textit{Alt text:} Dissipation inside the two junction disks, normalized by the total on the gradient-valid mask. The dependence on excision radius is the expected consequence of a discontinuous lid law without regularization.}\par
 
 
+\noindent The difference $d_{\mathrm{mask}}(n=8)-d_{\mathrm{mask}}(n=4)$ remains between $0.3907\times10^{-3}$ and $0.4078\times10^{-3}$ over the $N=256,512,728$ B-diffusive sequence (Supplementary Sec.~S19). Although the absolute full-mask densities increase with refinement, this contrast between two geometries is comparatively stable under the tested resolutions. It does not establish convergence of the absolute values or locate the global minimum over $n$.
+
 \subsection{Wall curvature}
 The wall-curvature measure interpolates the full periodic arclength table
 and uses a wrapped tangent-angle difference. For the $n=2$ circle, whose exact
@@ -932,7 +932,7 @@ where circulation and velocity gradients are accommodated, rather than acting
 as a monotonic roundness parameter.
 \color{black}\color{revblue}The main result is an additive wall/core decomposition of the dissipation on a
 common gradient-valid support. Over the range considered, the wall contribution
-decreases with $n$ and levels off near $n\approx6$, whereas the core
+generally decreases with $n$, reaching a shallow minimum or plateau whose location depends on the band thickness, whereas the core
 contribution increases beyond $n\approx2$. At $Re=1000$ and $\delta=0.05L_c$,
 the core accounts for $74\%$ of the increase in $D/A_{\rm mask}$ between $n=4$
 and $n=8$ at $N=128$, and for $88\%$ at $N=256$. This share depends on $Re$, $N$

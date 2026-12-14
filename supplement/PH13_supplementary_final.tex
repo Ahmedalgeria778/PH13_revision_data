@@ -372,6 +372,8 @@ control and is not used to claim convergence.}
 % ======================================================================
 \subsection{FEM self-convergence and discretization uncertainty}
 \label{sec:fem_selfconv_supp}
+
+For the regularized-lid FEM family, the full-domain area-normalized dissipation $D_{\mathrm{FEM}}^\Omega/A(n)$ is non-monotonic across the three tested exponents, with values of approximately $13.49$, $11.94$ and $13.48\times10^{-3}$ for $n=2,4,8$. This is a supplementary comparison under a regularized boundary condition. It does not establish a converged minimum or a mechanism independent of the imposed wall law, and these values are not directly interchangeable with the $D/A_{\mathrm{mask}}$ of the production LBM.
 \input{selfconv_tables}
 
 The FEM/LBM comparison of Sec.~\ref{sec:solverc} mixes two questions: how far a Taylor--Hood solution is from the lattice field (a cross-method discrepancy), and how far the FEM solution itself is from its continuum limit (a discretization uncertainty). We separate them here. Three systematically refined P2/P1 meshes ($n_{\rm refs}=4,5,6$; $N_{\rm tri}=1024,4096,16384$) are used at $Re=1000$ for each geometry. The lattice fields of this family use $N=512$ and a lid regularized over $\ell/L_c=0.05$ at each moving/stationary junction, and the FEM solves use the same regularized lid. It is a self-contained cross-validation family, not the tangential production law used in Sec.~\ref{sec:solverc}. The measured characteristic size is $h=\sqrt{A/N_{\rm tri}}$ and the measured ratios are $r_{21}=h_1/h_2$ and $r_{32}=h_2/h_3$ (Table~\ref{tab:femmeshes_c}); the observed order solves $|\Delta_{12}|/|\Delta_{23}|=(r_{21}^{p}-1)/(1-r_{32}^{-p})$, so no $r=2$ is assumed. The fine-grid GCI is $F_s|\Delta_{23}|/|\phi_3|/(r_{32}^{p}-1)$, with $F_s=1.25$, and is reported only when the sequence is monotone and the observed order lies in $[0.3,6]$; outside this window the order is ill-conditioned and only the $5\to6$ mesh change is quoted.
@@ -1282,7 +1284,7 @@ A stress-based reconstruction from $(\rho,\mathbf{u})$ is not a substitute. It
 would require wall traction on $\Gamma_{\rm mov}$, which needs pressure and velocity
 gradients at the moving boundary on a common support. The computed fields retain
 a cutoff-defined gradient mask, the two junctions are points of discontinuous
-Dirichlet data, and the pressure-based check in Sec.~\ref{sec:energy} does not close. For example, at $n=4$, $Re=1000$ and $N=128$, the stored fluid-cell density has spatial mean $1.083$ (range $1.081$--$1.086$). Recomputed from the populations of the saved checkpoint, the mean density is $1.095$ after $50\,000$ iterations, against an initial value of $1$. The mean therefore departs from its initial value by roughly $8$--$10\%$: the lattice mass is not conserved to a level that permits a quantitative pressure estimate, and $p=(\rho-1)/(3U_{\rm lid}^2)$ is not used. The spatial variation of the density is small, which is why the velocity fields recomputed from the populations agree with the saved ones to $1.5\times10^{-5}$. Quoting $P_{\rm lid}$ from these fields would mix a
+Dirichlet data, and the pressure-based check in Sec.~\ref{sec:energy} does not close. For example, at $n=4$, $Re=1000$ and $N=128$, the stored fluid-cell density has spatial mean $1.083$ (range $1.081$--$1.086$). The stored mean density depends on the length of the run: $1.100$ for the run stopped at $72\,500$ iterations and $1.083$ for the run stopped at $364\,400$ iterations, both starting from $\rho=1$. Between a checkpoint at $50\,000$ iterations and the $72\,500$-iteration field the density changes almost uniformly ($\Delta\rho\simeq5.5\times10^{-3}$, with a spatial spread of $0.1\%$ of the change), so the variation is a global change of mass rather than a redistribution. The mass is therefore not conserved, its origin is not identified here, and the pressure $p=(\rho-1)/(3U_{\rm lid}^2)$ is not used. The velocity fields recomputed from the populations agree with the saved fields to $1.5\times10^{-5}$. Quoting $P_{\rm lid}$ from these fields would mix a
 boundary-extrapolation error with the junction cutoff. A verified estimate would
 require paired pressure and velocity fields at the boundary nodes, the exact
 wall-normal stress convention and an explicit treatment of the two junctions.
@@ -2009,6 +2011,8 @@ $6.712\times10^{-9}$. The initial verdict ($R_{u,\max}=1.024975\times10^{-8}$),
 the canonical field and its SHA-256 are preserved. The a posteriori status is a
 separate decision, recorded outside the standard manifest, and the field is not
 relabelled.
+
+Although the absolute full-mask dissipation densities increase with refinement, the difference $d_{\mathrm{mask}}(n=8)-d_{\mathrm{mask}}(n=4)$ is $0.39606\times10^{-3}$, $0.40780\times10^{-3}$ and $0.39070\times10^{-3}$ at $N=256$, $512$ and $728$, so it remains between $0.3907\times10^{-3}$ and $0.4078\times10^{-3}$ over the sequence. Its spread is about $4.3\%$ of its mean. This indicates a comparatively stable contrast between these two geometries under the tested resolutions. It does not establish convergence of the absolute values, nor does it locate the global minimum over $n$. The $n=4$, $N=728$ value is included under its separately documented a posteriori assessment.
 
 \begin{table}[H]
 \centering
