@@ -1,0 +1,48 @@
+{
+  "case": "se_n4p0_Re1000_N728_diffusive",
+  "status": "protocol_invalid_preserved_uncertified",
+  "tag": "protocol_invalid_pre_cap",
+  "accepted": false,
+  "present_as": "Protocol non-compliance (pre-relaxation hit the 300000-step cap, pre_converged=False). This is NOT a physical negative result about the n=4 geometry; it is a run that does not satisfy the locked validation protocol.",
+  "reason": "pre-relaxation did not converge: it hit the 300000-step cap (pre_converged=False). The locked protocol requires pre_converged=True, so this field can never be accepted.",
+  "archived_at": "2026-12-05 11:26:44",
+  "worker_pid": 1708,
+  "decision": "User-approved 2026-12-05: keep B Re=1000 at n=2 and n=8; archive n=4 as uncertified; prioritise FEM validation of campaign C (n=2,4,8, Re=1000, N=512, regularized lid); do not relaunch n=4 immediately.",
+  "files": {
+    "ckpt": "se_n4p0_Re1000_N728_diffusive_ckpt.npz",
+    "lock": "se_n4p0_Re1000_N728_diffusive.lock"
+  },
+  "ckpt_sha256": "5c85a69ee0af6193ddb6803fc5bb97f4c6d296f67db26f2d28b6645d233b7f72",
+  "it": 475000,
+  "phase": "final",
+  "pre_done": 1,
+  "pre_converged": 0,
+  "pre_iters": 300000.0,
+  "pre_residual": 1.2351817121615831e-05,
+  "pre_ru": 0.00019203950967062317,
+  "hist_len": 96,
+  "last5_Ru": [
+    0.00851805282328703,
+    0.003216493465674207,
+    0.004667847541969734,
+    0.008198556998419867,
+    0.00502965634906412
+  ],
+  "last5_D": [
+    0.04074116814429675,
+    0.040568568315771554,
+    0.041057066889184125,
+    0.04095869226524896,
+    0.04090480579180756
+  ],
+  "last5_umax": [
+    0.9999809570748543,
+    1.0001643516485823,
+    1.0139308329149148,
+    1.0028430390924465,
+    1.0039599709700207
+  ],
+  "phase_transitions_it": [
+    300001
+  ]
+}

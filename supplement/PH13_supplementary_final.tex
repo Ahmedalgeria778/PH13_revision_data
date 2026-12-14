@@ -50,7 +50,7 @@ the verification chain of that solver: (i) the square-cavity baseline against th
 classic data of Ghia et al.\ (1982) (Table~\ref{tab:ghia}, Fig.~\ref{fig:ghia});
 (ii) the curved-boundary test against the exact rigid-rotation solution
 (Table~\ref{tab:rotation}); and (iii) the cross-validation of representative LBM
-fields against an independent finite-element (FEM) formulation
+fields against a finite-element (FEM) formulation
 (Table~\ref{tab:lbmfem}, Figs.~\ref{fig:lbmfem100}--\ref{fig:lbmfemconv}).
 Resolution changes are reported as sensitivity checks, not as asymptotic error
 bounds.
@@ -73,7 +73,7 @@ main manuscript uses $U_{\mathrm{lid}}=1$ and $L=2$, i.e.\
 $\nu=U_{\mathrm{lid}}L/Re=2/Re$; the conversions
 $u_{\mathrm{lbm}}=u\,U_{\mathrm{ref}}$ and
 $x_{\mathrm{lbm}}=x\,L_{\mathrm{char}}/2$ (a coordinate running over
-$x\in[-a,a]=[-1,1]$ therefore spans $L_{\mathrm{char}}$ lattice units)
+$x\in[-a,a]=[-1,1]$ spans $L_{\mathrm{char}}$ lattice units)
 relate the two reference systems and
 give the same physical Reynolds number, at every resolution. The curved superelliptic
 boundary is treated with the interpolated bounce-back scheme of Bouzidi et
@@ -88,11 +88,16 @@ the check becoming active only after 500 iterations. This is the historical
 production diagnostic; the vector-valued variant
 $\max_{\mathrm{fluid}}|\mathbf{u}(k)-\mathbf{u}(k-100)|_2$ was evaluated only
 for the two $Re=1000$, $N=728$ continuation fields certified in
-Sec.~\ref{sec:temporal}. No iteration cap is applied to any run: convergence is the only
-stopping criterion, and each converged field therefore carries its own
-iteration count and stopping residual. Across the retained final fields listed in Sec.~S11, each indexed by
+Sec.~\ref{sec:temporal}. No iteration cap is applied to the standard production runs: convergence is the only
+stopping criterion, and each converged field carries its own
+iteration count and stopping residual. The two-phase B-diffusive campaign
+has a prescribed cap on its pre-relaxation stage; for $n=4$, $N=728$ that
+stage stopped at the cap and the resulting deviation is documented in
+Sec.~\ref{sec:spatial}, where the field is handled through a separately
+defined a posteriori validation. The $n=2$ and $n=8$ $N=728$ fields are
+accepted by the standard route. Across the retained final fields listed in Sec.~S11, each indexed by
 its exponent, Reynolds number, resolution and lid law, every stopping residual
-lies strictly below the threshold, spanning $7.20\times10^{-9}$ to
+lies below the threshold, spanning $7.20\times10^{-9}$ to
 $9.9999\times10^{-9}$, while the iteration counts needed to reach it span
 $3.86\times10^{4}$ to $7.76\times10^{5}$. The square-cavity baseline of
 Table~\ref{tab:ghia} obeys the same convergence-only policy through the same
@@ -165,7 +170,7 @@ Table~\ref{tab:ghia}.}
 
 \subsection{Curved-boundary test (exact rigid rotation)}
 The curved-boundary implementation is verified against the exact stationary
-solution $u=(y,-x)$ of a fully rotating disk, which is independent of $Re$.
+solution $u=(y,-x)$ of a fully rotating disk, which does not depend on $Re$.
 At fixed lid velocity the $L_2$ error of this test stagnates near $10^{-3}$ as
 the grid is refined, because the residual error is set by the lattice Mach
 number of the fixed $U_{\mathrm{lid}}$. Table~\ref{tab:rotation} reports the same
@@ -217,7 +222,7 @@ $N$ & $U_{\mathrm{lid}}$ & $L_2$ & $L_\infty$ & Iterations & Residual \\
 \subsection{LBM--FEM cross-validation over the superelliptic family}
 \label{sec:solverc}
 
-To validate the MRT-LBM solver across the geometric family, an independent cross-validation is performed against a Taylor--Hood quadratic-velocity/linear-pressure (P2/P1) finite-element solver. Table~\ref{tab:lbmfem} reports interior relative $L_2$ discrepancies at the available $(N,Re)$ comparison levels, including the reference resolution $N=128$ at $Re=400$ for the sharpest
+To validate the MRT-LBM solver across the geometric family, a cross-validation is performed against a Taylor--Hood quadratic-velocity/linear-pressure (P2/P1) finite-element solver. Table~\ref{tab:lbmfem} reports interior relative $L_2$ discrepancies at the available $(N,Re)$ comparison levels, including the reference resolution $N=128$ at $Re=400$ for the sharpest
 member ($n=1.25$, discrepancy $1.39\%$) and the near-square member ($n=4$,
 discrepancy $0.78\%$). At fixed finite-element mesh, halving the lattice spacing
 reduces the $n=4$ discrepancy from $1.45\%$ to $0.78\%$, locating the dominant
@@ -225,7 +230,7 @@ remaining difference on the lattice side. The pointed tip remains the worst
 case, consistent with the tighter radius of curvature resolved by the
 interpolated bounce-back scheme. The additional $N=256$ comparison decreases the
 discrepancy to $0.60\%$ and $0.25\%$, but refines both discretizations and
-therefore does not attribute the residual to either side.
+does not attribute the residual to either side.
 
 The resolution study in Fig.~\ref{fig:lbmfemconv} shows that the interior LBM--FEM discrepancy decreases from $1.48\times10^{-2}$ at $N=32$ to $2.20\times10^{-3}$ at $N=96$ on the circle at $Re=100$. This decrease is reported as a sensitivity check over the tested grids; it is not used to claim a converged asymptotic error or to transfer a formal convergence rate to the production cases.
 
@@ -234,10 +239,10 @@ The resolution study in Fig.~\ref{fig:lbmfemconv} shows that the interior LBM--F
 \begin{table}[H]
 \centering
 \caption{Interior relative $L_2$ discrepancy (\%) between MRT-LBM and the
-independent Taylor--Hood $\mathbb{P}_2/\mathbb{P}_1$ FEM solution, tabulated by
+separate Taylor--Hood $\mathbb{P}_2/\mathbb{P}_1$ FEM solution, tabulated by
 comparison level. The lattice resolution $N$ and the finite-element refinement
-$n_{\mathrm{refs}}$ are independent discretization levels and are not matched
-to one another; each row therefore states the mesh it actually used, as
+$n_{\mathrm{refs}}$ are separate discretization levels and are not matched
+to one another; each row states the mesh it actually used, as
 triangle and total-unknown counts ($2(V+E)+V$) measured on the assembled
 mesh, so that the finite-element side of every comparison is fully specified.
 $N=64$ at $Re=100$ and $N=96$ at $Re=400$ are the original cross-checks;
@@ -272,7 +277,7 @@ $Re=400$, $N=256$, $n_{\mathrm{refs}}=7$, $65\,536$ triangles, $296\,195$ unknow
 \end{tabular}%
 }
 \end{table}
-\noindent{\small\textit{Alt text:} Interior relative $L_2$ discrepancy (\%) between MRT-LBM and the independent Taylor--Hood $\mathbb{P}_2/\mathbb{P}_1$ FEM solution, tabulated by comparison level. The lattice resolution $N$ and the finite-element refinement $n_{\mathrm{refs}}$ are independent discretization levels and are not matched to one another; each row therefore states the mesh it actually used, as triangle and total-unknown counts ($2(V+E)+V$) measured on the assembled mesh, so that the finite-element side of every comparison is fully specified. $N=64$ at $Re=100$ and $N=96$ at $Re=400$ are the original cross-checks; $N=128$ at $Re=400$ brings the comparison to the reference resolution of the database and $n=1.25$ to the family, and it is made against the same $74\,371$-unknown mesh as the $N=96$ row; $N=256$ at $Re=400$ is an additional refined comparison, and because it refines the lattice and the finite-element mesh together ($65\,536$ triangles, $296\,195$ unknowns) it cannot attribute the residual to either side --- it only checks that the discrepancy decreases and that the pointed tip stays the worst of the family. At that level the discrepancy is evaluated on the intersection of the two discretizations: $24$ of the $60\,132$ LBM fluid nodes of the $n=4$ case fall outside the assembled triangulation and are excluded from both metrics, against $0$ for $n=1.25$. All LBM residuals are below $10^{-8}$; every FEM solve converged, in $22$ Picard iterations at $n_{\mathrm{refs}}=6$ and in $18$ and $22$ at $n_{\mathrm{refs}}=7$.}\par
+\noindent{\small\textit{Alt text:} Interior relative $L_2$ discrepancy (\%) between MRT-LBM and the separate Taylor--Hood $\mathbb{P}_2/\mathbb{P}_1$ FEM solution, tabulated by comparison level. The lattice resolution $N$ and the finite-element refinement $n_{\mathrm{refs}}$ are separate discretization levels and are not matched to one another; each row states the mesh it actually used, as triangle and total-unknown counts ($2(V+E)+V$) measured on the assembled mesh, so that the finite-element side of every comparison is fully specified. $N=64$ at $Re=100$ and $N=96$ at $Re=400$ are the original cross-checks; $N=128$ at $Re=400$ brings the comparison to the reference resolution of the database and $n=1.25$ to the family, and it is made against the same $74\,371$-unknown mesh as the $N=96$ row; $N=256$ at $Re=400$ is an additional refined comparison, and because it refines the lattice and the finite-element mesh together ($65\,536$ triangles, $296\,195$ unknowns) it cannot attribute the residual to either side --- it only checks that the discrepancy decreases and that the pointed tip stays the worst of the family. At that level the discrepancy is evaluated on the intersection of the two discretizations: $24$ of the $60\,132$ LBM fluid nodes of the $n=4$ case fall outside the assembled triangulation and are excluded from both metrics, against $0$ for $n=1.25$. All LBM residuals are below $10^{-8}$; every FEM solve converged, in $22$ Picard iterations at $n_{\mathrm{refs}}=6$ and in $18$ and $22$ at $n_{\mathrm{refs}}=7$.}\par
 
 
 \begin{figure}[H]
@@ -373,9 +378,9 @@ control and is not used to claim convergence.}
 \label{sec:fem_selfconv_supp}
 \input{selfconv_tables}
 
-The FEM/LBM comparison of Sec.~\ref{sec:solverc} mixes two questions: how far an independent Taylor--Hood solution is from the lattice field (a cross-method discrepancy), and how far the FEM solution itself is from its continuum limit (a discretization uncertainty). We separate them here. Three systematically refined P2/P1 meshes ($n_{\rm refs}=4,5,6$; $N_{\rm tri}=1024,4096,16384$) are used at $Re=1000$ for each geometry. The measured characteristic size is $h=\sqrt{A/N_{\rm tri}}$ and the measured ratios are $r_{21}=h_1/h_2$ and $r_{32}=h_2/h_3$ (Table~\ref{tab:femmeshes_c}); the observed order solves $|\Delta_{12}|/|\Delta_{23}|=(r_{21}^{p}-1)/(1-r_{32}^{-p})$, so no $r=2$ is assumed. The fine-grid GCI is $F_s|\Delta_{23}|/|\phi_3|/(r_{32}^{p}-1)$, with $F_s=1.25$, and is reported only when the sequence is monotone and the observed order lies in $[0.3,6]$; outside this window the order is ill-conditioned and only the $5\to6$ mesh change is quoted.
+The FEM/LBM comparison of Sec.~\ref{sec:solverc} mixes two questions: how far a Taylor--Hood solution is from the lattice field (a cross-method discrepancy), and how far the FEM solution itself is from its continuum limit (a discretization uncertainty). We separate them here. Three systematically refined P2/P1 meshes ($n_{\rm refs}=4,5,6$; $N_{\rm tri}=1024,4096,16384$) are used at $Re=1000$ for each geometry. The lattice fields of this family use $N=512$ and a lid regularized over $\ell/L_c=0.05$ at each moving/stationary junction, and the FEM solves use the same regularized lid. It is a self-contained cross-validation family, not the tangential production law used in Sec.~\ref{sec:solverc}. The measured characteristic size is $h=\sqrt{A/N_{\rm tri}}$ and the measured ratios are $r_{21}=h_1/h_2$ and $r_{32}=h_2/h_3$ (Table~\ref{tab:femmeshes_c}); the observed order solves $|\Delta_{12}|/|\Delta_{23}|=(r_{21}^{p}-1)/(1-r_{32}^{-p})$, so no $r=2$ is assumed. The fine-grid GCI is $F_s|\Delta_{23}|/|\phi_3|/(r_{32}^{p}-1)$, with $F_s=1.25$, and is reported only when the sequence is monotone and the observed order lies in $[0.3,6]$; outside this window the order is ill-conditioned and only the $5\to6$ mesh change is quoted.
 
-For $n=2$, $D_{\rm FEM}$ is \emph{oscillatory} across the three grids ($D_4,D_5,D_6$ = 0.04366, 0.04206, 0.04238); the classical GCI is therefore not applicable and the mesh spread 0.75\% is quoted as a sensitivity rather than a calibrated uncertainty. For $n=4$, $D_{\rm FEM}$ is monotone but the three-grid order is ill-conditioned ($p=9.14$; $D_5$ and $D_6$ differ by only 0.02\%), so the GCI is withheld and that mesh change is quoted as the sensitivity. For $n=8$, $D_{\rm FEM}$ decreases monotonically but the increments grow between the two finest grids ($D_4,D_5,D_6$ = 0.05588, 0.05486, 0.05277; $|\Delta_{23}|>|\Delta_{12}|$), so the triplet is not in the asymptotic range; the GCI is withheld and the 3.97\% mesh change is quoted as a sensitivity. 
+For $n=2$, $D_{\rm FEM}$ is \emph{oscillatory} across the three grids ($D_4,D_5,D_6$ = 0.04366, 0.04206, 0.04238); the classical GCI is not applicable and the mesh spread 0.75\% is quoted as a sensitivity rather than a calibrated uncertainty. For $n=4$, $D_{\rm FEM}$ is monotone but the three-grid order is ill-conditioned ($p=9.14$; $D_5$ and $D_6$ differ by only 0.02\%), so the GCI is withheld and that mesh change is quoted as the sensitivity. For $n=8$, $D_{\rm FEM}$ decreases monotonically but the increments grow between the two finest grids ($D_4,D_5,D_6$ = 0.05588, 0.05486, 0.05277; $|\Delta_{23}|>|\Delta_{12}|$), so the triplet is not in the asymptotic range; the GCI is withheld and the 3.97\% mesh change is quoted as a sensitivity. 
 
 Table~\ref{tab:femgci_c} also reports the core ($\mathrm{dist}>\delta$) and wall-band ($\mathrm{dist}\le\delta$) dissipation with $\delta=0.05L_c=0.1$, the kinetic energy, the velocity-gradient norm and the streamfunction extremum. The wall band carries most of the dissipation; its convergence is the relevant test for the near-wall dynamics, while the core value is small and correspondingly more sensitive to the mesh. These are FEM-only quantities: they measure the numerical uncertainty of the reference solution, not the physical agreement with the lattice field.
 
@@ -389,9 +394,20 @@ Where the three-grid GCI is applicable, the fine-grid discretization uncertainty
 \end{figure}
 \noindent{\small\textit{Alt text:} Six-panel log--log convergence plot of the Campaign-C FEM observables against the measured mesh size for the three superellipse geometries; the panels show total, core and wall-band dissipation, kinetic energy, velocity-gradient norm and streamfunction extremum, with observed orders and fine-grid GCI where applicable.}\par
 
-The total dissipation does not admit a calibrated three-grid GCI on these meshes: the sequence is oscillatory at $n=2$, non-asymptotic (growing increments) at $n=8$ and order-ill-conditioned at $n=4$, so the $5\to6$ changes (0.75\%, 0.02\% and 3.97\%, respectively) are sensitivities, not uncertainties. The FEM/LBM comparison is therefore made on the gradient-valid common support rather than on $D_{\rm FEM}^{\Omega}$. There, the support-matched FEM value moves toward the fixed lattice value as the mesh is refined (for $n=8$, $\varepsilon_D=14.3\to7.2\to0.76\%$), which locates the coarse-grid mismatch on the FEM side; the single fine-grid agreement of 0.76\% is nevertheless reported as a support-matched comparison at $n_{\rm refs}=6$, not as a converged asymptotic error.
+The total dissipation does not admit a calibrated three-grid GCI on these meshes: the sequence is oscillatory at $n=2$, non-asymptotic (growing increments) at $n=8$ and order-ill-conditioned at $n=4$, so the $5\to6$ changes (0.75\%, 0.02\% and 3.97\%, respectively) are sensitivities, not uncertainties. The FEM/LBM comparison is made on the gradient-valid common support rather than on $D_{\rm FEM}^{\Omega}$. There, the support-matched FEM value moves toward the fixed lattice value as the mesh is refined (for $n=8$, $\varepsilon_D=14.3\to7.2\to0.76\%$), which locates the coarse-grid mismatch on the FEM side; the single fine-grid agreement of 0.76\% is nevertheless reported as a support-matched comparison at $n_{\rm refs}=6$, not as a converged asymptotic error.
 
 The cross-method comparison is reported separately in Table~\ref{tab:femlbm_c}. On the common support, $E_u$ and $E_{\nabla u}$ decrease monotonically as the FEM mesh is refined, which identifies the coarse-mesh FEM discretization, not a genuine physical disagreement, as a substantial part of the coarse-grid mismatch. At the finest mesh the relative gradient discrepancy is 3.50\% ($n=2$), 5.01\% ($n=4$) and 15.11\% ($n=8$). The $n=8$ figure is \emph{not} a global bulk gradient agreement: as shown below, 99.6\% of its squared gradient discrepancy is confined to the wall band and its core value is only about 1.8\%. We do \emph{not} apply a GCI to $\varepsilon_D$: it is a difference between two methods and is not consistently monotone across geometries and mesh levels (it reverses between the two finest meshes at $n=2$, $7.89\to0.28\to0.63\%$, and at $n=4$, $13.55\to0.73\to0.87\%$, while it decreases monotonically at $n=8$), so a classical observed order would be meaningless. The full-domain kinetic energy, for which both methods integrate the same quantity, agrees to 0.01\% ($n=2$), 0.49\% ($n=4$) and 1.01\% ($n=8$) at the finest mesh, confirming that the integral energetics is well resolved even where pointwise gradients remain delicate.
+
+The two FEM ladders in this supplement are separate datasets. The production
+tangential lid gives $D_{\rm FEM}=0.049404$, $0.050635$ and $0.054848$ at
+$n=2,4,8$ on the $n_{\rm ref}=6$ mesh (Table~\ref{tab:fem_moved}), and these
+are the values behind the common-support mismatches $\varepsilon_D=3.86\%$,
+$3.94\%$ and $2.62\%$ of Table~\ref{tab:commonsupport}. The regularized family
+used here gives $0.042378$, $0.044265$ and $0.052766$ on the same mesh, lower
+by $14\%$, $13\%$ and $4\%$, and its mismatches are the $0.63\%$, $0.87\%$ and
+$0.76\%$ of Table~\ref{tab:femlbm_c}. Neither family is grid-converged. The
+smaller regularized mismatch belongs to that boundary condition and is not
+claimed for the production lid.
 
 \begin{figure}[H]
 \centering
@@ -429,7 +445,7 @@ $9.9999\times10^{-9}$ (below $1\times10^{-8}$), and positive minimum density.
 Because the tangential moving-lid boundary condition
 $u_w=U_{\mathrm{lid}}(m_y,-m_x)$ is not invariant under reflection
 $x\mapsto-x$, mirror symmetry is not a valid consistency criterion for
-this dataset and is therefore excluded from this check
+this dataset and is excluded from this check
 (\emph{not applicable} status). Fig.~\ref{fig:areaerror} shows the spatial
 distribution of the area error over the $n\times Re$ grid.
 
@@ -445,17 +461,17 @@ excursion rather than a systematic feature of the database.
 
 Recomputing the same diagnostic on the $50$-case $N=256$ campaign confirms
 this reading. The per-case maximum scales with the stencil length, as expected
-for a finite-difference derivative of a discrete field: its median over the
-database rises from $1.31$ at $N=128$ ($190$ cases) to $2.43$ at $N=256$
+for a finite-difference derivative of a discrete field: the median of the
+per-case maxima rises from $1.31$ at $N=128$ ($190$ cases) to $2.43$ at $N=256$
 ($50$ cases). The individual outlier grows on that same trend, from $1.67$ to
-$2.72$ --- a factor $1.63$, against $1.85$ for the median --- which is what a
+$2.72$ --- a factor $1.63$, against $1.85$ for that median --- which is what a
 tip-localised structure whose discrete gradient steepens with $h$ does, and not
 what a spurious error does: refining resolves it further instead of removing
 it. The case $(n,Re)=(1.25,1000)$ still carries the largest value,
 $\max|\nabla\cdot u|=2.72$, but now by only $12\,\%$ above the $N=256$ median
 (against $27\,\%$ at $N=128$), and the maximum migrates to the opposite tip
 ($x\approx0.977$, $y\approx0.012$) with the left--right asymmetry of the
-tangential drive. The excursion is therefore a resolution-scaling
+tangential drive. The excursion is a resolution-scaling
 finite-difference signature of the sharp tip, not a physical divergence of
 the field. Its weight in the reported observables is negligible: removing the
 single worst cell changes $D/A$ by $-0.06\,\%$ at $N=128$ and $-0.07\,\%$ at
@@ -573,7 +589,7 @@ $n=8,Re=1000$          & 1.027 & 24.5  & $-0.361$ & 2 / 1 & 0.0284 & 0.421 & 9.6
 
 \subsection{Area-normalized kinetic energy and dissipation}
 Table~\ref{tab:grid190} gives the per-case energy and dissipation values for all $190$ cases,
-and Table~\ref{tab:energy30} lists the subset at the three central Reynolds numbers. The interpretation of those columns --- the
+and Table~\ref{tab:energy30} lists the subset at the three Reynolds numbers. The interpretation of those columns --- the
 non-monotonicity of $D/A$, the geometry of its sampled minimum, and the
 distinction between minimizing $D$ and minimizing $D/A$ --- is given in
 the physical-analysis sections of the main text and is not repeated here. The
@@ -764,7 +780,7 @@ $n_{\rm samples}$ & $w/L_c$ & $\kappa_{w,\max}$ & $\kappa_{w,\rm rms}$ & $f_{\rm
 
 \begin{table}[H]
 \centering
-\caption{Geometry-only curvature metrics (independent of $Re$).}
+\caption{Geometry-only curvature metrics (no $Re$ dependence).}
 
 
 
@@ -787,7 +803,7 @@ $n$ & $\kappa_{w,\max}$ & $\kappa_{w,\rm rms}$ & $f_{\rm sharp}$ & $\langle|\kap
 \bottomrule
 \end{tabular}}
 \end{table}
-\noindent{\small\textit{Alt text:} Geometry-only curvature metrics (independent of $Re$).}\par
+\noindent{\small\textit{Alt text:} Geometry-only curvature metrics (no $Re$ dependence).}\par
 
 
 The maximum curvature is minimal at the circle and rises both at
@@ -864,7 +880,7 @@ same integrand as in Eq.~\eqref{eq:mech_factor},
   =\frac{D_{\rm wall}}{A_{\rm mask}}+\frac{D_{\rm core}}{A_{\rm mask}},
   \qquad A_{\rm mask}=N_M\Delta x^2 .
 \]
-The dataset comprises $253$ cases and two band widths, hence $506$ rows. The
+The dataset comprises $253$ cases and two band widths, giving $506$ rows. The
 maximum absolute additivity residual over all rows is $2.78\times10^{-17}$.
 
 \begin{table}[H]
@@ -1003,7 +1019,7 @@ at $r_0>0$, $N=128$/$256$ and $n_{\mathrm{ref}}=6/7$ was not run, so the omitted
 layer is not resolved across meshes here. Both solvers use the same
 $D=2\nu\int S:S\,dA$ convention. For $n=4$, $Re=1000$,
 $D_{\rm LBM}^{M}=0.02558962$, $D_{\rm FEM}^{M}=0.02461972$ and
-$\varepsilon_D=3.94\%$. The quantity labeled
+$\varepsilon_D=3.94\%$. These values use the production tangential lid. The regularized-lid family of Sec.~\ref{sec:fem_selfconv_supp} gives a smaller common-support mismatch ($0.63$--$0.87\%$ at $Re=1000$) under a different boundary condition, and the two are kept separate. The quantity labeled
 ``rel.\ $D$ error'' in the gradient-reconstruction table is
 $|D_{\rm FD,lattice}-D_{\rm exact,lattice}|/D_{\rm exact,lattice}$: it compares
 two gradient reconstructions at lattice points sampled from a saved FEM field,
@@ -1015,7 +1031,7 @@ absolute validation or a verified lid-power balance.
 \section{FEM mesh, iteration and junction budget}
 \label{sec:fem_budget}
 
-The independent solver is a Taylor--Hood P2/P1 Navier--Stokes implementation.
+The FEM solver is a Taylor--Hood P2/P1 Navier--Stokes implementation.
 The saddled system is assembled with $\nu=U_{\rm lid}L_c/Re$ and solved by
 Picard iteration with relaxation $1$ and a relative $L_2$ velocity tolerance
 $10^{-9}$. The verification ladder used $U_{\rm lid}=1$, $a=1$,
@@ -1053,7 +1069,7 @@ boundary links. The radial mesh retains cardinal nodes at $(\pm1,0)$ to
 machine precision. A runtime check on the executed meshes gives:
 
 \begin{itemize}
-  \item right junction $(+1,0)$: $y=0$ exactly, assigned to the fixed wall;
+  \item right junction $(+1,0)$: $y=0$, assigned to the fixed wall;
   \item left junction $(-1,0)$: $y=+1.22\times10^{-16}$, assigned to the
         moving wall by the strict $y>0$ test.
 \end{itemize}
@@ -1075,7 +1091,7 @@ the FEM assignment is by a strict nodal $y>0$ test, without blending. The left-j
 
 This machine-precision asymmetry (Fig.~\ref{fig:femjunction_supp}) is a
 discrete implementation detail, not a physical regularization. The FEM junction
-contribution is therefore mesh-sensitive in the same way as the LBM junction
+contribution is mesh-sensitive in the same way as the LBM junction
 diagnostic. Direct 5-to-6 mesh changes in $D_{\rm FEM}$ are $1.32\%$--$8.46\%$;
 they are reported as mesh sensitivity only, with no Richardson extrapolation.
 
@@ -1084,7 +1100,7 @@ they are reported as mesh sensitivity only, with no Richardson extrapolation.
 
 The first cutoff test used disk radii proportional to the lattice spacing, so
 it could not distinguish a fixed physical exclusion from a refinement effect.
-We therefore recomputed the comparison on thirty matched cases with a fixed
+We recomputed the comparison on thirty matched cases with a fixed
 junction-disk radius
 $r_0\in\{0,0.125,0.25,0.5\}$ measured in the paper coordinates
 $x,y\in[-1,1]$ ($L_c=2$). The two junction disks are excluded from the
@@ -1224,7 +1240,7 @@ $\theta\in[0,\pi/2]$,
   \label{eq:lmov}
 \end{equation}
 The integral has integrable algebraic endpoint singularities for $n>2$;
-an independent Cartesian quadrature with $t=1-u^n$ was used as the
+a separate Cartesian quadrature with $t=1-u^n$ was used as the
 authoritative value at $60$-digit working precision.
 
 \begin{table}[H]
@@ -1269,11 +1285,11 @@ are not converged fields. The available $P_{\rm lid}$ series was obtained
 either from those intermediate populations
 or from dedicated solver runs, and not from the converged macroscopic fields.
 It increases with resolution and gives $P/\Phi=4.268$, $2.439$, $1.778$ and
-$1.465$ at $N=64,128,256,512$. It is therefore not a grid-converged
+$1.465$ at $N=64,128,256,512$. It is not a grid-converged
 power--dissipation balance.
 
 A stress-based reconstruction from $(\rho,\mathbf{u})$ is not a substitute. It
-would require wall traction on $\Gamma_{\rm mov}$, hence pressure and velocity
+would require wall traction on $\Gamma_{\rm mov}$, which needs pressure and velocity
 gradients at the moving boundary on a common support. The computed fields retain
 a cutoff-defined gradient mask, the two junctions are points of discontinuous
 Dirichlet data, and the pressure diagnostic in Sec.~\ref{sec:energy} fails by a
@@ -1327,7 +1343,7 @@ The diffusive-scaling control is a separate auxiliary campaign at $n=4$ and
 $Re=1000$, distinct from the production inventory. Its $N=128$ field is the
 unmodified production field, reused rather than recomputed; only the
 $N=256$, $384$ and $512$ fields are additional diffusively scaled runs. The
-$N=128$ field is therefore not counted twice in the campaign totals.
+$N=128$ field is not counted twice in the campaign totals.
 
 
 The labels used in the fit and crossing tables are defined as follows:
@@ -1382,7 +1398,7 @@ $Re$ & quantity & 3-pt $n^*$ & 5-pt $n^*$ & argmin & 5-pt margin (\%) \\
 \bottomrule
 \end{tabular}}
 \end{table}
-\noindent{\small\textit{Alt text:} Fit-window sensitivity on the $N=128$ union at the three central Reynolds numbers. The margin is the relative depth difference between the fitted vertex and the sampled argmin; a negative value means the fitted vertex lies above the sample minimum.}\par
+\noindent{\small\textit{Alt text:} Fit-window sensitivity on the $N=128$ union at the three Reynolds numbers. The margin is the relative depth difference between the fitted vertex and the sampled argmin; a negative value means the fitted vertex lies above the sample minimum.}\par
 
 
 For $D/A_{\rm mask}$, the three-point supports are
@@ -1394,7 +1410,7 @@ supports are $\{2,2.25,2.5,2.75,3\}$, $\{2.25,2.5,2.75,3,3.25\}$ and
 $\{2.25,2.5,3,4,5\}$, respectively. In particular, the $n=2.25$ sample belongs
 to the $D$ fit at $Re=1000$; it is not a missing point of the $D/A_{\rm mask}$
 fit, whose five-point support is $\{2.5,3,4,5,6\}$. At $Re=100$, $N=256$
-values exist only for $n=2.5,3,4$; the reported minimum is therefore a minimum
+values exist only for $n=2.5,3,4$; the reported minimum is a minimum
 among the available matched configurations, not a global minimum over
 $1.25\le n\le8$.
 
@@ -1480,7 +1496,7 @@ resolution-sensitive; only matched-grid fitted locations are compared.
 \section{Dedicated corner-eddy study at the near-square end}\label{sec:corner}
 
 The corner structure examined in the near-square section of the main text is
-investigated here on independent realizations of the superelliptic cavity at
+investigated here on separate realizations of the superelliptic cavity at
 $n=8$ with the tangential lid law, computed with the reference MRT solver of
 Sec.~\ref{sec:solver} and its interpolated bounce-back scheme for curved walls.
 Four uniformly refined grids ($N=64$, $128$, $256$, $512$) at $Re=1000$ and a
@@ -1567,11 +1583,11 @@ with conventional square-cavity implementations one may define a projected
 tangential law by taking a horizontal translation $\mathbf{e}_x$ and projecting
 it onto the local tangent,
 $\mathbf{u}_{\rm lid}^{\rm proj}=U_{\rm lid}(\mathbf{e}_x\cdot\mathbf{t})\mathbf{t}$,
-with $\mathbf{t}=(m_y,-m_x)$. This law is impermeable and reduces exactly to the
+with $\mathbf{t}=(m_y,-m_x)$. This law is impermeable and reduces to the
 classical uniform lid on a straight horizontal edge. It also removes the
 reference-law velocity discontinuity: $\mathbf{u}_{\rm lid}^{\rm proj}\cdot e_x
 =U_{\rm lid}m_y^2\to0$ at $(\pm1,0)$, so the projected velocity approaches the
-stationary lower arc continuously. It is therefore a coupled forcing and
+stationary lower arc continuously. It is a coupled forcing and
 junction control, not an isolated geometry perturbation.
 
 The targeted control covers $n=1.5,2,4,8$ at $Re=100$ and $Re=1000$ on $N=128$,
@@ -1633,7 +1649,7 @@ prescribed forcing norm. Both normalizations are reported because they answer
 different questions; neither turns this paired run into an isolation of
 geometry. The sampled minimum moves from $n=4$ to $n=2$ on the three complete
 ladders, but the sampled set is only $\{1.5,2,4,8\}$. The continuous projected
-argmin is therefore bracketed between $n=1.5$ and $n=4$; no optimum at exactly
+argmin is therefore bracketed between $n=1.5$ and $n=4$; no optimum at
 $n=2$ is resolved. The raw depth falls from $36.4\%$ to $13.1\%$ at $N=128$,
 $Re=100$, from $33.4\%$ to $5.0\%$ at $N=128$, $Re=1000$, and from $35.0\%$ to
 $4.1\%$ at $N=256$, $Re=1000$. Near-wall dissipation is not uniformly reduced:
@@ -1648,7 +1664,7 @@ Resolution drift is not removed by eliminating the tangential-law junction
 jump. At $Re=1000$, the $N=256/N=128$ change in $D/A_{\rm mask}$ under the
 projected law is $+16.3\%$, $+17.3\%$, $+25.0\%$ and $+29.5\%$ at
 $n=1.5,2,4,8$; the paired tangential values are $+26.1\%$, $+23.2\%$,
-$+23.1\%$ and $+21.9\%$. The projected family therefore drifts as much as, and
+$+23.1\%$ and $+21.9\%$. The projected family drifts as much as, and
 at the two largest exponents more than, the discontinuous family. The junction
 velocity jump alone cannot explain the resolution sensitivity; near-wall
 gradients and bulk discretization remain plausible contributors. The largest
@@ -1735,13 +1751,15 @@ $N=512$ extB & $D$ & $2.5/3$ & no crossing & -- & $0.9852$, $0.9885$ \\
 
 \begin{table}[H]
 \centering
-\caption{Directly integrated FEM dissipation at $Re=1000$ for mesh levels
-$n_{\rm ref}=4,5,6$, with the lattice reconstruction diagnostics at $N=128$.
-The mesh change is reported directly; no Richardson estimate is used.}
+\caption{Directly integrated FEM dissipation for the production tangential
+lid at $Re=1000$ for mesh levels $n_{\rm ref}=4,5,6$, with the lattice
+reconstruction diagnostics at $N=128$. The mesh change is reported directly;
+no Richardson estimate is used. This is not the regularized-lid family of
+Sec.~\ref{sec:fem_selfconv_supp}.}
 \label{tab:fem_moved}
 \tabbox{\input{fem_table}}
 \end{table}
-\noindent{\small\textit{Alt text:} Directly integrated FEM dissipation at $Re=1000$ for mesh levels $n_{\rm ref}=4,5,6$, with the lattice reconstruction diagnostics at $N=128$. The mesh change is reported directly; no Richardson estimate is used.}\par
+\noindent{\small\textit{Alt text:} Directly integrated FEM dissipation for the production tangential lid at $Re=1000$ for mesh levels $n_{\rm ref}=4,5,6$, with the lattice reconstruction diagnostics at $N=128$. The mesh change is reported directly; no Richardson estimate is used. This is not the regularized-lid family.}\par
 
 
 \begin{table}[H]
@@ -1806,7 +1824,7 @@ is claimed.}
 To test whether the residual resolution drift of the production family is a
 lattice-Mach effect, we reran the $n=4$, $Re=1000$ cases at $N=128,256,384,512$
 with $U_{\mathrm{lid}}(N)=0.05\times128/N$ and nearly fixed
-$\tau\simeq0.519$. The lattice Mach number therefore decreases as $1/N$, while
+$\tau\simeq0.519$. The lattice Mach number decreases as $1/N$, while
 $Re$ and the gradient-valid quadrature are unchanged. Table~\ref{tab:diffusive}
 compares these fields with the original production fields at the same physical
 junction radii. The $N=128$ fields agree by construction because $U_{\rm lid}$
@@ -1857,7 +1875,7 @@ to the $N=512$ value, the $N=128$ value of $D_{r_0=0.5}$ is $16.9\%$ lower, and
 the observed order remains about $1.01$ (equal-doubling order $1.04$); the
 corresponding $N=128$ values of $D_{\rm core}$ are $2.8\%$ and $6.7\%$ higher
 at $\delta=0.05L_c$ and $0.10L_c$, with no positive fitted order. The remaining
-resolution drift is therefore associated with the near-wall support that
+resolution drift is associated with the near-wall support that
 remains after junction excision, not with a first-order drift of the core
 gradients on a fixed physical support. This diagnostic is not a continuum
 certification.
@@ -1876,7 +1894,7 @@ certification.
 The two Campaign-B fields at $Re=1000$ and $N=728$ ($n=2$ and $n=8$) were
 continued from their archived states ($3\,766\,800$ and $3\,142\,700$
 iterations, respectively) for up to $150\,000$ additional steps. No
-iteration cap was applied: each continuation stopped only when the robust
+iteration cap was applied: each continuation stopped only when the ten-window
 criterion was met, and the recorded stopping reason is
 \texttt{threshold\_streak\_reached} in both cases. The parent fields and
 their negative audit are preserved unchanged; the continuations carry
@@ -1890,7 +1908,7 @@ R_u(k)=\frac{\lVert\mathbf{u}(k)-\mathbf{u}(k-100)\rVert_2}
 \end{equation}
 where the norm runs over the $N_f$ fluid nodes and $k$ is the iteration
 index. The criterion is $R_u<10^{-8}$ on ten consecutive $100$-step windows,
-with the streak reset by any failing window. An independent, read-only
+with the streak reset by any failing window. A separate, read-only
 re-evolution of ten consecutive $100$-step windows from each saved field,
 which never modifies the saved array, gives
 $R_{u,\max}=6.149\times10^{-9}$ for $n=2$ and
@@ -1915,7 +1933,7 @@ used as an acceptance criterion.
 \centering
 \caption{Temporal convergence certificate for the two Campaign-B
 $Re=1000$, $N=728$ continuations. $R_{u,\max}$ and
-$R_{u,\mathrm{last}}$ are the independent ten-window audit values;
+$R_{u,\mathrm{last}}$ are the ten-window audit values;
 $\mathrm{d}u_{\max}$ is the historical scalar streamwise diagnostic and the
 vector column is the complementary vector-valued variant; the streak is the
 number of consecutive trailing $100$-step windows with $R_u<10^{-8}$ at the
@@ -1931,57 +1949,107 @@ Campaign B & 8 & $3\,292\,700$ & $6.836\times10^{-9}$ & $6.836\times10^{-9}$ & $
 \bottomrule
 \end{tabular}}
 \end{table}
-\noindent{\small\textit{Alt text:} Temporal convergence certificate for the two Campaign-B $Re=1000$, $N=728$ continuations, listing the independent ten-window normalized velocity residual, the historical streamwise and vector-valued $dU_{\max}$ diagnostics, and the trailing passing streak; both fields satisfy $R_u<10^{-8}$ on ten consecutive windows and the streamwise diagnostic stays far below $10^{-8}$.}\par
+\noindent{\small\textit{Alt text:} Temporal convergence certificate for the two Campaign-B $Re=1000$, $N=728$ continuations, listing the ten-window normalized velocity residual, the historical streamwise and vector-valued $dU_{\max}$ diagnostics, and the trailing passing streak; both fields satisfy $R_u<10^{-8}$ on ten consecutive windows and the streamwise diagnostic stays far below $10^{-8}$.}\par
 
-\section{Spatial-resolution sensitivity of the certified B-diffusive triplets}
+\section{Spatial-resolution sensitivity of the B-diffusive three-resolution datasets}
 \label{sec:spatial}
 
-The $N=256$ and $N=512$ B-diffusive fields at $Re=1000$ for $n=2$ and $n=8$
+The $N=256$ and $N=512$ B-diffusive fields at $Re=1000$ for $n=2$, $n=4$ and $n=8$
 were computed with the same diffusive lid law $U_{\mathrm{lid}}(N)=0.05\times128/N$
 and the same two-phase protocol as the certified $N=728$ continuations. Each
-new field passed the independent ten-window audit without application
+new field passed the ten-window audit without application
 ($R_{u,\max}=9.935$, $9.825$, $9.911$ and $9.874\times10^{-9}$ for
-$n=2,N=256$; $n=8,N=256$; $n=2,N=512$; $n=8,N=512$). The $n=4$, $N=256$ field
-likewise passed ($R_{u,\max}=9.921\times10^{-9}$) and was promoted; its
-$N=512$ and $N=728$ partners are not used here. Table~\ref{tab:spatial} lists
-two distinct normalized quantities on stated supports: the core-support mean
+$n=2,N=256$; $n=8,N=256$; $n=2,N=512$; $n=8,N=512$). The $n=4$ fields at
+$N=256$ and $N=512$ likewise passed ($R_{u,\max}=9.921\times10^{-9}$ and
+$9.962\times10^{-9}$) and were promoted. The $n=4$, $N=728$ field is the $ext1$
+continuation, accepted here under the a posteriori validation
+(Sec.~\ref{sec:temporal}): its independent gate gives
+$R_{u,\max}=7.256\times10^{-9}$ over ten windows, and a further
+$50\,000$-step continuation under a separate identifier gives
+$6.712\times10^{-9}$ over ten windows ($5.99$--$6.71\times10^{-9}$). The
+continuation spans of the integrated observables agree between the two
+fields ($E_k$: $1.78$ against $1.85\times10^{-7}$; $D_{\mathrm{core}}$:
+$9.41$ against $9.27\times10^{-8}$; $D_{\mathrm{mask}}$: $4.22$ against
+$3.62\times10^{-8}$; $\psi_{\max}$: $1.91$ against $1.91\times10^{-7}$,
+relative). This is post-extension continuation stability, not independence
+from an alternative initialization. Its pre-relaxation stopped at the
+$300\,000$-step cap with $pre\_converged=False$; this deviation is recorded in
+its provenance and is not part of the standard protocol. Table~\ref{tab:spatial} lists
+three normalized quantities on stated supports: the core-support mean
 $d_{\mathrm{core}}=D_{\mathrm{core}}/A_{\mathrm{core}}$ on
-$M_{\delta,r_0}$ ($\delta/L_c=0.05$, $r_0=0.0625$), and the full-mask mean
-$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ on $M_{r_0}$.
-They must not be conflated. The core quantity is comparatively stable
-($n=2$: $1.71032$, $1.69620$, $1.69588\times10^{-3}$; $n=8$: $3.35933$,
-$3.31229$, $3.29891\times10^{-3}$), whereas the full-mask quantity still
-increases with refinement ($n=2$: $9.4821$, $10.3415$, $10.5942\times10^{-3}$;
-$n=8$: $8.5914$, $9.4558$, $9.7262\times10^{-3}$). Non-uniform Richardson
-fits to $d_{\mathrm{mask}}$ give apparent orders $1.06$ ($n=2$) and $0.95$
-($n=8$) and fine-grid GCI estimates of $6.6\%$ and $8.7\%$; with three levels
-these are indicative only and do not establish an asymptotic regime.
-This is a resolution-sensitivity study, not a spatial-convergence
-certification. It establishes spatial behaviour for $n=2$ and $n=8$ only;
-it does not by itself locate the global minimum of $D/A$ as a function of $n$.
+$M_{\delta,r_0}$ ($\delta/L_c=0.05$, $r_0=0.0625$); the full-mask mean
+$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ on the full
+gradient-valid mask $M$ (no junction excision, $r_0=0$); and an
+indicative total mean $d_{\mathrm{total}}=D_{\mathrm{total}}/A_{\mathrm{total}}$
+with $A_{\mathrm{total}}=A_{\mathrm{core}}+A_{\mathrm{wall}}$, which excises
+the junction disks ($r_0=0.0625$) and is reported only as a diagnostic. The
+mask and the excised total therefore differ by the junction disks: for
+$n=4$, $N=256$, $D_{\mathrm{mask}}=0.0326217$ against
+$D_{\mathrm{total}}=0.0296525$ and $A_{\mathrm{mask}}=3.647828$ against
+$A_{\mathrm{total}}=3.638724$. The three must not be
+conflated. The core quantity is comparatively stable
+($n=2$: $1.71032$, $1.69620$, $1.69588\times10^{-3}$; $n=4$: $2.88635$,
+$2.86119$, $2.85451\times10^{-3}$; $n=8$: $3.35933$, $3.31229$,
+$3.29891\times10^{-3}$), whereas $d_{\mathrm{mask}}$ still
+increases with refinement ($n=2$: $1.04590$, $1.21837$, $1.29201\times10^{-2}$;
+$n=4$: $0.89428$, $1.04334$, $1.10825\times10^{-2}$;
+$n=8$: $0.93388$, $1.08412$, $1.14732\times10^{-2}$), by $16.5\%$ and $6.0\%$
+($n=2$), $16.7\%$ and $6.2\%$ ($n=4$), and $16.1\%$ and $5.8\%$ ($n=8$). The
+indicative total mean grows more
+slowly ($n=2$: $9.4821$, $10.3415$, $10.5942\times10^{-3}$; $n=4$: $8.1491$,
+$8.9558$, $9.2186\times10^{-3}$; $n=8$: $8.5914$, $9.4558$,
+$9.7262\times10^{-3}$), by $9.1\%$ and $2.4\%$ ($n=2$), $9.9\%$ and $2.9\%$
+($n=4$), and $10.1\%$ and $2.9\%$ ($n=8$). Non-uniform Richardson fits to $d_{\mathrm{total}}$ give
+apparent orders $1.06$ ($n=2$) and $0.95$ ($n=8$) and fine-grid GCI estimates
+of $6.6\%$ and $8.7\%$. The same fits to $d_{\mathrm{mask}}$ give orders $0.44$
+and $0.46$ and GCI estimates of $43\%$ and $39\%$, because the support itself
+grows with $N$. With three levels these numbers are indicative only and do not
+establish an asymptotic regime. This is a resolution-sensitivity study, not a
+spatial-convergence certification. It establishes spatial behaviour for $n=2$,
+$n=4$ and $n=8$ only; it does not by itself locate the global minimum of $D/A$ as a
+function of $n$.
+
+The $n=4$, $N=728$ case is the only one concerned by a pre-relaxation deviation.
+The pre-relaxation runs at $U=0.05$ with the same $Re$, geometry and wall law as
+the final phase; only the lattice Mach scale differs, and the return to the
+exact diffusive $U$ preserves the non-equilibrium stress. It stopped at the
+$300\,000$-step cap with $R_u=1.92\times10^{-4}$ and
+$pre\_converged=False$. The independent gate on ten $100$-step windows gives
+$R_{u,\max}=7.256\times10^{-9}$, and the $50\,000$-step continuation gives
+$6.712\times10^{-9}$. The initial verdict ($R_{u,\max}=1.024975\times10^{-8}$),
+the canonical field and its SHA-256 are preserved. The a posteriori status is a
+separate decision, recorded outside the standard manifest, and the field is not
+relabelled.
 
 \begin{table}[H]
 \centering
-\caption{Certified B-diffusive triplets at $Re=1000$: core-support mean
-$d_{\mathrm{core}}=D_{\mathrm{core}}/A_{\mathrm{core}}$ and full-mask mean
-$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ ($\delta/L_c=0.05$,
-$r_0=0.0625$; $h=2/(N-1)$). Values are post-processed without advancing the
-saved fields.}
+\caption{B-diffusive three-resolution datasets at $Re=1000$ ($n=4$, $N=728$ accepted a posteriori): core-support mean
+$d_{\mathrm{core}}=D_{\mathrm{core}}/A_{\mathrm{core}}$, full-mask mean
+$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ on $M$ (no junction
+excision), and indicative junction-excised total mean
+$d_{\mathrm{total}}=D_{\mathrm{total}}/A_{\mathrm{total}}$
+($\delta/L_c=0.05$, $r_0=0.0625$ for the core and the total;
+$h=2/(N-1)$). Values are post-processed
+without advancing the saved fields. $^{\dagger}$Accepted under the
+a posteriori validation (Sec.~\ref{sec:spatial}), not the standard protocol.}
 \label{tab:spatial}
-\tabbox{\begin{tabular}{@{}lcccc@{}}
+\tabbox{\begin{tabular}{@{}lcccccc@{}}
 \toprule
-$n$ & $N$ & $d_{\mathrm{core}}$ & $d_{\mathrm{mask}}$ & $A_{\mathrm{mask}}$ \\
+$n$ & $N$ & $d_{\mathrm{core}}$ & $d_{\mathrm{mask}}$ & $d_{\mathrm{total}}$ & $A_{\mathrm{mask}}$ & $A_{\mathrm{total}}$ \\
 \midrule
-2 & 256 & $1.71032\times10^{-3}$ & $9.4821\times10^{-3}$ & 3.086321 \\
-2 & 512 & $1.69620\times10^{-3}$ & $1.03415\times10^{-2}$ & 3.107647 \\
-2 & 728 & $1.69588\times10^{-3}$ & $1.05942\times10^{-2}$ & 3.114546 \\
-8 & 256 & $3.35933\times10^{-3}$ & $8.5914\times10^{-3}$ & 3.829419 \\
-8 & 512 & $3.31229\times10^{-3}$ & $9.4558\times10^{-3}$ & 3.866345 \\
-8 & 728 & $3.29891\times10^{-3}$ & $9.7262\times10^{-3}$ & 3.876873 \\
+2 & 256 & $1.71032\times10^{-3}$ & $1.04590\times10^{-2}$ & $9.4821\times10^{-3}$ & 3.095425 & 3.086321 \\
+2 & 512 & $1.69620\times10^{-3}$ & $1.21837\times10^{-2}$ & $1.03415\times10^{-2}$ & 3.118370 & 3.107647 \\
+2 & 728 & $1.69588\times10^{-3}$ & $1.29201\times10^{-2}$ & $1.05942\times10^{-2}$ & 3.125808 & 3.114546 \\
+4 & 256 & $2.88635\times10^{-3}$ & $8.94276\times10^{-3}$ & $8.1491\times10^{-3}$ & 3.647828 & 3.638724 \\
+4 & 512 & $2.86119\times10^{-3}$ & $1.04334\times10^{-2}$ & $8.9558\times10^{-3}$ & 3.677805 & 3.667082 \\
+4 & $728^{\dagger}$ & $2.85451\times10^{-3}$ & $1.10825\times10^{-2}$ & $9.2186\times10^{-3}$ & 3.687427 & 3.676165 \\
+8 & 256 & $3.35933\times10^{-3}$ & $9.33882\times10^{-3}$ & $8.5914\times10^{-3}$ & 3.838524 & 3.829419 \\
+8 & 512 & $3.31229\times10^{-3}$ & $1.08412\times10^{-2}$ & $9.4558\times10^{-3}$ & 3.877068 & 3.866345 \\
+8 & 728 & $3.29891\times10^{-3}$ & $1.14732\times10^{-2}$ & $9.7262\times10^{-3}$ & 3.888135 & 3.876873 \\
 \bottomrule
 \end{tabular}}
 \end{table}
-\noindent{\small\textit{Alt text:} Certified B-diffusive spatial triplets at Re=1000 for n=2 and n=8, listing core-support and full-mask mean dissipation densities at N=256, 512 and 728; the core quantity is comparatively stable whereas the full-mask quantity still increases with refinement.}\par
+\noindent{\small\textit{Alt text:} B-diffusive spatial datasets at Re=1000 for n=2, n=4 and n=8, listing core-support, full-mask and indicative total-mean dissipation densities at N=256, 512 and 728; the core quantity is comparatively stable whereas the full-mask quantity still increases with refinement.}\par
 
 \section*{Data availability}
 The post-processed data, analysis scripts, regenerated figures, result tables,

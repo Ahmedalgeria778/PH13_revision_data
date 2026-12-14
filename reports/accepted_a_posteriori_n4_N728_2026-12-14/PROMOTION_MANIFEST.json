@@ -1,0 +1,78 @@
+{
+  "decided_at": "2026-12-14T10:42:27",
+  "case": "se_n4p0_Re1000_N728_diffusive",
+  "geometry": "n=4, Re=1000, N=728",
+  "status": "accepted_a_posteriori",
+  "decision": "User-approved 2026-12-14: a posteriori validation of the ext1 steady state, with the capped pre-relaxation documented.",
+  "what_this_is_not": [
+    "not a change of the original negative verdict (audit R_u,max=1.024975e-08, preserved)",
+    "not a relabelling of pre_converged (unchanged, False)",
+    "not an overwrite of the canonical field se_n4p0_Re1000_N728_diffusive.npz",
+    "not spatial convergence certification"
+  ],
+  "evidence": {
+    "ext1_R_u_max": 7.2561424877506385e-09,
+    "ext1_margin_M": 0.2744,
+    "ext2_R_u_max": 6.712381951759491e-09,
+    "ext2_role": "start-independence check, 50000 steps from ext1",
+    "observables_stable": true,
+    "no_systematic_drift": true,
+    "integrity_ok": true
+  },
+  "files": [
+    {
+      "file": "se_n4p0_Re1000_N728_diffusive_ext1.npz",
+      "sha256_source": "7411df07e7da85c7555c71de10213cabd8cc2706a86efd0a47f1e547b36e99de",
+      "sha256_copy": "7411df07e7da85c7555c71de10213cabd8cc2706a86efd0a47f1e547b36e99de",
+      "bytes": 59944417
+    },
+    {
+      "file": "se_n4p0_Re1000_N728_diffusive_ext1.robust_provenance.json",
+      "sha256_source": "ae8e780860e1d016ee0b4afc88ad2de0c7e23079f2efa622d87e5bd0fbbf97bb",
+      "sha256_copy": "ae8e780860e1d016ee0b4afc88ad2de0c7e23079f2efa622d87e5bd0fbbf97bb",
+      "bytes": 1736
+    },
+    {
+      "file": "se_n4p0_Re1000_N728_diffusive_ext2.npz",
+      "sha256_source": "264ba2d52bdc2e489a30b5ebd89647487904787c3768cbd32e911b285d657672",
+      "sha256_copy": "264ba2d52bdc2e489a30b5ebd89647487904787c3768cbd32e911b285d657672",
+      "bytes": 59944405
+    },
+    {
+      "file": "se_n4p0_Re1000_N728_diffusive_ext2.robust_provenance.json",
+      "sha256_source": "bcf1c2ba09d132bf5d1c778e9074ba4cd70f5efbdcbb63e265942ba23c9ab6d4",
+      "sha256_copy": "bcf1c2ba09d132bf5d1c778e9074ba4cd70f5efbdcbb63e265942ba23c9ab6d4",
+      "bytes": 1732
+    },
+    {
+      "file": "audit_ext1_n4_N728.json",
+      "sha256_source": "3c3137631abd53f0ab7c4b6005b7d2c633a347bf8c366fe7359d8b084e948d5b",
+      "sha256_copy": "3c3137631abd53f0ab7c4b6005b7d2c633a347bf8c366fe7359d8b084e948d5b",
+      "bytes": 996
+    },
+    {
+      "file": "audit_ext2_n4_N728.json",
+      "sha256_source": "e2e42c7f1943f0aeb250642d137271989c4083822a0a7a9c455ceed326abab1c",
+      "sha256_copy": "e2e42c7f1943f0aeb250642d137271989c4083822a0a7a9c455ceed326abab1c",
+      "bytes": 995
+    },
+    {
+      "file": "PROTOCOL_A_POSTERIORI_DRAFT_2026-12-14.md",
+      "sha256_source": "a71c2f4d9e2eee985427f60bdcf91b3ed92220505ec2ac2426ed113c4f20561f",
+      "sha256_copy": "a71c2f4d9e2eee985427f60bdcf91b3ed92220505ec2ac2426ed113c4f20561f",
+      "bytes": 5447
+    },
+    {
+      "file": "archive_pre_extension_manifest.json",
+      "sha256_source": "99b897e842bb6f480dea6d6dfc1e14cf9afd8e1c73677a5bfe71296bc653d5ab",
+      "sha256_copy": "99b897e842bb6f480dea6d6dfc1e14cf9afd8e1c73677a5bfe71296bc653d5ab",
+      "bytes": 2303
+    },
+    {
+      "file": "archive_pre_cap_provenance.json",
+      "sha256_source": "1a68174897de0475881f601e826f6ff3ebe8dcec5a0da53e51edf72cf02d594a",
+      "sha256_copy": "1a68174897de0475881f601e826f6ff3ebe8dcec5a0da53e51edf72cf02d594a",
+      "bytes": 1786
+    }
+  ]
+}

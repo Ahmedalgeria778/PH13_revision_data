@@ -1,0 +1,52 @@
+{
+  "archived_at": "2026-12-14T01:17:50",
+  "case": "se_n4p0_Re1000_N728_diffusive",
+  "reason": "Independent read-only ten-window audit of the completed driver run: accepted=false, R_u_max=1.02497e-08 above the unchanged 1e-8 threshold (first two re-evolved windows: 1.02497e-08, 1.01168e-08; remaining eight below). Integrity and observable stability ok. Extension ext1 (polish, minimum 150000 steps) initiated following the n=2/n=8 precedent of 2026-12-06. Original field, result and audit preserved unchanged; ext1 will be a separate identifier.",
+  "audit_summary": {
+    "accepted": false,
+    "robust_ok": false,
+    "protocol_ok": false,
+    "integrity_ok": true,
+    "R_u_max": 1.0249749300182064e-08,
+    "R_u_last": 7.748712572569655e-09,
+    "residuals": [
+      1.0249749300182064e-08,
+      1.0116752986204888e-08,
+      9.712397349135573e-09,
+      9.411796420085101e-09,
+      9.22507584571743e-09,
+      8.833209672306805e-09,
+      8.03743268132055e-09,
+      7.14115621655849e-09,
+      6.920875936077394e-09,
+      7.748712572569655e-09
+    ],
+    "sha256": "a1b117e667b097f2b7c31bc9ad888553e5db610eadaddfc40e161bf08f36b4c8"
+  },
+  "files": [
+    {
+      "file": "se_n4p0_Re1000_N728_diffusive.npz",
+      "sha256_source": "a1b117e667b097f2b7c31bc9ad888553e5db610eadaddfc40e161bf08f36b4c8",
+      "sha256_archive": "a1b117e667b097f2b7c31bc9ad888553e5db610eadaddfc40e161bf08f36b4c8",
+      "bytes": 40157912
+    },
+    {
+      "file": "result_se_n4p0_Re1000_N728_diffusive.json",
+      "sha256_source": "50e7a7eb695bb12cb4e44552f00535ef76a0ac1cdf264213c167561026181724",
+      "sha256_archive": "50e7a7eb695bb12cb4e44552f00535ef76a0ac1cdf264213c167561026181724",
+      "bytes": 125918
+    },
+    {
+      "file": "manifest_campaign_b_2026-12-14_snapshot.csv",
+      "sha256_source": "a62142605e7481199bef54868385adfb91b111c79862e57fbccc75aea8f77388",
+      "sha256_archive": "a62142605e7481199bef54868385adfb91b111c79862e57fbccc75aea8f77388",
+      "bytes": 2159
+    },
+    {
+      "file": "audit_pre_extension_n4.json",
+      "sha256_source": "1b2b5d13567734be9dcf08f5a434fa8f42e0c9a5b8267e125167da5de12b4502",
+      "sha256_archive": "1b2b5d13567734be9dcf08f5a434fa8f42e0c9a5b8267e125167da5de12b4502",
+      "bytes": 988
+    }
+  ]
+}
