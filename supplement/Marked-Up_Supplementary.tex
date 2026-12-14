@@ -83,8 +83,7 @@ classic data of Ghia et al.\ (1982) (Table~\ref{tab:ghia}, Fig.~\ref{fig:ghia});
 (Table~\ref{tab:rotation}); and (iii) the cross-validation of representative LBM
 fields against a finite-element (FEM) formulation
 (Table~\ref{tab:lbmfem}, Figs.~\ref{fig:lbmfem100}--\ref{fig:lbmfemconv}).
-Resolution changes are reported as sensitivity checks, not as asymptotic error
-bounds.
+The resolution tests show trends; they are not error bounds.
 \color{black}
 \subsection{LBM formulation details}
 The production solver is a two-dimensional nine-velocity (D2Q9) multiple-relaxation-time
@@ -1097,10 +1096,11 @@ $n=8$ field.}
 \noindent{\small\textit{Alt text:} Core share of the $n=4\to8$ increase wherever both exponents exist. The $Re=100$, $N=256$ increment is unavailable because that campaign has no $n=8$ field.}\par
 
 
-Table~\ref{tab:budgetrange} qualifies the generalization. Across the ten
+Table~\ref{tab:budgetrange} shows that the core share of the increase depends
+on $N$, $Re$ and $\delta$. Across the ten
 available $(N,Re,\delta)$ combinations the core share of the positive increment
 lies between $61.5\%$ and $99.8\%$. The share depends on resolution, Reynolds
-number and band thickness; no universal causal percentage is claimed. The
+number and band thickness; no single percentage applies. The
 underlying $n$ grids are not uniform across campaigns, so comparisons are made
 only where the same two exponents are present.
 
@@ -1294,7 +1294,7 @@ $0.02085$, $0.02189$ and $0.02236$ at $N=64$, $128$, $256$, $384$ and $512$.
 The equal-doubling increments are $4277$, $2606$ and $1511$ in units of
 $10^{-6}$, with successive ratios $0.609$ and $0.580$. The corresponding
 observed orders $p=\log_2(\Delta_{\rm coarse}/\Delta_{\rm fine})$ are $0.71$
-and $0.79$: convergence is slow, but it is real on this fixed-radius support.
+and $0.79$: convergence is slow but systematic on this fixed-radius support.
 A Richardson limit using the last doublings is $D_{r_0=0.5,\infty}\simeq
 0.0244$, so the $N=512$ value remains about $8.5\%$ below it. The $r_0=0.25$
 series behaves similarly ($p\simeq0.61$, $0.80$; limit $\simeq0.0313$;
@@ -1366,7 +1366,7 @@ We distinguish three statements.
   \item \emph{Field-data diagnostic.} Central differences were applied to the
         computed $(\rho,\mathbf{u})$ pair on the gradient-valid mask, with
         pressure and interface fluxes evaluated on artificial circular cuts.
-        This is the only quantity tested here, and it does not close.
+        This is the only check performed, and the balance does not close.
 \end{enumerate}
 
 For the LBM fields the pressure convention is
@@ -1670,11 +1670,12 @@ integrated dissipation carried by the union of these bands. Within a search
 radius $0.25\,L_c$ of a corner, $\psi_{\mathrm{corner,max}}$ is the magnitude of
 the strongest non-primary streamfunction extremum, $s_{\mathrm{corner}}$ is its
 distance from the nearest corner in units of $L$, and $n_{\mathrm{vp}}$ counts
-secondary extrema reaching $1\%$ of the primary circulation.
+secondary extrema reaching $1\%$ of the primary circulation. Since
+$L=L_c/2=1$, the search radius $0.25\,L_c$ equals $0.5\,L$ and contains the
+extremum at $s_{\mathrm{corner}}\approx0.272\,L$.
 
 Table~\ref{tab:cornerdiag} lists the multi-resolution diagnostics at $Re=1000$.
-No asymptotic extrapolation is attached to these values; they are reported as a
-grid-sensitivity sequence.
+We do not extrapolate these values; they show how the diagnostics change with $N$.
 
 \begin{table}[H]
 \centering
@@ -2079,7 +2080,7 @@ $R_{u,\max}=6.149\times10^{-9}$ for $n=2$ and
 $R_{u,\max}=6.836\times10^{-9}$ for $n=8$ (Table~\ref{tab:temporal}). The
 final windows are $4.209\times10^{-9}$ and $6.836\times10^{-9}$,
 respectively; for $n=8$ the last window is also the maximum, so the
-certificate does not rest on a favourable trough.
+result does not depend on one favourable window.
 
 The full window histories ($1500$ windows per continuation) show a decaying
 envelope rather than a single lucky window. They start above the threshold
