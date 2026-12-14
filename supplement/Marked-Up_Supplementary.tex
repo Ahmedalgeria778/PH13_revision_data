@@ -310,11 +310,7 @@ $n_{\mathrm{refs}}=7$.}
 \toprule\color{black}
 \color{revred}Geometry ($n$) \color{black}\color{revblue}comparison level \color{black}& \color{revred}$Re=100$ \color{black}\color{revblue}$n=1.25$ \color{black}& \color{revred}$Re=400$\color{black}\color{revblue}$n=1.5$ & $n=2$ & $n=4$ & square\color{black} \\
 \midrule
-\color{revred}Circle ($n=2$)        & 0.93 & 1.20 \\
-Ellipse ($n=1.5$)     & 1.06 & 1.20 \\
-Super-ellipse ($n=4$) & 0.96 & 1.45 \\
-Square ($n\to\infty$) & 0.87 & 1.21 \\
-\color{black}\color{revblue}$Re=100$, $N=64$, $n_{\mathrm{refs}}=5$, $4\,096$ triangles, $18\,755$ unknowns & -- & 1.06 & 0.93 & 0.96 & 0.87 \\
+\color{revred}\color{black}\color{revblue}$Re=100$, $N=64$, $n_{\mathrm{refs}}=5$, $4\,096$ triangles, $18\,755$ unknowns & -- & 1.06 & 0.93 & 0.96 & 0.87 \\
 $Re=400$, $N=96$, $n_{\mathrm{refs}}=6$, $16\,384$ triangles, $74\,371$ unknowns & -- & 1.20 & 1.20 & 1.45 & 1.21 \\
 $Re=400$, $N=128$, $n_{\mathrm{refs}}=6$, $16\,384$ triangles, $74\,371$ unknowns & 1.39 & -- & -- & 0.78 & -- \\
 $Re=400$, $N=256$, $n_{\mathrm{refs}}=7$, $65\,536$ triangles, $296\,195$ unknowns & 0.60 & -- & -- & 0.25 & -- \\
@@ -910,9 +906,7 @@ circle and the exact curvature is $\kappa=1$ everywhere.}
 \label{tab:circle}
 \tabbox{\begin{tabular}{@{}rrrrr@{}}
 \toprule\color{black}
-\color{revred}Band thickness & Monotone at & Of $19$ Reynolds & Largest increase \\
- & Reynolds numbers & numbers & and where \\
-\color{black}\color{revblue}$n_{\rm samples}$ & $w/L_c$ & $\kappa_{w,\max}$ & $\kappa_{w,\rm rms}$ & $f_{\rm sharp}$ \\
+\color{revred}\color{black}\color{revblue}$n_{\rm samples}$ & $w/L_c$ & $\kappa_{w,\max}$ & $\kappa_{w,\rm rms}$ & $f_{\rm sharp}$ \\
 \midrule\color{black}
 \color{revred}$\delta=0.025\,L$ \color{black}\color{revblue}2\,000  \color{black}& \color{revred}19 \color{black}\color{revblue}0.01 \color{black}& \color{revred}0 \color{black}\color{revblue}1.000000 \color{black}& \color{revred}none: non-increasing at every step --- \color{black}\color{revblue}1.000000 & 0.000 \color{black}\\
 \color{revred}$\delta=0.050\,L$ \color{black}\color{revblue}2\,000  \color{black}& \color{revred}1 \color{black}\color{revblue}0.05 \color{black}& \color{revred}18 \color{black}\color{revblue}1.000000 \color{black}& \color{revred}$+2.076\,\%$ at $n=1.5\!\to\!1.75$, $Re=1000$\color{black}\color{revblue}1.000000 & 0.000 \\
@@ -2038,6 +2032,8 @@ gradients on a fixed physical support. This check does not demonstrate convergen
 
 \section{Temporal residual-acceptance checks for the $Re=1000$, $N=728$ continuations}
 \label{sec:temporal}
+The threshold $R_u<10^{-8}$ is an operational tolerance adopted for this study, not a universal definition of exact temporal convergence. Passing the ten-window audit establishes acceptance under the present numerical protocol, together with the monitored residual history and the observable-stability checks. The historical production diagnostic $\mathrm{d}u_{\max}$ (scalar, streamwise) and the normalized fieldwise residual $R_u$ are distinct quantities: $\mathrm{d}u_{\max}$ was the stopping test of the original production runs, whereas $R_u$ is the criterion of the ten-window audit used for the B-diffusive fields. The two families of fields therefore do not share an identical acceptance protocol, and this is stated where each result is reported.
+
 
 The two Campaign-B fields at $Re=1000$ and $N=728$ ($n=2$ and $n=8$) were
 continued from their archived states ($3\,766\,800$ and $3\,142\,700$
@@ -2104,9 +2100,9 @@ Campaign B & 8 & $3\,292\,700$ & $6.836\times10^{-9}$ & $6.836\times10^{-9}$ & $
 
 The $N=256$ and $N=512$ B-diffusive fields at $Re=1000$ for $n=2$, $n=4$ and $n=8$
 were computed with the same diffusive lid law $U_{\mathrm{lid}}(N)=0.05\times128/N$
-and the same two-phase protocol as the certified $N=728$ continuations. Each
-new field passed the ten-window audit without application
-($R_{u,\max}=9.935$, $9.825$, $9.911$ and $9.874\times10^{-9}$ for
+with the two-phase protocol of the $N=728$ continuations (the $n=2$ and $n=8$ fields follow the standard route; the $n=4$ field is discussed separately below). Each
+new field passed the ten-window audit
+($R_{u,\max}=9.935\times10^{-9}$, $9.825\times10^{-9}$, $9.911\times10^{-9}$ and $9.874\times10^{-9}$ for
 $n=2,N=256$; $n=8,N=256$; $n=2,N=512$; $n=8,N=512$). The $n=4$ fields at
 $N=256$ and $N=512$ likewise passed ($R_{u,\max}=9.921\times10^{-9}$ and
 $9.962\times10^{-9}$) and were promoted. The $n=4$, $N=728$ field is the $ext1$

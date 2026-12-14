@@ -1878,6 +1878,8 @@ gradients on a fixed physical support. This check does not demonstrate convergen
 
 \section{Temporal residual-acceptance checks for the $Re=1000$, $N=728$ continuations}
 \label{sec:temporal}
+The threshold $R_u<10^{-8}$ is an operational tolerance adopted for this study, not a universal definition of exact temporal convergence. Passing the ten-window audit establishes acceptance under the present numerical protocol, together with the monitored residual history and the observable-stability checks. The historical production diagnostic $\mathrm{d}u_{\max}$ (scalar, streamwise) and the normalized fieldwise residual $R_u$ are distinct quantities: $\mathrm{d}u_{\max}$ was the stopping test of the original production runs, whereas $R_u$ is the criterion of the ten-window audit used for the B-diffusive fields. The two families of fields therefore do not share an identical acceptance protocol, and this is stated where each result is reported.
+
 
 The two Campaign-B fields at $Re=1000$ and $N=728$ ($n=2$ and $n=8$) were
 continued from their archived states ($3\,766\,800$ and $3\,142\,700$
@@ -1944,9 +1946,9 @@ Campaign B & 8 & $3\,292\,700$ & $6.836\times10^{-9}$ & $6.836\times10^{-9}$ & $
 
 The $N=256$ and $N=512$ B-diffusive fields at $Re=1000$ for $n=2$, $n=4$ and $n=8$
 were computed with the same diffusive lid law $U_{\mathrm{lid}}(N)=0.05\times128/N$
-and the same two-phase protocol as the certified $N=728$ continuations. Each
-new field passed the ten-window audit without application
-($R_{u,\max}=9.935$, $9.825$, $9.911$ and $9.874\times10^{-9}$ for
+with the two-phase protocol of the $N=728$ continuations (the $n=2$ and $n=8$ fields follow the standard route; the $n=4$ field is discussed separately below). Each
+new field passed the ten-window audit
+($R_{u,\max}=9.935\times10^{-9}$, $9.825\times10^{-9}$, $9.911\times10^{-9}$ and $9.874\times10^{-9}$ for
 $n=2,N=256$; $n=8,N=256$; $n=2,N=512$; $n=8,N=512$). The $n=4$ fields at
 $N=256$ and $N=512$ likewise passed ($R_{u,\max}=9.921\times10^{-9}$ and
 $9.962\times10^{-9}$) and were promoted. The $n=4$, $N=728$ field is the $ext1$
