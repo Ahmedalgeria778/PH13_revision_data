@@ -1,0 +1,875 @@
+% =====================================================================
+% PH13 -- physics-only manuscript (restructured, 2026-11-24)
+% One message: geometry reorganizes where viscous loss is produced;
+% the D/A minimum is a shallow compensation between wall and core loss,
+% not a wall-layer-set optimum.
+% =====================================================================
+\documentclass[12pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\scriptsize}
+\newcommand{\tabbox}[1]{\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{#1}}
+\captionsetup[table]{font=normalsize}
+\graphicspath{{figs_new/}{figs/}}
+\renewcommand{\thetable}{\Roman{table}}
+
+\title{\bfseries Geometry-induced reorganization of viscous dissipation in continuously deformable superelliptic lid-driven cavities}
+\author{BENIAICHE Ahmed\\[2pt]\small Laboratory of Fluid Mechanics, Ecole Militaire Polytechnique, Algiers, Algeria}
+\date{\today}
+\raggedbottom
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+How is viscous dissipation redistributed when a circular lid-driven cavity is
+deformed toward a square? We study the superelliptic family
+$|x|^n+|y|^n<1$, with $n=1.25$--$8$ and Reynolds numbers up to $1000$, using
+multiple-relaxation-time lattice Boltzmann (LBM) simulations at resolutions
+$N=128$--$512$, Taylor--Hood finite-element (FEM) calculations, and a control
+with a projected lid. On a common gradient-valid support, the dissipation
+splits additively into a wall-band and a core contribution. The wall-band
+contribution decreases with $n$ up to $n\approx6$, where it levels off,
+whereas the core contribution increases beyond $n\approx2$. At $Re=1000$ and
+$N=256$, the core accounts for $88\%$ of the increase in the area-normalized
+dissipation $D/A_{\mathrm{mask}}$ between $n=4$ and $n=8$ ($74\%$ at $N=128$),
+where $A_{\mathrm{mask}}$ is the gradient-valid integration area. $D/A_{\mathrm{mask}}$ has a shallow low-loss band near
+$n\approx3$--$4$, whereas $D$ is smallest near
+$n\approx2.5$--$3$; neither is a resolved optimum. On matched supports, LBM
+and FEM dissipations differ by $0.06$--$6.52\%$. Absolute dissipation is not
+grid-converged: excluding disks of radius $0.5$ around the two
+moving/stationary junctions reduces the median change between $N=128$ and
+$N=256$ from $21\%$ to $9\%$, but does not remove it. Replacing the tangential
+lid by its projection shifts the sampled minimum from $n=4$ to
+$n=2$, so the minimum depends on the forcing law. We describe how
+dissipation is redistributed, not a converged optimum.
+\end{abstract}
+
+\noindent\textbf{Keywords:} lid-driven cavity; superellipse; viscous dissipation;
+lattice Boltzmann method; finite element method; curvature; wall/core budget.
+
+
+\bigskip
+\noindent\textbf{List of abbreviations}
+\par\smallskip
+\noindent\begin{tabular}{@{}ll@{}}
+\textbf{Abbreviation} & \textbf{Definition} \\[2pt]
+FEM  & finite-element method \\
+KE   & integrated kinetic energy \\
+LBM  & lattice Boltzmann method \\
+MRT  & multiple-relaxation-time \\
+P2/P1 & quadratic velocity / linear pressure Taylor--Hood interpolation \\
+\end{tabular}
+
+\bigskip
+\noindent\textbf{Nomenclature}
+\par\smallskip
+\noindent\begin{tabular}{@{}ll@{}}
+\textbf{Symbol} & \textbf{Meaning} \\[2pt]
+$A$             & cavity area \\
+$A_{\mathrm{mask}}$ & area of the gradient-valid integration mask \\
+$D$             & integrated viscous dissipation \\
+$D_{\mathrm{wall}}$, $D_{\mathrm{core}}$ & wall-band and core contributions to $D$ \\
+$L_c$           & characteristic cavity length ($L_c=2$ here) \\
+$L_{\mathrm{mov}}$ & moving-wall arclength \\
+$n$             & superelliptic exponent \\
+$N$             & lattice resolution \\
+$P_{\mathrm{lid}}$ & mechanical power injected by the moving lid \\
+$Re$            & Reynolds number \\
+$S(\mathbf{u})$ & strain-rate tensor \\
+$U_{\mathrm{lid}}$ & lid velocity \\
+$\delta$        & near-wall band thickness \\
+$\varepsilon_D$ & relative dissipation discrepancy on a common support \\
+$\kappa_w$      & wall curvature \\
+$\nu$           & kinematic viscosity \\
+$\Omega_n$      & superelliptic domain \\
+\end{tabular}
+
+\section{Introduction}
+\label{sec:intro}
+The lid-driven cavity is a canonical problem in which wall motion, confinement
+and corner structure organize a recirculating flow
+\cite{Ghia1982,Burggraf1966,Koseff1984,Botella1998,Shankar2000}. Most studies vary the Reynolds number
+at a fixed shape; shape comparisons usually treat isolated geometries
+\cite{Migeon2000,Cheng2006,RenGuo2017} or optimize a wall shape for a prescribed
+objective \cite{Nakazawa2016,Morita2022}. Experimental cavity measurements at low
+Reynolds numbers \cite{Tanase2017} provide complementary data, while at high
+Reynolds numbers the flow becomes turbulent and three-dimensional
+\cite{Wang2026nearwall,Wang2026obstacle}; the present study is restricted to
+steady two-dimensional flow at $Re\le1000$. Here the cavity boundary is deformed
+continuously through the one-parameter family
+$\Omega_n=\{|x|^n+|y|^n<1\}$, so that area, curvature and the direction of the
+moving wall change together. The exponent $n$ continuously changes the cavity shape: \(n=2\) corresponds to a circular cavity, values below 2 produce diamond-like shapes with pointed ends, while increasing $n$ above 2 progressively flattens the sides and approaches a square-like geometry. We ask where the velocity gradients are accommodated as the family is traversed.
+
+The problem has three difficulties. First, $A(n)$ increases from
+$2.427$ at $n=1.25$ to $4$ in the square limit, so integrated and
+area-normalized observables answer different questions. Second, the imposed lid
+velocity is tangential to $\partial\Omega_n$ on the upper half of the boundary;
+in the geometric square limit the upper halves of the side walls remain moving,
+so the family does not tend to the classical Ghia boundary condition. Third, the
+two junctions between moving and stationary wall portions are points at which
+the velocity is discontinuous; their local dissipation depends on the exclusion radius $r_0$. Each of them limits what can be said about an optimum.
+
+We test a single physical hypothesis: the non-monotonic
+area-normalized dissipation is produced by opposing wall and core trends, and
+the shallow minimum cannot be attributed to a single wall mechanism. To test it, we (i) compute a common-support additive budget, (ii) quantify the
+junction contribution and its cutoff dependence, (iii) check the wall-curvature measure against the exact circle, and (iv) assess the minimum location across fit windows, supports, exclusions, and resolutions. Taylor--Hood solves provide direct integration of the
+discrete finite-element strain field and a gradient-reconstruction check; the
+resulting dissipation remains mesh-dependent.
+
+\section{Geometry, boundary law and numerical method}
+\label{sec:method}
+
+\subsection{Geometry and moving-wall convention}
+The domain and its exact area are
+\begin{equation}
+\Omega_n=\{(x,y):|x/a|^n+|y/b|^n<1\},\qquad
+A(n)=4ab\,\frac{\Gamma(1+1/n)^2}{\Gamma(1+2/n)},\quad a=b=1 .
+\label{eq:area}
+\end{equation}
+With outward unit normal $\mathbf{m}=(m_x,m_y)$, the moving portion of the wall
+is selected by $y>0$ and driven by
+\begin{equation}
+\mathbf{u}_{\rm lid}=U_{\rm lid}\,(m_y,-m_x),\qquad
+\mathbf{u}_{\rm lid}\cdot\mathbf{m}=0 .
+\label{eq:lid}
+\end{equation}
+This law, not a horizontal translation, is the reference forcing. The length of
+the moving arc, $L_{\rm mov}(n)=\int_{\Gamma_{\rm mov}}ds$, increases from
+$2.879$ at $n=1.25$ to $3.508$ at $n=4$ and $3.739$ at $n=8$ (with $L_c=2$;
+$n=2$ gives $\pi$). Geometry and the amount of moving boundary
+co-vary by about $30\%$ across the family. As
+$n\to\infty$ the domain tends geometrically to $[-1,1]^2$, but the upper halves
+of the vertical side walls retain tangential motion (downward on the right,
+upward on the left) while their lower halves remain fixed. The classical square
+cavity is a separate verification case with a different boundary
+law, not the limiting member of the present family. A projected tangential law,
+$\mathbf{u}_{\rm lid}^{\rm proj}=U_{\rm lid}(e_x\cdot t)t$ with
+$t=(m_y,-m_x)$, is also computed as a control. It is impermeable by
+construction, reduces to the classical uniform lid on a straight
+horizontal edge, and satisfies $\mathbf{u}_{\rm lid}^{\rm proj}\cdot e_x
+=U_{\rm lid}m_y^2\to0$ at $(\pm1,0)$; it also removes the moving/stationary
+velocity jump of the reference law. It is not an equal-energy perturbation:
+for the superellipses considered $\int_{\Gamma_{\rm mov}}|\mathbf{u}_{\rm lid}^{\rm proj}|^2ds
+/\int_{\Gamma_{\rm mov}}|\mathbf{u}_{\rm lid}|^2ds=1/2$. The resulting fields are
+analyzed in Supplementary Sec.~S15 with both raw and forcing-normalized ratios,
+as a coupled geometry/forcing control and not as an isolation of geometry.
+
+\subsection{Governing equations and observables}
+Steady incompressible flow satisfies
+\begin{equation}
+\nabla\cdot\mathbf{u}=0,\qquad
+(\mathbf{u}\cdot\nabla)\mathbf{u}=-\varrho^{-1}\nabla p+\nu\nabla^2\mathbf{u},
+\qquad \nu=2/Re ,
+\label{eq:ns}
+\end{equation}
+In the reference production simulations, $U_{\rm lid}=0.05$ in lattice units
+and $L_c=2$, giving $\mathrm{Ma}=U_{\rm lid}\sqrt{3}=0.0866$ at every resolution.
+A separate diffusive-scaling control, described in Sec.~5.2, varies $U_{\rm lid}$
+with resolution while keeping the Reynolds number approximately constant. On the
+gradient-valid fluid mask $M$ (a fluid cell whose four axial neighbours are
+fluid) we use central differences and define
+\begin{equation}
+\phi=\frac{2S:S}{Re}
+=\frac{2u_x^2+2v_y^2+(u_y+v_x)^2}{Re},\qquad
+D=2\int_M\phi\,dA,\qquad S=\tfrac12(\nabla\mathbf{u}+\nabla\mathbf{u}^{\mathsf T}) .
+\label{eq:diss}
+\end{equation}
+$D=2\nu\int_M S:S\,dA$ and $D/A_{\rm mask}$ always uses the same support
+as $D$; $A(n)$ from Eq.~\eqref{eq:area} is reported separately. The integrated
+kinetic energy (KE) is instead evaluated on the full discrete fluid set
+$\Omega_{\rm fluid}^{\rm grid}$, which retains cells close to the wall:
+$KE=\tfrac12\int_{\Omega_{\rm fluid}^{\rm grid}}|\mathbf{u}|^2\,dA$, with
+$A_{\rm fluid}$ its area. $KE/A_{\rm fluid}$ and $D/A_{\rm mask}$ use
+different supports and differ.
+
+\subsection{Solvers and verification}
+The reference solver is an MRT lattice Boltzmann
+method (LBM) with a Bouzidi-type curved boundary \cite{LallemandLuo2000,Bouzidi2001,Hou1995}.
+Verification uses the Ghia and Botella--Peyret square benchmarks under their own
+lid law, and a Taylor--Hood quadratic-velocity/linear-pressure
+(P2/P1) finite-element method (FEM) solver for the superelliptic family. The
+FEM dissipation is obtained by direct quadrature of
+the discrete strain field,
+$D_{\rm FEM}^{\Omega}=2\nu\int_\Omega S(\mathbf{u}_h):S(\mathbf{u}_h)\,dA$, from
+the P2 degrees of freedom; it is exact for that discrete field but remains
+mesh-sensitive as an approximation of the continuous solution. Lattice samples
+of a saved FEM solution permit only a finite-difference reconstruction, which
+is labeled as such below.
+
+Table~\ref{tab:campaigns} summarizes the campaigns. The 50-case local-refinement
+campaign uses $Re=\{300,325,350,500,850,875,900,1000\}$. The $N=256$ set contains 63 computed fields, of which 62 have an $N=128$ partner;
+the unmatched field is $n=4.25$, $Re=300$.
+Temporal certification of the $N=728$ $Re=1000$ continuations ($n=2$ and $n=8$) is reported in Supplementary Sec.~S18. The corresponding newly computed $N=256$ and $N=512$ B-diffusive fields complete spatial triplets for $n=2$, $n=4$ and $n=8$, whose fields satisfy the same ten-window audit; the $n=4$ fields at $N=256$ and $N=512$ passed that audit and were promoted. The $n=4$, $N=728$ continuation is accepted a posteriori: its independent gate gives $R_{u,\max}=7.256\times10^{-9}$ and a further continuation reproduces it, after a capped pre-relaxation documented in Supplementary Sec.~S19. The spatial sensitivity is reported there, without any claim of grid-independent dissipation.
+
+\begin{table}[H]
+\centering
+\caption{Datasets and conventions used in the present analysis, including the
+separate diffusive-scaling control. ``Purpose'' indicates the question addressed,
+not a claim of grid independence.}
+\tabbox{\begin{tabular}{@{}llll@{}}
+\toprule
+Dataset & $N$ & Size / grid & Purpose \\
+\midrule
+Reference grid & 128 & 190 cases: 10 $n$, 19 $Re$ & reference ordering \\
+Local refinement & 128 & 50 cases, dense $n$, 8 $Re$ & fit-window test \\
+Secondary refinement & 128 & 28 fields, 3 $Re$ & fit-window support \\
+Matched refinement & 256 & 63 fields; 62 matched to $N=128$ & resolution check \\
+Resolution ladder & 64--512 & 18 matched cases; excludes $N=728$ \texttt{ext1} ($n=2,4,8$, $Re=1000$; Secs.~S18--S19) & mesh sensitivity \\
+B-diffusive triplets & 256, 512, 728 & $n=2,4,8$ (9 fields), $Re=1000$ & temporal audit and spatial sensitivity (Secs.~S18--S19) \\
+Diffusive-scaling control & 128--512 & 4 resolution levels, $n=4$, $Re=1000$ & Mach sensitivity \\
+Projected-lid control & 128,256 & 13 matched fields & forcing sensitivity \\
+FEM verification & mesh levels 4--6 & 12 $(n,Re)$ cases & direct $D$ and gradients \\
+\bottomrule
+\end{tabular}}
+\label{tab:campaigns}
+\end{table}
+\noindent{\small\textit{Alt text:} Datasets and conventions used in the present analysis, including the separate diffusive-scaling control. ``Purpose'' indicates the question addressed, not a claim of grid independence.}\par
+
+
+In the fit and crossing tables below, \texttt{all190} denotes the 190-field
+reference grid, \texttt{union} denotes the matched union of available fields at
+a given resolution (reference, dense-$n$ and secondary refinements at $N=128$;
+matched and low-Reynolds refinements at $N=256$), and \texttt{extB} denotes the
+sparse extended $N=384$ and $N=512$ ladder.
+
+\section{Geometry-induced reorganization of the reference flow}
+\label{sec:flow}
+
+Figure~\ref{fig:fields} shows representative velocity and streamfunction fields
+at $Re=1000$. The primary vortex grows and saturates as $n$ increases, while the
+concentrated shear near the pointed upper vertices of the small-$n$ family is
+redistributed along the smoother upper arc of the larger-$n$ family. A
+secondary counter-rotating corner eddy above the $1\%$ detection level occurs
+in one of the 190 reference cases ($n=8$, $Re=1000$); it is
+reported as a $1\%$ detection-threshold crossing bracket.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_fields_plate.png}
+\caption{Representative lid-normalized velocity and streamfunction fields at
+$Re=1000$, $N=128$ for $n=1.25$, $2$, $4$ and $8$ (top to bottom). The family
+changes the distribution of shear as well as the domain area.}
+\label{fig:fields}
+\end{figure}
+\noindent{\small\textit{Alt text:} Representative lid-normalized velocity and streamfunction fields at $Re=1000$, $N=128$ for $n=1.25$, $2$, $4$ and $8$ (top to bottom). The family changes the distribution of shear as well as the domain area.}\par
+
+
+Figure~\ref{fig:dissipation} summarizes the integrated dissipation and its
+area-normalized counterpart over the reference grid. $D$ varies strongly with
+$A(n)$; $D/A_{\rm mask}$ removes the trivial area growth and shows a shallow
+interior minimum at every Reynolds number. Table~\ref{tab:minima} gives the minima on the two matched grids on the two matched grids. The two quantities must not be
+confused: an interior minimum of $D/A_{\rm mask}$ coexists with an integrated
+minimum at substantially smaller $n$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{map_dissipation.png}
+\caption{Area-normalized dissipation divided by its grid minimum,
+$(D/A_{\rm mask})/\min(D/A_{\rm mask})$, versus $n$ on the $190$-case reference
+grid. All Reynolds numbers are plotted; four representative values are
+highlighted in the legend. The shallow minima show how the loss is redistributed without a saturated color scale.}
+\label{fig:dissipation}
+\end{figure}
+\noindent{\small\textit{Alt text:} Area-normalized dissipation divided by its grid minimum, $(D/A_{\rm mask})/\min(D/A_{\rm mask})$, versus $n$ on the $190$-case reference grid. All Reynolds numbers are plotted; four representative values are highlighted in the legend. The shallow minima show how the loss is redistributed without a saturated color scale.}\par
+
+
+\begin{table}[H]
+\centering
+\caption{Discrete dissipation minima on matched grids. $D/A$ uses $A_{\rm mask}$,
+the exact support of the quadrature. At $Re=100$, $N=256$ values exist only for
+$n=2.5,3,4$; the reported minimum is the minimum among the available
+matched configurations, not a global minimum over $1.25\le n\le8$.}
+\tabbox{\begin{tabular}{@{}cccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$N=128$} & \multicolumn{2}{c}{$N=256$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$Re$ & $n^*_{D/A}$ & $n^*_{D}$ & $n^*_{D/A}$ & $n^*_{D}$ \\
+\midrule
+100  & 3   & 2.5  & 3    & 2.5 \\
+300  & 3.5 & 2.5  & 3.5  & 2.5 \\
+500  & 3.5 & 2.75 & 3.75 & 2.5 \\
+1000 & 4   & 3    & 3.75 & 2.5 \\
+\bottomrule
+\end{tabular}}
+\label{tab:minima}
+\end{table}
+\noindent{\small\textit{Alt text:} Discrete dissipation minima on matched grids. $D/A$ uses $A_{\rm mask}$, the exact support of the quadrature. At $Re=100$, $N=256$ values exist only for $n=2.5,3,4$; the reported minimum is the minimum among the available matched configurations, not a global minimum over $1.25\le n\le8$.}\par
+
+
+\section{Flow organization beyond the dissipation minimum}
+\label{sec:organization}
+The non-monotonic dissipation response is accompanied by, but is not identical to, a change
+in the amount of motion sustained in the cavity. Figure~\ref{fig:support}
+panels (a) and (b) show that the lid-normalized maximum speed stays close to
+unity throughout the family, whereas the integrated kinetic energy rises from
+$0.246$ at $n=1.25$ to about $0.421$ at $n=5$--$8$ at $Re=1000$. This is a
+change in the velocity distribution, not an increase in the imposed lid speed:
+the sharp-tip cases concentrate speed in a small region, while the smoother
+and larger geometries distribute it over a larger fluid area. The largest value, $U_{\max}/U_{\rm lid}=1.039$ at $n=4$, $Re=1000$, occurs at
+$(x,y)\simeq(0.953,-0.039)$ in the interior near the right-hand wall, not on
+the driven arc; the imposed wall-speed magnitude remains $U_{\rm lid}$.
+The $3.9\%$ interior overspeed is a convection/pressure acceleration in this field, not a boundary-condition overshoot or a change of the imposed
+lid speed. It lies about $0.06$ from the moving/stationary junction, where the
+unregularized lid law is discontinuous, and has been checked only on the
+$N=128$ reference grid; we therefore do not treat it as a resolved physical
+feature.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{curve_kinetic_energy_vs_n.png}
+\caption{Integrated kinetic energy on the exponent grid. The saturation
+at high $n$ does not by itself determine the location of the dissipation
+minimum. Supplementary Fig.~S4 shows the LBM--P2/P1 comparison for the circle
+at $Re=100$, $N=32$--$96$, and Fig.~S17 shows wall-band tests that remain
+resolution-sensitive. They support only
+the stated velocity-agreement test and ordering, not grid-converged
+dissipation amplitudes.}
+\label{fig:support}
+\end{figure}
+\noindent{\small\textit{Alt text:} Integrated kinetic energy on the exponent grid. The saturation at high $n$ does not by itself determine the location of the dissipation minimum. Supplementary Fig.~S4 shows the LBM--P2/P1 comparison for the circle at $Re=100$, $N=32$--$96$, and Fig.~S17 shows wall-band tests that remain resolution-sensitive. They support only the stated velocity-agreement test and ordering, not grid-converged dissipation amplitudes.}\par
+
+
+Supplementary Table~S27 lists the two supports. With $A_{\rm fluid}$
+the discrete fluid area and $A(n)$ the exact geometric area, the two
+normalizations differ by at most $0.948\%$ over this grid because the staircase
+area error is small, but they differ. The integrated kinetic
+energy $KE$ is defined above; no momentum integral is used as an observable.
+The saturation of $KE/A$ at large $n$ contrasts with the renewed rise of
+$D/A_{\rm mask}$ in that band, which is one of the reasons the dissipation
+minimum cannot be read directly from the kinetic-energy trend.
+
+The verification is limited to interior velocity agreement. The LBM--FEM comparison is
+an interior velocity-agreement test under the same tangential lid law; it does
+not certify the global energy identity or the convergence of $D$. The FEM
+dissipation results in Sec.~\ref{sec:qualification} answer that separate
+question with a directly integrated strain field, a common-support comparison and separate mesh differences.
+
+\section{Why the area-normalized dissipation is non-monotonic}
+\label{sec:budget}
+
+\subsection{Additive wall/core decomposition}
+Let $W_\delta=M\cap\{{\rm dist}(x,\Gamma)\le\delta L_c\}$ and
+$C_\delta=M\setminus W_\delta$. Because the two sets are disjoint and their
+union is $M$,
+\begin{equation}
+\frac{D_{\rm mask}}{A_{\rm mask}}
+=\frac{D_{\rm wall}}{A_{\rm mask}}+\frac{D_{\rm core}}{A_{\rm mask}},
+\qquad
+A_{\rm mask}=A_{\rm wall}+A_{\rm core}.
+\label{eq:budget}
+\end{equation}
+The same denominator is used in all three terms. The identity holds to
+machine precision in all $506$ wall/core rows (maximum residual
+$2.78\times10^{-17}$). Figure~\ref{fig:budget} and Table~\ref{tab:budget} show
+that the wall term falls strongly with $n$ and has a shallow
+band-thickness-dependent minimum, whereas the core term increases beyond
+$n\approx2$. In the detailed $Re=1000$, $N=256$, $\delta=0.05L_c$ case,
+$87.8\%$ of the increase from $n=4$ to $n=8$ is accounted for by the core term
+($0.000353$ of $0.000403$ from unrounded values). Wherever both $n=4$ and $n=8$ are available in the
+$506$-row dataset, the core share of the increase lies between $61.5\%$ and
+$99.8\%$; this share depends on $Re$, resolution and band thickness, and no
+universal causal claim is made. At $Re=100$, $N=256$, $n=8$ is absent, so this
+particular increment cannot be evaluated there.
+
+The band thickness changes the wall minimum but not the compensation
+mechanism. With $\delta=0.025L_c$ at $Re=1000$, $N=256$, the wall term falls
+from $0.006522$ at $n=2$ to about $0.00460$ at $n=3.75$ and remains near
+$0.00457$ at $n=8$; the core term rises from $0.003768$ to $0.004188$ and then
+$0.004635$ over the same exponents. With $\delta=0.05L_c$ the wall share is
+larger and its shallow minimum moves toward $n\simeq5$. The position of the
+wall minimum is a property of the chosen band, and the total trough
+cannot be assigned to it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_core_wall_budget.png}
+\caption{Additive core/wall budget at $N=256$, $\delta=0.05L_c$, for
+$Re=300,500,1000$ (panels a--c). All three curves use $A_{\rm mask}$ as
+denominator; in the $Re=1000$ panel the increase from $n=4$ to $n=8$ is mostly
+carried by $D_{\rm core}/A_{\rm mask}$, with $87.8\%$ of the increase
+($0.000353$ of $0.000403$ from unrounded values) assigned to the core. A
+companion supplement figure uses $N=128$, $Re=100,500,1000$ and both band
+thicknesses.}
+\label{fig:budget}
+\end{figure}
+\noindent{\small\textit{Alt text:} Additive core/wall budget at $N=256$, $\delta=0.05L_c$, for $Re=300,500,1000$ (panels a--c). All three curves use $A_{\rm mask}$ as denominator; in the $Re=1000$ panel the increase from $n=4$ to $n=8$ is mostly carried by $D_{\rm core}/A_{\rm mask}$, with $87.8\%$ of the increase ($0.000353$ of $0.000403$ from unrounded values) assigned to the core. A companion supplement figure uses $N=128$, $Re=100,500,1000$ and both band thicknesses.}\par
+
+
+\begin{table}[H]
+\centering
+\caption{Additive budget at $Re=1000$, $N=256$, $\delta=0.05L_c$. Values are
+per unit $A_{\rm mask}$.}
+\tabbox{\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n$ & $D/A_{\rm mask}$ & $D_{\rm wall}/A_{\rm mask}$ &
+$D_{\rm core}/A_{\rm mask}$ & wall share \\
+\midrule
+2 & 0.010289 & 0.008853 & 0.001437 & 86.0\% \\
+3 & 0.008943 & 0.006941 & 0.002002 & 77.6\% \\
+4 & 0.008797 & 0.006329 & 0.002468 & 71.9\% \\
+6 & 0.008968 & 0.006235 & 0.002733 & 69.5\% \\
+8 & 0.009199 & 0.006378 & 0.002821 & 69.3\% \\
+\bottomrule
+\end{tabular}}
+\label{tab:budget}
+\end{table}
+\noindent{\small\textit{Alt text:} Additive budget at $Re=1000$, $N=256$, $\delta=0.05L_c$. Values are per unit $A_{\rm mask}$.}\par
+
+
+\subsection{Junction contribution and cutoff dependence}
+The upper tangential lid has two junctions at $(\pm1,0)$ for every member of
+the family. Let the gradient-valid quadrature mask be $M$, let $L_c=2$, and
+define the excised mask
+\begin{equation}
+M_{r_0}=M\setminus\bigcup_{x_j=\pm1} B\bigl((x_j,0),r_0\bigr),
+\label{eq:junction_mask}
+\end{equation}
+where the two disks are centered at the junctions in the paper coordinates
+$x,y\in[-1,1]$. Excising disks of radius $r$ and summing the dissipation
+inside them gives the shares in Fig.~\ref{fig:junction}. At $N=128$ the share is
+$7.3$--$15.5\%$ at $r=0.05L_c$ and $22.6$--$42.6\%$ at $r=0.15L_c$; at $N=256$
+the corresponding ranges are $11.3$--$20.1\%$ and $28.5$--$42.4\%$. The share
+is larger near the pointed end and smaller near the square. There is no
+regularization length in the boundary law, so these numbers are cutoff-dependent values. They must not be reported as a converged physical
+junction dissipation.
+
+To distinguish cutoff dependence from resolution dependence, we repeated the comparison with a
+\emph{fixed junction-disk radius} $r_0=0$, $0.125$, $0.25$ and $0.5$ instead
+of a cutoff scaled with the grid spacing. Over thirty matched cases the median
+$D_{256}/D_{128}-1$ decreases from $21.37\%$ at $r_0=0$ to $8.77\%$ at
+$r_0=0.5$ (range $4.33$--$14.28\%$; Fig.~\ref{fig:juncut}, Supplementary
+Sec.~S8.1). The drift is reduced but not removed. Its character depends
+on $r_0$. For the representative $n=8$, $Re=1000$ ladder, the unexcised series
+($r_0=0$) has observed orders of only $0.15$ and $0.24$ on successive
+doublings, which is consistent with logarithmic growth. A velocity jump at a
+junction gives gradients of order $1/r$ and a dissipation that diverges
+logarithmically, so no finite Richardson limit is expected at $r_0=0$. By
+contrast, for $r_0=0.5$ the increments between successive refinements decrease
+monotonically, with observed orders $0.71$ and $0.79$ that are not asymptotic
+(Richardson limit $\simeq0.0244$, with the $N=512$ value about $8.5\%$ below it;
+Supplementary Tables~S31--S32). For $n=4$, $Re=1000$, the observed order is
+about $1.0$ (Supplementary Sec.~S17). These orders and limits are
+case-dependent estimates on archived grids, not continuum certifications. The
+apparent order near unity on the excised support $M_{r_0}$ is compatible with a
+first-order truncation error from the gradient-valid mask, whose distance to the
+wall scales with $h$; on the fixed physical core support the mean density changes
+by only $0.87\%$ and then $0.23\%$ ($n=4$), against $16.7\%$ and $6.2\%$ for
+$d_{\rm mask}$ (Supplementary Table~S36). To
+test whether the remaining drift is a lattice-Mach effect, we reran $n=4$,
+$Re=1000$ on $N=128$--$512$ with $U_{\mathrm{lid}}(N)=0.05\times128/N$
+($\tau\simeq0.519$). At $r_0=0.5$ the diffusively scaled values agree with the
+production values to within $5.3\times10^{-6}$ on $N=128$--$512$
+($D=0.015117$, $0.017176$, $0.017859$ and $0.018179$), so lowering the Mach
+number does not remove the drift; it changes only the full-mask level ($r_0=0$), by
+$1.7$--$2.3\%$ for $N\ge256$ (Supplementary Table~S33). No Mach/acoustic
+explanation is established.
+
+\begin{table}[H]
+\centering
+\caption{Fixed-physical-wall-support check for the diffusive-scaling control
+at $n=4$, $Re=1000$. $D_{\rm diff}(r_0=0.5)$ uses the junction-excised mask at
+physical radius $r_0=0.5$; $D_{\rm core}(\delta)$ uses the support at physical
+wall distance $\delta$, with $\delta=0.05L_c$ and $0.10L_c$. The $N=128$ field is
+reused from production. Values correspond to Supplementary Table~S34.}
+\tabbox{\begin{tabular}{@{}lccc@{}}
+\toprule
+$N$ & $D_{\rm diff}(r_0=0.5)$ & $D_{\rm core}(0.05L_c)$ & $D_{\rm core}(0.10L_c)$ \\
+\midrule
+128 & 0.015117 & 0.008958 & 0.002817 \\
+256 & 0.017176 & 0.008796 & 0.002675 \\
+384 & 0.017859 & 0.008674 & 0.002645 \\
+512 & 0.018179 & 0.008714 & 0.002641 \\
+\bottomrule
+\end{tabular}}
+\label{tab:fixedwall}
+\end{table}
+\noindent{\small\textit{Alt text:} Fixed-physical-wall-support check for the diffusive-scaling control at $n=4$, $Re=1000$. $D_{\rm diff}(r_0=0.5)$ uses the junction-excised mask at physical radius $r_0=0.5$; $D_{\rm core}(\delta)$ uses the support at physical wall distance $\delta$, with $\delta=0.05L_c$ and $0.10L_c$. The $N=128$ field is reused from production. Values correspond to Supplementary Table~S34.}\par
+
+Table~\ref{tab:fixedwall} compares the excised and core supports. Relative
+to the $N=512$ value, the $N=128$ excised dissipation is $16.9\%$ lower, whereas
+the corresponding core values are only $2.8\%$ and $6.7\%$ higher at
+$\delta=0.05L_c$ and $0.10L_c$. The retained near-wall support after junction
+excision carries most of the remaining refinement sensitivity, while
+gradients on the fixed physical core support vary much less. This comparison quantifies spatial sensitivity but does not establish continuum convergence (Supplementary
+Sec.~S17 and Table~S34).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_junction_share.png}
+\caption{Dissipation inside the two junction disks, normalized by the total on
+the gradient-valid mask. The dependence on excision radius is the expected
+consequence of a discontinuous lid law without regularization.}
+\label{fig:junction}
+\end{figure}
+\noindent{\small\textit{Alt text:} Fixed-wall-cutoff comparison, junction contribution versus $\ln(r/h)$, and descriptive $D(N)=a+b\ln N$ fits. The excluded fit support is $r=16h$ and is not a fixed physical $r_0=0.5$. These panels quantify cutoff sensitivity; they are not evidence of converged continuum dissipation or an asymptotic logarithmic law.}\par
+
+
+The same discontinuity is imposed in the Taylor--Hood verification without
+interpolation: each boundary velocity DOF receives
+$U_{\rm lid}(m_y,-m_x)$ if $y>0$ and zero otherwise (Fig.~\ref{fig:femjunction}).
+The radial mesh retains cardinal nodes at $(\pm1,0)$ to machine precision. In
+the executed meshes the right junction has $y=0$ and is assigned to the
+fixed wall, whereas the left junction has $y=+1.22\times10^{-16}$ and is assigned
+to the moving wall by the strict $y>0$ test. This machine-precision asymmetry is
+a discrete implementation detail, not a physical regularization; no transition
+zone is introduced, and the P2 boundary interpolation remains discontinuous at
+both junctions. The FEM junction contribution is also mesh-sensitive.
+
+
+
+We also examined whether the macroscopic fields can close an energy budget on
+the excised domain. This test uses the discrete fields only; it does not test the continuous identity or the exact discrete LBM balance. For the LBM
+fields the pressure is $p_{\rm LBM}=c_s^2(\rho_{\rm LBM}-1)$ with $c_s^2=1/3$;
+because the velocities are lid-normalized with $U_{\rm lid}=0.05$, the
+paper-unit pressure used in the energy check is $p=(\rho-1)/(3U_{\rm lid}^2)$.
+The continuum identity
+$\nabla\cdot[(|\mathbf{u}|^2/2+p)\mathbf{u}-2\nu S\mathbf{u}]=-2\nu S:S$ requires
+this scaling, central gradients evaluated on the same support and interface
+fluxes on the artificial circular cuts. For $n=4$, $Re=1000$, the flux computed
+from these fields divided by $-\int 2\nu S:S$ is $-4.419$ instead of $+1$, and
+the pressure scale required for closure is $-0.0783$ instead of $+1$. The
+pressure coefficient needed for closure is about thirteen times
+smaller than the computed one, and of opposite sign; the likely contributors are the weakly compressible LBM
+pressure field, finite-difference gradients on a near-wall mask and
+interpolation on the artificial cuts. No empirical pressure adjustment is made.
+No global power-balance closure is claimed, and the interface-flux estimate remains unverified.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_junction_cutoffs.png}
+\caption{Fixed-wall-cutoff comparison, junction contribution versus
+$\ln(r/h)$, and descriptive $D(N)=a+b\ln N$ fits. The excluded fit support is
+$r=16h$ and is not a fixed physical $r_0=0.5$. These panels quantify cutoff
+sensitivity; they are not evidence of converged continuum dissipation or an
+asymptotic logarithmic law.}
+\label{fig:juncut}
+\end{figure}
+\noindent{\small\textit{Alt text:} Dissipation inside the two junction disks, normalized by the total on the gradient-valid mask. The dependence on excision radius is the expected consequence of a discontinuous lid law without regularization.}\par
+
+
+\subsection{Wall curvature}
+The wall-curvature measure interpolates the full periodic arclength table
+and uses a wrapped tangent-angle difference. For the $n=2$ circle, whose exact
+curvature is unity, it gives $\kappa_{w,\max}=\kappa_{w,\rm rms}=1.000000$ and
+$f_{\rm sharp}=0$ for every resolution and window tested. The window curvature
+uses $w=0.05L_c$ and the sharp-set threshold
+$\kappa_w\geq2\langle|\kappa|\rangle_\Gamma$.
+
+At $Re=1000$, $\kappa_{w,\max}=8.726$ at $n=1.25$, $1.000$ at $n=2$ and
+$5.125$ at $n=8$. At fixed Reynolds number, the Pearson correlation between
+$\kappa_{w,\rm rms}$ and $D/A_{\rm mask}$ is positive but weakens from $+0.834$
+at $Re=100$ to $+0.709$ at $Re=1000$; its Spearman coefficient at $Re=1000$ is
+$+0.115$. The sharp-set fraction is negatively correlated at $Re=500$ and
+$Re=1000$ ($-0.068$ and $-0.238$). Figure~\ref{fig:curvature} shows that the maximum and RMS window curvatures vary
+non-monotonically with $n$; wall curvature alone does not locate the
+$D/A_{\rm mask}$ minimum. The dissipation-weighted curvature is a separate measure reported in Supplementary Sec.~S5 and Table~S13.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_supp_fem_junction_schematic.png}
+\caption{The two tangential-lid junctions. The FEM Dirichlet assignment uses
+$y>0$ without interpolation; at the right junction $y=0$ is fixed, while the
+mapped left-junction coordinate has $y=+1.22\times10^{-16}$ and is assigned to
+the moving wall; the in-panel label is rounded to two significant figures.}
+\label{fig:femjunction}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_curvature.png}
+\caption{Window curvature from the final periodic arclength
+interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at
+$Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for
+$Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are
+reported separately in Supplementary Sec.~S5 and Table~S13.}
+\label{fig:curvature}
+\end{figure}
+\noindent{\small\textit{Alt text:} Window curvature from the final periodic arclength interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at $Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for $Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are reported separately in Supplementary Sec.~S5 and Table~S13.}\par
+
+
+\section{Resolution, fit windows and finite-element validation}
+\label{sec:qualification}
+
+\subsection{Uncertainty in the location of the minimum}
+The minima in Table~\ref{tab:minima} are discrete values, not continuous optima. We refit each curve by an ordinary least-squares quadratic on either
+three points (the grid minimum and one neighboring point on each side) or five
+points (two neighbours on each side), excluding non-finite entries. The fitted
+vertex is accepted only if the parabola is convex and the vertex lies inside
+the fitted support; otherwise the grid minimum is retained and flagged. The
+supports, exclusions and estimator are reported in Supplementary Sec.~S12.
+
+Supplementary Table~S22 reports the fit-window sensitivity on matched
+fields, including the supports and exclusions; a dash means the vertex was
+rejected.
+
+Figure~\ref{fig:minima} and Supplementary Table~S22 show that the fitted optimum
+depends on the estimator and on the set of exponents included. On matched grids
+the five-point fitted integrated minimum is similar ($n^*_D=2.598$, $2.623$ and
+$2.670$ at $N=256$ for $Re=300$, $500$, $1000$), but the corresponding
+$D/A_{\rm mask}$ center moves from $3.521$ to $3.995$ over the same cases and
+absolute $D$ levels change substantially with resolution.
+
+The Reynolds crossings are equally qualified. Supplementary Table~S24 lists
+each bracketed crossing of the ratio between two adjacent exponents, estimated
+by linear interpolation of the log-ratio. The $D(2.5)/D(3)$ ratio crosses near
+$Re=893$ on the $N=128$ union grid but stays below unity on the $N=256$,
+$N=384$ and $N=512$ sets. The $D/A_{\rm mask}(3)/D/A_{\rm mask}(4)$
+crossing drifts across the sets from $338.2$ ($N=128$, $190$-case grid)
+and $337.6$ ($N=128$, union of matched grids) to $272.2$ ($N=256$, union),
+$228.3$ ($N=384$, extended ladder) and $199.2$ ($N=512$, extended ladder).
+The successive slopes are approximately $-95$, $-108$ and $-101$ Reynolds
+numbers per unit $\ln N$. These are sub-percent threshold crossings at the
+sampling resolution, not a resolution-independent threshold or a change of flow
+topology.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_minima_windows.png}
+\caption{Fit-window sensitivity of $n^*_{D/A}$ on the same computed fields.}
+\label{fig:minima}
+\end{figure}
+\noindent{\small\textit{Alt text:} Fit-window sensitivity of $n^*_{D/A}$ on the same computed fields.}\par
+
+
+\subsection{Finite-element dissipation and gradients}
+The direct FEM comparison is made on a common support. The LBM fields used here
+store $u/U_{\rm lid}$; the FEM solves use $U_{\rm lid}=1$. With
+$\nu=2/Re$ in both interpretations, the LBM definition
+$D=2\int_M(2S:S/Re)\,dA=2\nu\int_M S:S\,dA$ and the FEM bilinear form
+$2\nu\int S_h:S_h\,dA$ apply the mechanical factor two once and require no
+additional velocity scaling. For the FEM value on the LBM support, each
+gradient-valid lattice node in $M$ is projected onto its containing P2 element,
+the strain is evaluated by the shape functions, and the contribution is weighted
+by the lattice cell area $dx^2$:
+$D_{\rm FEM}^{M}=2\nu\sum_{k\in M}S_h(x_k):S_h(x_k)\,dx^2$. All $9\,488$--$15\,168$
+masked nodes were covered by the mesh. The full-domain value
+$D_{\rm FEM}^{\Omega}=2\nu\int_\Omega S_h:S_h\,dA$ is retained to show the
+effect of the near-wall support excluded by $M$.
+
+The common-support values are given in Supplementary Table~S16 and
+Fig.~S12; they are not repeated in the main article.
+
+Supplementary Table~S16 shows that the apparent LBM/FEM factor of about two is
+mainly a support effect: $D_{\rm FEM}^{\Omega}/D_{\rm FEM}^{M}=1.63$--$2.06$,
+so the layer omitted from $M$ carries about $39$--$52\%$ of the full-domain FEM
+dissipation, whereas the corrected common-support difference is
+$\varepsilon_D=0.06$--$6.52\%$. The agreement is closest at $n=8$, $Re=100$ and
+largest at $n=1.25$, $Re=100$; it is not presented as grid-converged
+validation. A fixed-physical-support FEM/LBM comparison at $r_0>0$,
+$N=128$/$256$ and $n_{\mathrm{ref}}=6/7$ was not run, so the omitted layer is
+identified as a support effect but not quantitatively resolved across meshes.
+Figure~\ref{fig:femjunction} documents the discrete junction assignment used in
+both the junction discussion and these FEM solves.
+
+
+\noindent{\small\textit{Alt text:} The two tangential-lid junctions. The FEM Dirichlet assignment uses $y>0$ without interpolation; at the right junction $y=0$ is fixed, while the mapped left-junction coordinate has $y=+1.22\times10^{-16}$ and is assigned to the moving wall; the in-panel label is rounded to two significant figures.}\par
+
+
+Figure~\ref{fig:fem} and Supplementary Table~S30 keep the separate gradient test.
+In that table $D_4,D_5,D_6$ denote dissipation at FEM mesh levels
+$n_{\rm ref}=4,5,6$ (not geometric exponents): $1\,024$, $4\,096$ and
+$16\,384$ triangles, with $4\,771$, $18\,755$ and $74\,371$ velocity-plus-pressure
+unknowns. The column $\varepsilon_{\nabla u}$ is the relative $L_2$ difference
+between central-difference gradients reconstructed from saved FEM samples and
+P2 shape-function gradients at the same lattice points. The gradient-reconstruction column is
+$|D_{\rm FD,lattice}-D_{\rm exact,lattice}|/D_{\rm exact,lattice}$: a comparison
+of two gradient reconstructions on the same lattice, not an LBM/FEM validation.
+The Picard iteration uses a relative $L_2$ velocity tolerance of $10^{-9}$;
+all 36 solves converged in 14--34 iterations.
+
+The directly integrated values are collected in Supplementary Table~S30.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_fem_validation.png}
+\caption{Directly integrated FEM dissipation across mesh levels and lattice
+reconstruction errors from the FEM fields. The reconstruction panel is a
+post-processing test, not a separate FEM solve.}
+\label{fig:fem}
+\end{figure}
+\noindent{\small\textit{Alt text:} Directly integrated FEM dissipation across mesh levels and lattice reconstruction errors from the FEM fields. The reconstruction panel is a post-processing test, not a separate FEM solve.}\par
+
+
+The mesh ladder shows a systematic change of $D_{\rm FEM}$ between refinement
+levels; we report those differences as mesh sensitivity and do not use
+Richardson extrapolation as a quantitative estimate. The FEM evidence supports
+the ordering and the gradient reconstruction on the support considered, but it does
+not make the $N=128$ absolute dissipation converged.
+
+\subsection{Scope and limitations}
+\label{sec:discussion}
+
+The results support three statements. First, geometry shifts dissipation
+between the wall layer and the core, with opposite trends beyond $n\approx2$.
+Second, the two junctions carry a large share of $D$, and this share depends on
+the exclusion radius. Third, the minimum of $D/A_{\rm mask}$ is shallow and moves
+with the fit window, the resolution and the lid law. The data do not show a
+resolution-independent optimum, a closed energy balance, or a change of flow
+topology; a sub-percent crossing of two discrete values cannot support such a
+claim, and the family does not reproduce the classical square-cavity lid law as
+$n\to\infty$. Wall curvature alone does not explain the minimum. The
+finite-element integration supports the qualitative trends, and the
+common-support comparison removes most of the apparent LBM/FEM discrepancy, but
+neither removes the resolution dependence of the absolute levels.
+
+The analysis is limited to steady two-dimensional Newtonian flow, unit aspect
+ratio and $Re\le1000$; geometry and wall kinematics are coupled in this family.
+The completed projected-lid control (Supplementary Sec.~S15,
+Table~S26 and Fig.~S16) compares the reference tangential law with the
+impermeable horizontal projection on $13$ matched design fields: $n=1.5,2,4,8$
+at $Re=100$ and $1000$ on $N=128$, plus $n=4$ at $Re=100$ and all four exponents
+at $Re=1000$ on $N=256$. It lowers raw $D/A_{\rm mask}$ at every design considered
+(projected/tangential ratio $0.391$--$0.906$), but the projected law also halves
+the imposed boundary-velocity integral and removes the junction velocity jump.
+After forcing normalization the ratio becomes $0.782$--$1.813$; normalization
+by $KE/A$ gives $0.768$--$2.291$, because the bulk response is included. The
+sampled minimum moves from $n=4$ to $n=2$, but with only $n=1.5,2,4,8$ computed
+the projected continuous argmin is only bracketed between $1.5$ and $4$. At
+$Re=1000$ the change between $N=128$ and $N=256$ for the projected law is $+16.3\%$, $+17.3\%$,
+$+25.0\%$ and $+29.5\%$ at $n=1.5,2,4,8$, compared with $+26.1\%$, $+23.2\%$,
+$+23.1\%$ and $+21.9\%$ for the tangential law. Removing the velocity jump
+does not remove the dependence on resolution, so near-wall gradients and the
+bulk discretization must contribute as well. Because the control changes forcing
+direction together with wall geometry, these values characterize the coupled
+family and do not separate the effects of curvature, confinement and wall
+kinematics. They say nothing about other forcing laws.
+
+\section{Conclusions}
+\label{sec:conclusions}
+We have examined how viscous dissipation is redistributed across a continuously
+deformable family of superelliptic lid-driven cavities, using
+multiple-relaxation-time lattice Boltzmann simulations, a Taylor--Hood
+finite-element solver and two boundary-condition controls. Total and
+area-normalized dissipation do not select the same configurations: the minimum of $D$ over the sampled exponents lies at smaller $n$ than the shallow low-loss band of
+$D/A_{\rm mask}$. Neither location is resolved well enough to be called an
+optimum.
+
+The main result is an additive wall/core decomposition of the dissipation on a
+common gradient-valid support. Over the range considered, the wall contribution
+decreases with $n$ and levels off near $n\approx6$, whereas the core
+contribution increases beyond $n\approx2$. At $Re=1000$ and $\delta=0.05L_c$,
+the core accounts for $74\%$ of the increase in $D/A_{\rm mask}$ between $n=4$
+and $n=8$ at $N=128$, and for $88\%$ at $N=256$. This share depends on $Re$, $N$
+and $\delta$, and we do not offer the decomposition as a general mechanism. Wall
+curvature alone does not determine the location of the minimum.
+
+Most of the sensitivity to resolution originates at the junctions and in the
+near-wall layer. The prescribed wall velocity is discontinuous at the
+moving/stationary junctions and no regularization length is introduced, so the
+junction dissipation depends on the exclusion radius; excluding fixed-radius
+disks reduces this dependence without removing it, and lowering the lattice Mach
+number ($n=4$, $Re=1000$, $N=128$--$512$) does not remove it either. On supports
+defined by a fixed physical distance to the wall, the core contribution varies
+much less with $N$ than the junction-excised dissipation, which locates the
+remaining variation in the near-wall region. None of this yields a
+grid-independent value of $D$.
+
+On matched supports, the LBM and FEM dissipations differ by $0.06$--$6.52\%$.
+Replacing the tangential lid by its horizontal projection shifts the sampled
+minimum from $n=4$ to $n=2$, so the minimum depends on the forcing law. Because
+this control changes the forcing together with the boundary motion, it cannot
+separate curvature, confinement and wall kinematics.
+
+The conclusions apply to steady, two-dimensional, Newtonian flow in a
+unit-aspect-ratio family and for $Re\le1000$. They do not establish a universal
+dissipation-minimizing geometry, a converged amplitude of $D$, a closed energy
+budget, or a causal separation of geometry and forcing.
+
+
+\section*{Supplementary Material}
+\label{sec:supplementary}
+The supplementary material is supplied as a single PDF document and is uploaded
+separately as ``Supplementary Online Material''. It is organized into nineteen
+numbered sections (S1--S19) and contains: reference-solver verification and
+dataset consistency checks; definitions of the physical observables and the
+reference-field atlas; the wall-curvature measure; the additive wall/core
+dissipation budget; common-support LBM/FEM dissipation; the finite-element
+mesh, iteration and junction budget; the energy identity, pressure convention
+and field-data check; moving-wall geometry and lid-power assessment;
+campaign inventories and matched-grid counts; fit-window and crossing tests; the
+corner-eddy study and vortex maps; the targeted projected-lid control; the detailed tables moved from the main article; a production-family diffusive-scaling check on a fixed physical wall support; temporal-convergence certificates for the $N=728$ continuations; and the certified B-diffusive spatial triplets, including the a posteriori-validated $n=4$ field.
+The supplement (Secs.~S1--S19) contains the solver verification, the data tables, the junction and resolution tests, and the projected-lid and diffusive-scaling controls.
+
+\section*{Acknowledgments}
+The numerical solver, dataset construction and finite-element verification were
+developed within the Laboratory of Fluid Mechanics, Ecole Militaire
+Polytechnique, Algiers, Algeria.
+
+\section*{Conflict of Interest}
+The author has no conflicts to disclose.
+
+\section*{Author Contributions}
+BENIAICHE Ahmed: Conceptualization; Methodology; Software; Validation; Formal
+analysis; Investigation; Data curation; Visualization; Writing -- original
+draft; Writing -- review and editing.
+
+\section*{Data availability}
+The post-processed data, analysis scripts, regenerated figures, result tables
+and final supplementary document are available at
+\url{https://github.com/Ahmedalgeria778/PH13_revision_data}. The repository
+includes a \texttt{README.md} and an MIT \texttt{LICENSE}, and does not contain
+the manuscript source or the raw simulation fields.
+
+\begin{thebibliography}{30}
+\bibitem{Ghia1982} U.~Ghia, K.~N. Ghia, and C.~T. Shin. High-Re solutions for
+incompressible flow using the Navier--Stokes equations and a multigrid method.
+\emph{Journal of Computational Physics}, 48(3):387--411, 1982.
+\bibitem{Botella1998} O.~Botella and R.~Peyret. Benchmark spectral results on
+the lid-driven cavity flow. \emph{Computers \& Fluids}, 27(4):421--433, 1998.
+\bibitem{Shankar2000} P.~N.~Shankar and M.~D.~Deshpande. Fluid mechanics in the
+driven cavity. \emph{Annual Review of Fluid Mechanics}, 32:93--136, 2000.
+\bibitem{Burggraf1966} O.~R.~Burggraf. Analytical and numerical studies of the
+structure of steady separated flows. \emph{Journal of Fluid Mechanics},
+24:113--151, 1966.
+\bibitem{Koseff1984} J.~R.~Koseff and R.~L.~Street. The lid-driven cavity flow:
+a synthesis of qualitative and quantitative observations.
+\emph{Journal of Fluids Engineering}, 106:390--398, 1984.
+\bibitem{Migeon2000} C.~Migeon, A.~Texier, and G.~Pineau. Effects of lid-driven
+cavity shape on the flow establishment phase.
+\emph{Journal of Fluids and Structures}, 14:469--488, 2000.
+\bibitem{Cheng2006} M.~Cheng and K.~C.~Hung. Vortex structure of steady flow in
+a rectangular cavity. \emph{Computers \& Fluids}, 35:1046--1062, 2006.
+\bibitem{RenGuo2017} J.~Ren and P.~Guo. Lattice Boltzmann simulation of steady
+flow in a semi-elliptical cavity. \emph{Communications in Computational Physics},
+21:692--717, 2017.
+\bibitem{Tanase2017} N.-O.~Tanase, S.-M.~Simionescu, D.~Broboana, and C.~Balan.
+Experimental and numerical studies of cavity flows at low Reynolds numbers.
+\emph{Energy Procedia}, 112:210--216, 2017.
+\bibitem{Nakazawa2016} T.~Nakazawa. Increasing the critical Reynolds number by
+maximizing energy dissipation problem. In \emph{ICJWSF2015}, pages 613--620.
+Springer, 2016.
+\bibitem{Morita2022} Y.~Morita, S.~Rezaeiravesh, N.~Tabatabaei, R.~Vinuesa,
+K.~Fukagata, and P.~Schlatter. Applying Bayesian optimization with Gaussian
+process regression to computational fluid dynamics problems.
+\emph{Journal of Computational Physics}, 449:110788, 2022.
+\bibitem{Wang2026nearwall} P.~Wang, F.~Lu, Y.~Peng, Y.~Peng, and S.~Yang.
+Comparative analysis of turbulence structure in near-wall and midplane regions
+of a high-Reynolds-number lid-driven rectangular cavity.
+\emph{Physics of Fluids}, 38(5), 2026.
+\bibitem{Wang2026obstacle} P.~Wang, H.~Bai, Y.~Peng, J.~Zhou, and L.~Liu.
+Evolution of vortical structures and turbulence in obstacle-influenced
+high-Reynolds-number cavity flows. \emph{Physics of Fluids}, 38(6), 2026.
+\bibitem{LallemandLuo2000} P.~Lallemand and L.-S.~Luo. Theory of the lattice
+Boltzmann method: dispersion, dissipation, isotropy, Galilean invariance and
+stability. \emph{Physical Review E}, 61:6546--6562, 2000.
+\bibitem{Bouzidi2001} M.~Bouzidi, M.~Firdaouss, and P.~Lallemand. Momentum
+transfer of a Boltzmann-lattice fluid with boundaries.
+\emph{Physics of Fluids}, 13:3452--3459, 2001.
+\bibitem{Hou1995} S.~Hou, Q.~Zou, S.~Chen, G.~Doolen, and A.~C.~Cogley.
+Simulation of cavity flow by the lattice Boltzmann method.
+\emph{Journal of Computational Physics}, 118:329--347, 1995.
+\end{thebibliography}
+
+\end{document}
