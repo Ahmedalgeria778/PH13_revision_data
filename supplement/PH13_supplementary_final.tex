@@ -81,8 +81,7 @@ boundary nodes. Steady state is declared when the maximum over the fluid
 nodes of the change of the streamwise velocity, measured at every 100th
 iteration, satisfies
 $\mathrm{d}u_{\max}\equiv\max_{\mathrm{fluid}}|u_x(k)-u_x(k-100)|<10^{-8}$,
-the check becoming active only after 500 iterations. This is the historical
-production diagnostic; the vector-valued variant
+the check becoming active only after 500 iterations. This is the historical production check; the vector-valued variant
 $\max_{\mathrm{fluid}}|\mathbf{u}(k)-\mathbf{u}(k-100)|_2$ was evaluated only
 for the two $Re=1000$, $N=728$ continuation fields certified in
 Sec.~\ref{sec:temporal}. No iteration cap is applied to the standard production runs: convergence is the only
@@ -426,7 +425,7 @@ To quantify this directly, we recompute $E_{\nabla u}(r_c)=\|\nabla u_{\rm LBM}-
 \end{figure}
 \noindent{\small\textit{Alt text:} Four-panel figure of the spatial distribution of the n=8 FEM/LBM gradient error: RMS error versus wall distance, near-wall share of the squared error, a pointwise error map, and the gradient error recomputed after removing junction disks of increasing radius. The last panel shows the error falling from 15.11\% to 4.31\% when junction neighbourhoods within 0.1 are excluded.}\par
 
-Limitations. (i) Three grids estimate an order but do not certify asymptoticity; the reported GCI is a discretization diagnostic. (ii) Where the sequence is non-monotone, the increments do not decay, or the observed order falls outside $[0.3,6]$, the GCI is withheld. (iii) The wall-band split uses a fixed physical $\delta=0.1$ and is applied identically on every mesh. (iv) $\varepsilon_D$ is a support-matched cross-method mismatch and is never presented as a FEM self-convergence error.
+Limitations. (i) Three grids estimate an order but do not certify asymptoticity; the reported GCI provides an estimate of discretization uncertainty. (ii) Where the sequence is non-monotone, the increments do not decay, or the observed order falls outside $[0.3,6]$, the GCI is withheld. (iii) The wall-band split uses a fixed physical $\delta=0.1$ and is applied identically on every mesh. (iv) $\varepsilon_D$ is a support-matched cross-method mismatch and is never presented as a FEM self-convergence error.
 
 
 \section{Dataset consistency checks}\label{sec:database}
@@ -456,7 +455,7 @@ curvature-approximation error of the curved moving boundary at the sharp
 vertex. It is reported as a local, geometry-specific finite-resolution
 excursion rather than a systematic feature of the database.
 
-Recomputing the same diagnostic on the $50$-case $N=256$ campaign confirms
+Recomputing the same check on the $50$-case $N=256$ campaign confirms
 this reading. The per-case maximum scales with the stencil length, as expected
 for a finite-difference derivative of a discrete field: the median of the
 per-case maxima rises from $1.31$ at $N=128$ ($190$ cases) to $2.43$ at $N=256$
@@ -521,8 +520,7 @@ All physical observables reported in this section are computed from the
 $N=128$ LBM reference fields.
 The velocity derivatives are evaluated by second-order central differences on
 the interior nodes whose four-point stencil is entirely fluid; the vorticity
-is $\omega=\partial v/\partial x-\partial u/\partial y$; the streamfunction is
-a diagnostic reconstruction obtained from the Poisson problem
+is $\omega=\partial v/\partial x-\partial u/\partial y$; the streamfunction is reconstructed from the Poisson problem
 $\nabla^2\psi=-\omega$ with $\psi=0$ on the discrete fluid boundary
 (convention $u=\psi_y$, $v=-\psi_x$); the kinetic energy is
 $KE=\int_{\Omega}\tfrac{1}{2}|\mathbf{u}|^2\,dA$ over the fluid mask; the
@@ -735,10 +733,10 @@ $n$ & 100 & 150 & 200 & 250 & 300 & 350 & 400 & 450 & 500 & 550 & 600 & 650 & 70
 \noindent{\small\textit{Alt text:} Complete $N=128$ grid of the area-normalized kinetic energy $KE/A$ and area-normalized dissipation $D/A$ in the mechanical convention of Table~\ref{tab:energy30}. $KE/A$ uses the exact cavity area $A(n)$; $D/A$ uses the area $A_{\rm mask}(n)$ of the discrete integration mask that carries the sum defining $D$. Rows are geometry exponents and columns Reynolds numbers. The absolute levels are resolution-sensitive; the table is used for geometry ordering at fixed resolution only.}\par
 
 
-\section{Wall-curvature diagnostic}
+\section{Wall-curvature measure}
 \label{sec:curvature}
 
-The wall-curvature diagnostic interpolates the full periodic arclength table,
+The wall-curvature measure interpolates the full periodic arclength table,
 uses periodic central differences for the tangent angle and a wrapped angular
 difference for the window curvature
 \begin{equation}
@@ -852,7 +850,7 @@ control on the $D/A_{\rm mask}$ minimum.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.96\textwidth]{fig_nearwall_large_axes.png}
-\caption{Wall-curvature diagnostic, wall-band dissipation share and
+\caption{Wall-curvature measure, wall-band dissipation share and
 $D/A_{\rm mask}$ versus wall-band localization on the reference grid. Axes and
 tick labels are enlarged for clarity; the panels use the periodic
 arclength interpolation.}
@@ -862,7 +860,7 @@ arclength interpolation.}
 
 \label{fig:nearwall_large}
 \end{figure}
-\noindent{\small\textit{Alt text:} Wall-curvature diagnostic, wall-band dissipation share and $D/A_{\rm mask}$ versus wall-band localization on the reference grid. Axes and tick labels are enlarged for clarity; the panels use the periodic arclength interpolation.}\par
+\noindent{\small\textit{Alt text:} Wall-curvature measure, wall-band dissipation share and $D/A_{\rm mask}$ versus wall-band localization on the reference grid. Axes and tick labels are enlarged for clarity; the panels use the periodic arclength interpolation.}\par
 
 
 \section{Extended additive wall/core budget}
@@ -1089,8 +1087,7 @@ the FEM assignment is by a strict nodal $y>0$ test, without blending. The left-j
 
 This machine-precision asymmetry (Fig.~\ref{fig:femjunction_supp}) is a
 discrete implementation detail, not a physical regularization. The FEM junction
-contribution is mesh-sensitive in the same way as the LBM junction
-diagnostic. Direct 5-to-6 mesh changes in $D_{\rm FEM}$ are $1.32\%$--$8.46\%$;
+contribution is mesh-sensitive in the same way as the LBM junction estimate. Direct 5-to-6 mesh changes in $D_{\rm FEM}$ are $1.32\%$--$8.46\%$;
 they are reported as mesh sensitivity only, with no Richardson extrapolation.
 
 \subsection{Fixed junction-disk radii and descriptive logarithmic fits}
@@ -1139,7 +1136,7 @@ $N=512$ about $8.8\%$ below), while $r_0=0.125$ gives $p\simeq0.38$, $0.74$.
 At $r_0=0$ the equal-doubling ratios are only $0.904$ and $0.846$
 ($p\simeq0.15$, $0.24$), consistent with logarithmic growth and no finite
 Richardson limit. Table~\ref{tab:dr0order} lists the increments and orders;
-both tables report diagnostics on the archived ladder, not continuum
+both tables report values on the archived ladder, not continuum
 certification.
 
 The junction contribution $D_{\rm junction}(r,N)$ was also evaluated on
@@ -1183,7 +1180,7 @@ establishes converged continuum dissipation or asymptotic log scaling.}
 \noindent{\small\textit{Alt text:} (a) Thirty-case fixed-wall-cutoff refinement comparison. (b) $D_{\rm junction}(r,N)$ versus $\ln(r/h)$. (c) Descriptive $D(N)=a+b\ln N$ fits on the three-grid ladder; the excluded support is $r=16h$, not a fixed physical $r_0=0.5$. None of the panels establishes converged continuum dissipation or asymptotic log scaling.}\par
 
 
-\section{Energy identity, pressure convention and field-data diagnostic}
+\section{Energy identity, pressure convention and field-data check}
 \label{sec:energy}
 
 We distinguish three statements.
@@ -1195,12 +1192,11 @@ We distinguish three statements.
           \nabla\cdot\left[\left(\tfrac12|\mathbf{u}|^2+p\right)\mathbf{u}
           -2\nu S\mathbf{u}\right]=-2\nu S:S .
         \]
-        This is an analytical statement and is not what the discrete-field diagnostic
-        verifies.
+        This is an analytical statement and is not what the discrete-field check verifies.
   \item \emph{Exact discrete LBM balance.} The collision--streaming scheme has
         its own discrete momentum and energy bookkeeping. That exact discrete
         balance was not reconstructed from the saved macroscopic fields.
-  \item \emph{Field-data diagnostic.} Central differences were applied to the
+  \item \emph{Field-data check.} Central differences were applied to the
         computed $(\rho,\mathbf{u})$ pair on the gradient-valid mask, with
         pressure and interface fluxes evaluated on artificial circular cuts.
         This is the only check performed, and the balance does not close.
@@ -1208,9 +1204,8 @@ We distinguish three statements.
 
 For the LBM fields the pressure convention is
 $p_{\rm LBM}=c_s^2(\rho_{\rm LBM}-1)$ with $c_s^2=1/3$. Since the stored
-velocities are lid-normalized with $U_{\rm lid}=0.05$, the pressure entering
-the paper-unit diagnostic is
-$p=(\rho-1)/(3U_{\rm lid}^2)$. For $n=4$, $Re=1000$, the diagnostic gives
+velocities are lid-normalized with $U_{\rm lid}=0.05$, the paper-unit pressure is
+$p=(\rho-1)/(3U_{\rm lid}^2)$. For $n=4$, $Re=1000$, the flux estimate gives
 \begin{equation}
   \frac{\int_{\partial\Omega_{\rm art}}
         \left[(\tfrac12|\mathbf{u}|^2+p)\mathbf{u}-2\nu S\mathbf{u}\right]\cdot\mathbf{n}\,ds}
@@ -1218,12 +1213,11 @@ $p=(\rho-1)/(3U_{\rm lid}^2)$. For $n=4$, $Re=1000$, the diagnostic gives
   =-4.419 ,
   \label{eq:flux_ratio}
 \end{equation}
-instead of $+1$. Equivalently, the pressure coefficient needed to close the
-diagnostic flux is $-0.0783$ instead of $+1$. The likely contributors are
+instead of $+1$. Equivalently, the pressure coefficient needed to close the flux balance is $-0.0783$ instead of $+1$. The likely contributors are
 the weakly compressible LBM pressure field, finite-difference gradients on a
 near-wall mask and interpolation on the artificial cuts. No empirical pressure
 rescaling is applied. No global power-balance closure is claimed, and the
-interface flux is retained only as an unverified diagnostic.
+interface flux is retained only as an unverified estimate.
 
 \section{Moving-wall length and lid-power assessment}
 \label{sec:lidpower}
@@ -1276,7 +1270,7 @@ which requires same-step distribution functions on the moving-wall links. The
 full archive contains $810$ converged macroscopic final fields, whereas the
 curated inventory in Sec.~\ref{sec:campaigns} contains $380$ fields
 ($190+50+28+50+13+12+24+13$); the difference consists of archived runs that
-were not retained in the curated analysis and is not used in any diagnostic.
+were not retained in the curated analysis and is not used to compute any reported estimate.
 None of these converged fields retains the distribution functions needed by
 Eq.~\eqref{eq:plid_mem}; the $148$ intermediate states that do contain them
 are not converged fields. The available $P_{\rm lid}$ series was obtained
@@ -1290,8 +1284,7 @@ A stress-based reconstruction from $(\rho,\mathbf{u})$ is not a substitute. It
 would require wall traction on $\Gamma_{\rm mov}$, which needs pressure and velocity
 gradients at the moving boundary on a common support. The computed fields retain
 a cutoff-defined gradient mask, the two junctions are points of discontinuous
-Dirichlet data, and the pressure diagnostic in Sec.~\ref{sec:energy} fails by a
-large factor. For example, at $n=4$, $Re=1000$ and $N=128$, the fluid-cell
+Dirichlet data, and the pressure-based check in Sec.~\ref{sec:energy} does not close. For example, at $n=4$, $Re=1000$ and $N=128$, the fluid-cell
 density lies in $[1.08116,1.0858]$, giving
 $p=(\rho-1)/(3U_{\rm lid}^2)\in[10.82,11.44]$ under $U_{\rm lid}=0.05$; this is
 only a post-processing convention and does not supply the populations required
@@ -1362,7 +1355,7 @@ earlier $N=128$, $Re=1000$ fields at $n=2,4,8$. Its stopping residuals are
 $7.73\times10^{-9}$--$1.00\times10^{-8}$; the full comparison is given in
 Sec.~\ref{sec:lidlaw}.
 
-\section{Minimum fits, supports and crossing diagnostics}
+\section{Minimum fits, supports and crossing tests}
 \label{sec:fits}
 
 The minimum estimator is the sampled argmin followed by an ordinary-least-squares
@@ -1414,7 +1407,7 @@ $1.25\le n\le8$.
 
 \begin{table}[H]
 \centering
-\caption{Fit diagnostics on matched $N=256$ fields and on the extended
+\caption{Fit tests on matched $N=256$ fields and on the extended
 $N=384$/$N=512$ ladders. A dash means that no valid convex vertex was obtained;
 the $N=384$/$N=512$ entries use four-point supports on the sparse high-resolution
 set.}
@@ -1438,7 +1431,7 @@ $N=512$ & 1000 & $D$              & 3 & 2.897 & 2.533 \\
 \bottomrule
 \end{tabular}}
 \end{table}
-\noindent{\small\textit{Alt text:} Fit diagnostics on matched $N=256$ fields and on the extended $N=384$/$N=512$ ladders. A dash means that no valid convex vertex was obtained; the $N=384$/$N=512$ entries use four-point supports on the sparse high-resolution set.}\par
+\noindent{\small\textit{Alt text:} Fit tests on matched $N=256$ fields and on the extended $N=384$/$N=512$ ladders. A dash means that no valid convex vertex was obtained; the $N=384$/$N=512$ entries use four-point supports on the sparse high-resolution set.}\par
 
 
 For $N=256$, the wider $D/A_{\rm mask}$ supports are
@@ -1451,7 +1444,7 @@ The corresponding wider $D$ supports are $\{2,2.25,2.5,2.75,3\}$ in all
 three cases. The sparse $N=384$ and $N=512$ supports are $\{3,4,8\}$ (local)
 and $\{2,3,4,8\}$ (wider). Their $D/A_{\rm mask}$ vertices ($5.026$, $5.097$
 locally and $5.530$, $5.544$ in the wider windows) lie outside the sampled
-supports and are retained only as flagged diagnostics. These fits are not
+supports and are retained only as flagged values. These fits are not
 converged continuous optima; the absolute $D$ levels remain resolution-sensitive.
 
 \begin{table}[H]
@@ -1511,12 +1504,12 @@ secondary extrema reaching $1\%$ of the primary circulation. Since
 $L=L_c/2=1$, the search radius $0.25\,L_c$ equals $0.5\,L$ and contains the
 extremum at $s_{\mathrm{corner}}\approx0.272\,L$.
 
-Table~\ref{tab:cornerdiag} lists the multi-resolution diagnostics at $Re=1000$.
-We do not extrapolate these values; they show how the diagnostics change with $N$.
+Table~\ref{tab:cornerdiag} lists the multi-resolution analysis at $Re=1000$.
+We do not extrapolate these values; they show how the results change with $N$.
 
 \begin{table}[H]
 \centering
-\caption{Multi-resolution corner diagnostics at $n=8$, $Re=1000$.
+\caption{Multi-resolution corner analysis at $n=8$, $Re=1000$.
 $f_{\mathrm{corner}}$ is the dissipation fraction in the $0.20\,L_c$ corner
 bands; $\psi_{\mathrm{corner,max}}$ is the strongest non-primary extremum within
 $0.25\,L_c$ of a corner; $s_{\mathrm{corner}}$ is its corner distance in units
@@ -1537,7 +1530,7 @@ $N$ & $f_{\mathrm{corner}}$ & $\psi_{\mathrm{corner,max}}$ & $s_{\mathrm{corner}
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent{\small\textit{Alt text:} Multi-resolution corner diagnostics at $n=8$, $Re=1000$. $f_{\mathrm{corner}}$ is the dissipation fraction in the $0.20\,L_c$ corner bands; $\psi_{\mathrm{corner,max}}$ is the strongest non-primary extremum within $0.25\,L_c$ of a corner; $s_{\mathrm{corner}}$ is its corner distance in units of $L$; $n_{\mathrm{vp}}$ is the number of extrema above the $1\%$ threshold.}\par
+\noindent{\small\textit{Alt text:} Multi-resolution corner analysis at $n=8$, $Re=1000$. $f_{\mathrm{corner}}$ is the dissipation fraction in the $0.20\,L_c$ corner bands; $\psi_{\mathrm{corner,max}}$ is the strongest non-primary extremum within $0.25\,L_c$ of a corner; $s_{\mathrm{corner}}$ is its corner distance in units of $L$; $n_{\mathrm{vp}}$ is the number of extrema above the $1\%$ threshold.}\par
 
 
 At $N=128$, the $1\%$ count is one only at $Re=1000$, confirming the
@@ -1552,7 +1545,7 @@ increase is inferred.
 \section{Corner-eddy vortex maps}
 \label{sec:corner_maps}
 
-The multi-resolution diagnostics of Sec.~\ref{sec:corner} are complemented by
+The multi-resolution analysis of Sec.~\ref{sec:corner} are complemented by
 the vortex map on which the $1\%$ count is evaluated.
 Figure~\ref{fig:cornerbracket} shows the $n=8$ detection-threshold crossing
 bracket. The secondary corner extremum is drawn at the $1\%$ threshold of the primary
@@ -1671,13 +1664,12 @@ fixed-junction-disk comparison still leaves $4.33$--$14.28\%$ drift. The
 diffusive-scaling test described in Sec.~\ref{sec:diffusive} shows that lowering
 the lattice Mach number changes part of this drift but does not eliminate it, so
 no Mach/acoustic explanation is established. The sampled shifts and
-ratios remain descriptive diagnostics within this coupled family; no universal
+ratios remain descriptive quantities within this coupled family; no universal
 optimum or verified lid-power balance follows from them.
 
 \section{Detailed tables moved from the main article}
 \label{sec:moved}
-The following four tables collect the detailed observable, fit-window,
-crossing and finite-element diagnostics that support compact statements in the
+The following four tables collect the detailed observable-stability checks, fit-window and crossing analyses, and finite-element comparisons that support compact statements in the
 main article. They are retained here so that the main text can present the
 physical argument without interrupting it with long numerical tables. The
 common-support LBM/FEM values of the former main-text table are already given
@@ -1751,14 +1743,13 @@ $N=512$ extB & $D$ & $2.5/3$ & no crossing & -- & $0.9852$, $0.9885$ \\
 \begin{table}[H]
 \centering
 \caption{Directly integrated FEM dissipation for the production tangential
-lid at $Re=1000$ for mesh levels $n_{\rm ref}=4,5,6$, with the lattice
-reconstruction diagnostics at $N=128$. The mesh change is reported directly;
+lid at $Re=1000$ for mesh levels $n_{\rm ref}=4,5,6$, with the lattice-reconstruction errors at $N=128$. The mesh change is reported directly;
 no Richardson estimate is used. This is not the regularized-lid family of
 Sec.~\ref{sec:fem_selfconv_supp}.}
 \label{tab:fem_moved}
 \tabbox{\input{fem_table}}
 \end{table}
-\noindent{\small\textit{Alt text:} Directly integrated FEM dissipation for the production tangential lid at $Re=1000$ for mesh levels $n_{\rm ref}=4,5,6$, with the lattice reconstruction diagnostics at $N=128$. The mesh change is reported directly; no Richardson estimate is used. This is not the regularized-lid family.}\par
+\noindent{\small\textit{Alt text:} Directly integrated FEM dissipation for the production tangential lid at $Re=1000$ for mesh levels $n_{\rm ref}=4,5,6$, with the lattice-reconstruction errors at $N=128$. The mesh change is reported directly; no Richardson estimate is used. This is not the regularized-lid family.}\par
 
 
 \begin{table}[H]
@@ -1807,15 +1798,14 @@ $0.5$   & $4277$ & $2606$ & $1511$ & $0.71$ & $0.79$ & $0.0244$ \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\textwidth]{convergence_paroi.png}
-\caption{Resolution sensitivity of the near-wall diagnostics on the archived
+\caption{Resolution sensitivity of the near-wall tests on the archived
 $N=64,128,256$ ladder. The three sampled cases are $(n,Re)=(1.25,300)$,
 $(3,1000)$ and $(8,1000)$; the panels show $D/A_{\rm mask}$ and the wall-band
-shares for $\delta=0.025L_c$ and $\delta=0.05L_c$. These curves support ordering
-of the sampled diagnostics only; no asymptotic rate or grid-converged amplitude
+shares for $\delta=0.025L_c$ and $\delta=0.05L_c$. These curves support ordering of the values only; no asymptotic rate or grid-converged amplitude
 is claimed.}
 \label{fig:wallrefine}
 \end{figure}
-\noindent{\small\textit{Alt text:} Resolution sensitivity of the near-wall diagnostics on the archived $N=64,128,256$ ladder. The three sampled cases are $(n,Re)=(1.25,300)$, $(3,1000)$ and $(8,1000)$; the panels show $D/A_{\rm mask}$ and the wall-band shares for $\delta=0.025L_c$ and $\delta=0.05L_c$. These curves support ordering of the sampled diagnostics only; no asymptotic rate or grid-converged amplitude is claimed.}\par
+\noindent{\small\textit{Alt text:} Resolution sensitivity of the near-wall tests on the archived $N=64,128,256$ ladder. The three sampled cases are $(n,Re)=(1.25,300)$, $(3,1000)$ and $(8,1000)$; the panels show $D/A_{\rm mask}$ and the wall-band shares for $\delta=0.025L_c$ and $\delta=0.05L_c$. These curves support ordering of the values only; no asymptotic rate or grid-converged amplitude is claimed.}\par
 
 
 \section{Production-family diffusive-scaling check}
@@ -1862,7 +1852,7 @@ $D_{\rm prod}(0.5)$ & $D_{\rm diff}(0.5)$ \\
 
 
 
-\subsection*{Fixed-physical-wall-support diagnostic}
+\subsection*{Fixed-physical-wall-support check}
 To separate a wall-support effect from a resolved-gradient drift, we recomputed
 $D$ on $M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}$ for $n=4$, $Re=1000$,
 $N=128$--$512$, with $\delta=0.05L_c$ and $0.10L_c$. The distance to $\Gamma$
@@ -1876,16 +1866,15 @@ corresponding $N=128$ values of $D_{\rm core}$ are $2.8\%$ and $6.7\%$ higher
 at $\delta=0.05L_c$ and $0.10L_c$, with no positive fitted order. The remaining
 resolution drift is associated with the near-wall support that
 remains after junction excision, not with a first-order drift of the core
-gradients on a fixed physical support. This diagnostic is not a continuum
-certification.
+gradients on a fixed physical support. This check does not demonstrate convergence.
 
 \begin{table}[H]
 \centering
-\caption{Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This diagnostic separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}
+\caption{Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This test separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}
 \label{tab:dcore}
 \tabbox{\input{dcore_fixed_wall_table}}
 \end{table}
-\noindent{\small\textit{Alt text:} Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This diagnostic separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}\par
+\noindent{\small\textit{Alt text:} Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This test separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}\par
 
 \section{Temporal convergence certificate for the $Re=1000$, $N=728$ continuations}
 \label{sec:temporal}
@@ -1925,7 +1914,7 @@ $10^{-8}$. The historical scalar $\mathrm{d}u_{\max}$ was also recomputed on
 the same ten windows with the production definition, and remains far below
 the threshold ($8.74\times10^{-11}$ and $1.31\times10^{-10}$); the
 vector-valued variant differs from it by at most $7\times10^{-12}$ in
-absolute value. Density positivity is a complementary diagnostic and is not
+absolute value. Density positivity is a complementary check and is not
 used as an acceptance criterion.
 
 \begin{table}[H]
@@ -1933,7 +1922,7 @@ used as an acceptance criterion.
 \caption{Temporal convergence certificate for the two Campaign-B
 $Re=1000$, $N=728$ continuations. $R_{u,\max}$ and
 $R_{u,\mathrm{last}}$ are the ten-window audit values;
-$\mathrm{d}u_{\max}$ is the historical scalar streamwise diagnostic and the
+$\mathrm{d}u_{\max}$ is the historical scalar streamwise measure and the
 vector column is the complementary vector-valued variant; the streak is the
 number of consecutive trailing $100$-step windows with $R_u<10^{-8}$ at the
 end of the continuation.}
@@ -1948,7 +1937,7 @@ Campaign B & 8 & $3\,292\,700$ & $6.836\times10^{-9}$ & $6.836\times10^{-9}$ & $
 \bottomrule
 \end{tabular}}
 \end{table}
-\noindent{\small\textit{Alt text:} Temporal convergence certificate for the two Campaign-B $Re=1000$, $N=728$ continuations, listing the ten-window normalized velocity residual, the historical streamwise and vector-valued $dU_{\max}$ diagnostics, and the trailing passing streak; both fields satisfy $R_u<10^{-8}$ on ten consecutive windows and the streamwise diagnostic stays far below $10^{-8}$.}\par
+\noindent{\small\textit{Alt text:} Temporal convergence certificate for the two Campaign-B $Re=1000$, $N=728$ continuations, listing the ten-window normalized velocity residual, the historical streamwise and vector-valued $dU_{\max}$ values, and the trailing passing streak; both fields satisfy $R_u<10^{-8}$ on ten consecutive windows and the streamwise residual remains far below $10^{-8}$.}\par
 
 \section{Spatial-resolution sensitivity of the B-diffusive three-resolution datasets}
 \label{sec:spatial}
@@ -1981,7 +1970,7 @@ $d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ on the full
 gradient-valid mask $M$ (no junction excision, $r_0=0$); and an
 indicative total mean $d_{\mathrm{total}}=D_{\mathrm{total}}/A_{\mathrm{total}}$
 with $A_{\mathrm{total}}=A_{\mathrm{core}}+A_{\mathrm{wall}}$, which excises
-the junction disks ($r_0=0.0625$) and is reported only as a diagnostic. The
+the junction disks ($r_0=0.0625$) and is reported only as an indicative estimate. The
 mask and the excised total therefore differ by the junction disks: for
 $n=4$, $N=256$, $D_{\mathrm{mask}}=0.0326217$ against
 $D_{\mathrm{total}}=0.0296525$ and $A_{\mathrm{mask}}=3.647828$ against
