@@ -416,12 +416,12 @@ claimed for the production lid.
 
 The residual $E_{\nabla u}$ at $n=8$ is localized: 99.6\% of the squared gradient discrepancy lies within $\delta=0.1$ of the wall, where the relative error is 18.3\% versus 1.8\% in the core; the error is concentrated at the two moving/fixed-wall junctions $(\pm1,0)$: 93.1\% of the squared error falls within $r=0.1$ of a junction, a region holding only 0.75\% of the compared nodes. This localization is consistent with strong junction-induced gradient concentration and with differences in the discrete gradient reconstruction (wall-adjacent finite differences versus $\mathbb{P}_2$ elements across the lid discontinuity), rather than with a substantial bulk-flow disagreement; away from the wall the core relative gradient error remains only 1.8\%.
 
-To quantify this directly, we recompute $E_{\nabla u}(r_c)=\|\nabla u_{\rm LBM}-\nabla u_{\rm FEM}\|_{\Omega\setminus B_{r_c}}/\|\nabla u_{\rm FEM}\|_{\Omega\setminus B_{r_c}}$ after removing disks of radius $r_c$ around the two junctions (panel~d of Fig.~\ref{fig:gradspatial_c}). At the finest mesh the discrepancy falls from 15.11\% to 12.85\% at $r_c=0.05$ and 4.31\% at $r_c=0.1$, while only 0.75\% of the compared nodes (and 14.7\% of the gradient norm) are removed; at $r_c=0.2$ it is 4.08\% while 3.12\% of the nodes are removed. The same excision lowers the two coarser-mesh values from 47.6 to 33.9\% and from 24.7 to 13.9\% ($n_{\rm refs}=4$ and $5$, respectively), showing that the junction neighbourhood contains a large share of the apparent gradient disagreement at every FEM resolution.
+To quantify this directly, we recompute $E_{\nabla u}(r_c)=\|\nabla u_{\rm LBM}-\nabla u_{\rm FEM}\|_{\Omega\setminus B_{r_c}}/\|\nabla u_{\rm FEM}\|_{\Omega\setminus B_{r_c}}$ after removing disks of radius $r_c$ around the two junctions (panel~d of Fig.~\ref{fig:gradspatial_c}). At the finest mesh the discrepancy falls from 15.11\% to 12.85\% at $r_c=0.05$ and 4.31\% at $r_c=0.1$, while only 0.75\% of the compared nodes (and 14.7\% of the gradient norm) are removed; at $r_c=0.2$ it is 4.08\% while 3.12\% of the nodes are removed. The same excision lowers the two coarser-mesh values from 47.6 to 33.9\% and from 24.7 to 13.9\% ($n_{\rm refs}=4$ and $5$, respectively), showing that the junction neighborhood contains a large share of the apparent gradient disagreement at every FEM resolution.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_supp_grad_spatial.png}
-\caption{Spatial breakdown of the FEM/LBM velocity-gradient discrepancy at $n=8$ (FEM levels $n_{\rm refs}=4,5,6$). (a) RMS gradient error versus distance to the wall; (b) share of the squared gradient error within $\delta=0.1$ of the wall; (c) pointwise $|\Delta\nabla u|$ map at the finest mesh; (d) $E_{\nabla u}$ recomputed after excluding disks of radius $r_c$ around the two moving/fixed-wall junctions $(\pm1,0)$. The error is concentrated in the wall band and, within it, in the immediate junction neighbourhood; removing that neighbourhood lowers the finest-mesh value from 15.11\% to 4.31\% at $r_c=0.1$.}
+\caption{Spatial breakdown of the FEM/LBM velocity-gradient discrepancy at $n=8$ (FEM levels $n_{\rm refs}=4,5,6$). (a) RMS gradient error versus distance to the wall; (b) share of the squared gradient error within $\delta=0.1$ of the wall; (c) pointwise $|\Delta\nabla u|$ map at the finest mesh; (d) $E_{\nabla u}$ recomputed after excluding disks of radius $r_c$ around the two moving/fixed-wall junctions $(\pm1,0)$. The error is concentrated in the wall band and, within it, in the immediate junction neighborhood; removing that neighborhood lowers the finest-mesh value from 15.11\% to 4.31\% at $r_c=0.1$.}
 \label{fig:gradspatial_c}
 \end{figure}
 \noindent{\small\textit{Alt text:} Four-panel figure of the spatial distribution of the n=8 FEM/LBM gradient error: RMS error versus wall distance, near-wall share of the squared error, a pointwise error map, and the gradient error recomputed after removing junction disks of increasing radius. The last panel shows the error falling from 15.11\% to 4.31\% when junction neighbourhoods within 0.1 are excluded.}\par
@@ -462,7 +462,7 @@ for a finite-difference derivative of a discrete field: the median of the
 per-case maxima rises from $1.31$ at $N=128$ ($190$ cases) to $2.43$ at $N=256$
 ($50$ cases). The individual outlier grows on that same trend, from $1.67$ to
 $2.72$ --- a factor $1.63$, against $1.85$ for that median --- which is what a
-tip-localised structure whose discrete gradient steepens with $h$ does, and not
+tip-localized structure whose discrete gradient steepens with $h$ does, and not
 what a spurious error does: refining resolves it further instead of removing
 it. The case $(n,Re)=(1.25,1000)$ still carries the largest value,
 $\max|\nabla\cdot u|=2.72$, but now by only $12\,\%$ above the $N=256$ median
@@ -1366,7 +1366,7 @@ Sec.~\ref{sec:lidlaw}.
 \label{sec:fits}
 
 The minimum estimator is the sampled argmin followed by an ordinary-least-squares
-quadratic on either the argmin and one neighbour on each side (three points) or
+quadratic on either the argmin and one neighbor on each side (three points) or
 two neighbours on each side (five points). Non-finite values are excluded
 before fitting; a vertex is accepted only if $a>0$ and it lies inside the
 support. The $D/A_{\rm mask}$ denominator is $A_{\rm mask}$, the exact support
@@ -1914,7 +1914,7 @@ $R_{u,\max}=6.149\times10^{-9}$ for $n=2$ and
 $R_{u,\max}=6.836\times10^{-9}$ for $n=8$ (Table~\ref{tab:temporal}). The
 final windows are $4.209\times10^{-9}$ and $6.836\times10^{-9}$,
 respectively; for $n=8$ the last window is also the maximum, so the
-result does not depend on one favourable window.
+result does not depend on one favorable window.
 
 The full window histories ($1500$ windows per continuation) show a decaying
 envelope rather than a single lucky window. They start above the threshold
@@ -2010,7 +2010,7 @@ of $6.6\%$ and $8.7\%$. The same fits to $d_{\mathrm{mask}}$ give orders $0.44$
 and $0.46$ and GCI estimates of $43\%$ and $39\%$, because the support itself
 grows with $N$. With three levels these numbers are indicative only and do not
 establish an asymptotic regime. This is a resolution-sensitivity study, not a
-spatial-convergence certification. It establishes spatial behaviour for $n=2$,
+spatial-convergence certification. It establishes spatial behavior for $n=2$,
 $n=4$ and $n=8$ only; it does not by itself locate the global minimum of $D/A$ as a
 function of $n$.
 
