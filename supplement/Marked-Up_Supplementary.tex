@@ -1427,19 +1427,13 @@ Eq.~\eqref{eq:plid_mem}; the $148$ intermediate states that do contain them
 are not converged fields. The available $P_{\rm lid}$ series was obtained
 either from those intermediate populations
 or from dedicated solver runs, and not from the converged macroscopic fields.
-It increases with resolution and gives $P/\Phi=4.268$, $2.439$, $1.778$ and
-$1.465$ at $N=64,128,256,512$. It is not a grid-converged
-power--dissipation balance.
+These values are not reported: they come from intermediate states or dedicated runs, not from converged macroscopic fields, and they do not constitute a grid-converged power--dissipation balance.
 
 A stress-based reconstruction from $(\rho,\mathbf{u})$ is not a substitute. It
 would require wall traction on $\Gamma_{\rm mov}$, which needs pressure and velocity
 gradients at the moving boundary on a common support. The computed fields retain
 a cutoff-defined gradient mask, the two junctions are points of discontinuous
-Dirichlet data, and the pressure-based check in Sec.~\ref{sec:energy} does not close. For example, at $n=4$, $Re=1000$ and $N=128$, the fluid-cell
-density lies in $[1.08116,1.0858]$, giving
-$p=(\rho-1)/(3U_{\rm lid}^2)\in[10.82,11.44]$ under $U_{\rm lid}=0.05$; this is
-only a post-processing convention and does not supply the populations required
-by Eq.~\eqref{eq:plid_mem}. Quoting $P_{\rm lid}$ from these fields would mix a
+Dirichlet data, and the pressure-based check in Sec.~\ref{sec:energy} does not close. For example, at $n=4$, $Re=1000$ and $N=128$, the stored fluid-cell density has spatial mean $1.083$ (range $1.081$--$1.086$). Recomputed from the populations of the saved checkpoint, the mean density is $1.095$ after $50\,000$ iterations, against an initial value of $1$. The mean therefore departs from its initial value by roughly $8$--$10\%$: the lattice mass is not conserved to a level that permits a quantitative pressure estimate, and $p=(\rho-1)/(3U_{\rm lid}^2)$ is not used. The spatial variation of the density is small, which is why the velocity fields recomputed from the populations agree with the saved ones to $1.5\times10^{-5}$. Quoting $P_{\rm lid}$ from these fields would mix a
 boundary-extrapolation error with the junction cutoff. A verified estimate would
 require paired pressure and velocity fields at the boundary nodes, the exact
 wall-normal stress convention and an explicit treatment of the two junctions.
