@@ -1357,20 +1357,21 @@ We distinguish three statements.
 
 For the LBM fields the pressure convention is
 $p_{\rm LBM}=c_s^2(\rho_{\rm LBM}-1)$ with $c_s^2=1/3$. Since the stored
-velocities are lid-normalized with $U_{\rm lid}=0.05$, the paper-unit pressure is
-$p=(\rho-1)/(3U_{\rm lid}^2)$. For $n=4$, $Re=1000$, the flux estimate gives
-\begin{equation}
-  \frac{\int_{\partial\Omega_{\rm art}}
-        \left[(\tfrac12|\mathbf{u}|^2+p)\mathbf{u}-2\nu S\mathbf{u}\right]\cdot\mathbf{n}\,ds}
-       {-\int_{\Omega_{\rm exc}}2\nu S:S\,dA}
-  =-4.419 ,
-  \label{eq:flux_ratio}
-\end{equation}
-instead of $+1$. Equivalently, the pressure coefficient needed to close the flux balance is $-0.0783$ instead of $+1$. The likely contributors are
-the weakly compressible LBM pressure field, finite-difference gradients on a
-near-wall mask and interpolation on the artificial cuts. No empirical pressure
-rescaling is applied. No global power-balance closure is claimed, and the
-interface flux is retained only as an unverified estimate.
+velocities are lid-normalized, the paper-unit pressure is
+$p=(\rho-1)/(3U_{\rm lid}^2)$ with $U_{\rm lid}$ the lattice lid speed of the
+field concerned. Applied to the archived macroscopic fields, this field-data
+check does not establish a closed balance: the weakly compressible LBM
+pressure field, finite-difference gradients on a near-wall mask and
+interpolation on the artificial cuts all enter the estimate, and no
+empirical pressure rescaling is applied. No global power-balance closure is
+claimed on the basis of this check, and the interface flux is retained only
+as an unverified estimate. The estimator comparisons reported in the
+original Supplementary power-balance analysis were independently reproduced
+(replay of the original implementation and an independent reconstruction
+agree to $10^{-13}$ or better on the momentum-exchange, traction and
+production-dissipation estimators); they are retained as numerical
+comparisons on their stated supports and conventions, not as evidence of
+energy closure.
 
 \section{Moving-wall length and lid-power assessment}
 \label{sec:lidpower}
@@ -2246,9 +2247,22 @@ reference density $\rho_0=1$ (and, in parallel, the measured mean density). For 
 background contribution is zero to numerical round-off ($|P_0|\lesssim3\times10^{-17}$) in both choices, and
 the fluctuation reconstruction reproduces $P_{\mathrm{M1}}-P_0$ exactly. At the endpoints the two Bouzidi
 branches carry background contributions of approximately $\pm5.03\times10^{-3}$ that cancel between
-branches. The equilibrium-pressure background therefore does not explain the net M1 power or the endpoint
-energy residual in this case. This concerns the net contribution; individual linkwise or branchwise
-components are not negligible.
+branches. The raw endpoint branch powers ($+5.092\times10^{-3}$ and $-5.178\times10^{-3}$) are therefore
+dominated by this cancelling background, so the raw $\pm5\times10^{-3}$ branch values at the endpoints
+carry no physical content and no conclusion is drawn from the split between branches. Indeed that split
+is not robust: with $\rho_0=1$ the remainders after subtraction are $+5.89\times10^{-5}$ and
+$-1.454\times10^{-4}$ (opposite signs), whereas with the measured mean density
+($\bar\rho=1.0136$ on the fluid nodes; $\rho$ varies only between $1.0130$ and $1.0148$ there) they are
+$-9.4\times10^{-6}$ and $-7.7\times10^{-5}$ (both negative), and with the local nodal density
+$\rho_f$ subtracted link by link they are $-1.06\times10^{-5}$ and $-7.19\times10^{-5}$. Only the sum is
+robust: the endpoint remainder is $-8.65\times10^{-5}$ for a uniform reference and $-8.25\times10^{-5}$
+with the local density, in both cases of the same order as the endpoint net power itself. The
+equilibrium-pressure background, whose summed value is zero for any uniform reference, therefore does
+not explain the net M1 power or the endpoint energy residual in this case. The near-uniform offset of
+$\rho$ from unity is a gauge of the stored field (the published pressure uses the same reference
+$p^*=(\rho-1)/(3U^2)$, and a constant offset is removed in the local balances of Sec.~S20.7); it does
+not distinguish a mass drift from the gauge inherited from the seed checkpoint, which these records
+alone do not separate.
 
 \subsection{Bouzidi second-neighbour treatment}
 
@@ -2287,14 +2301,15 @@ contribution, and they are not interpreted as such.
 
 The local balance was examined in central, intermediate and endpoint regions for control-volume depths of
 $1h$, $2h$, $4h$ and $8h$, with centred face interpolation for the convective flux and the mean pressure
-removed (the discrete divergence-theorem defect $\int_\Omega\nabla\cdot\mathbf u\,dA-\int_{\Gamma_{\rm art}}
-\mathbf u\cdot\mathbf n\,ds$ is $-3.28\times10^{-4}$, $+2.13\times10^{-4}$ and $+2.66\times10^{-3}$ in the
-three regions, in normalized units). With this gauge-consistent form, the central and intermediate regions
-close to within about $1\%$ of their wall-power scales. The endpoint region retains a residual of
-approximately $1.2$--$1.4\times10^{-2}$ over the tested depths; including the reconstructed trace
-contribution (factor $C_e=0.3$ for the energy mode) reduces it only partially, to about $1.24\times10^{-2}$
-at a depth of $8h$. An upwind convective flux changes the local residuals and is not used for the quoted
-values.
+removed. All residuals quoted in this section are the demeaned (gauge-consistent) ones: a constant
+pressure offset is removed from both the pressure flux and the dilatation term, and changing the
+density reference then moves the endpoint residual by only about $3\%$. With this form, the central and intermediate
+regions close to within about $1\%$ of their wall-power scales. The endpoint region retains a residual of
+approximately $1.2$--$1.4\times10^{-2}$ over the tested depths (deviatoric part $1.34\times10^{-2}$ at
+$8h$); including the reconstructed trace contribution (factor $C_e=0.3$ for the energy mode) reduces it
+only partially, to $1.24\times10^{-2}$ at a depth of $8h$, the value quoted as ``the'' endpoint residual
+elsewhere in this supplement. An upwind convective flux changes the local residuals and is not used for
+the quoted values.
 
 The endpoint residual coincides with the region in which the moving lid meets the stationary sidewalls and
 with the enhancement of the non-hydrodynamic MRT moments. This is consistent with a corner singularity
