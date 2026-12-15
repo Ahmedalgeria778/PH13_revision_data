@@ -1,4 +1,5 @@
 \documentclass[12pt]{article}
+\usepackage{longtable}
 \usepackage{xcolor}
 \definecolor{revblue}{HTML}{003366}
 \definecolor{revred}{HTML}{B00020}
@@ -94,51 +95,76 @@ lattice Boltzmann method; finite element method; curvature; wall/core budget.
 \color{revblue}\bigskip
 \noindent\textbf{List of abbreviations}
 \par\smallskip
-\noindent\begin{tabular}{@{}ll@{}}
+\begin{longtable}{@{}ll@{}}
 \textbf{Abbreviation} & \textbf{Definition} \\[2pt]
 D2Q9 & two-dimensional nine-velocity lattice \\
-DOF  & degree(s) of freedom \\
-FD   & finite difference \\
-FEM  & finite-element method \\
-KE   & integrated kinetic energy \\
-LBM  & lattice Boltzmann method \\
-MRT  & multiple-relaxation-time \\
+DOF & degree(s) of freedom \\
+FD & finite difference \\
+FEM & finite-element method \\
+KE & integrated kinetic energy \\
+LBM & lattice Boltzmann method \\
+M1 & momentum-exchange (MEM) wall-power estimate \\
+M2 & stress-reconstruction (MRT) wall-power estimate \\
+MRT & multiple-relaxation-time \\
 P2/P1 & quadratic velocity / linear pressure Taylor--Hood interpolation \\
-RMS  & root-mean-square \\
-\color{black}\end{tabular}
-
+RMS & root-mean-square \\
+\end{longtable}
+\color{black}
 \color{revblue}\bigskip
 \noindent\textbf{Nomenclature}
 \par\smallskip
-\noindent\begin{tabular}{@{}ll@{}}
+\begin{longtable}{@{}ll@{}}
 \textbf{Symbol} & \textbf{Meaning} \\[2pt]
-$A$             & cavity area \\
-$A_{\mathrm{mask}}$ & area of the gradient-valid integration mask \\
-$D$             & integrated viscous dissipation \\
-$D_{\mathrm{wall}}$, $D_{\mathrm{core}}$ & wall-band and core contributions to $D$ \\
-$L_c$           & characteristic cavity length ($L_c=2$ here) \\
+$x,\,y$ & Cartesian coordinates \\
+$n$ & superelliptic exponent in $|x|^n+|y|^n<1$ \\
+$N$ & lattice resolution (points per side) \\
+$Re$ & Reynolds number \\
+$U_{\mathrm{lid}}$ & imposed lid speed ($=1$ in continuous units) \\
+$U_{\max}$ & maximum velocity magnitude in the field \\
+$\mathrm{Ma}=U_{\mathrm{lid}}\sqrt{3}$ & lattice Mach number \\
+$\mathbf{u}=(u,v)$ & velocity field and its components \\
+$\mathbf{m}=(m_x,m_y)$ & outward unit normal components on the boundary \\
+$\mathbf{t}$ & unit tangent to the boundary; $e_x$ unit vector in the $x$ direction \\
+$S(\mathbf{u})$, $S_h$ & strain-rate tensor (continuous / discrete) \\
+$\nu$ & kinematic viscosity ($
+u=2/Re$ in continuous units) \\
+$\tau$ & relaxation time in lattice units \\
+$\rho$, $\rho_{\mathrm{LBM}}$ & density (lattice density in $p_{\mathrm{LBM}}$) \\
+$p$, $p_{\mathrm{LBM}}=c_s^2(\rho_{\mathrm{LBM}}-1)$ & pressure; lattice pressure with $c_s^2=1/3$ \\
+$KE$ & integrated kinetic energy, $\tfrac12\int|\mathbf{u}|^2\,dA$ \\
+$D$ & integrated viscous dissipation \\
+$D_{\mathrm{mask}}$ & dissipation on the gradient-valid mask $M$ \\
+$D_{\mathrm{wall}}$, $D_{\mathrm{core}}$ & wall-band and core contributions in the additive budget at band thickness $\delta$ \\
+$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ & area-normalized masked dissipation \\
+$D_{\mathrm{diff}}(r_0)$ & junction-excised dissipation for exclusion radius $r_0$ \\
+$D_{\mathrm{FEM}}$, $D_{\mathrm{FEM}}^{\Omega}$, $D_{\mathrm{FEM}}^{M}$ & FEM dissipation (full domain; restricted to mask $M$) \\
+$D_{\mathrm{FD,lattice}}$, $D_{\mathrm{exact,lattice}}$ & finite-difference and shape-function lattice dissipation reconstructions \\
+$D_{128}$, $D_{256}$; $D_4,D_5,D_6$ & dissipation at $N=128,256$; at FEM refinement levels $n_{\mathrm{ref}}=4,5,6$ \\
+$A$ & exact cavity area $A(n)$ \\
+$A_{\mathrm{mask}}$ & gradient-valid mask area ($A_{\mathrm{fluid}}$: discrete fluid area) \\
+$M$, $M_{r_0}$ & gradient-valid mask; junction-excised mask \\
+$W_\delta$, $C_\delta$ & wall band $M\cap\{\mathrm{dist}\le\delta L_c\}$ and core $M\setminus W_\delta$ \\
+$\delta$ & wall-band thickness (in units of $L_c$ where stated) \\
+$L_c$ & characteristic cavity length ($L_c=2$) \\
 $L_{\mathrm{mov}}$ & moving-wall arclength \\
-$n$             & superelliptic exponent \\
-$N$             & lattice resolution \\
+$s$ & arclength coordinate along the boundary \\
+$\Gamma$, $\Gamma_{\mathrm{mov}}$ & cavity boundary; its moving (lid) part \\
+$\Omega_n$, $\Omega_{\mathrm{fluid}}^{\mathrm{grid}}$ & superelliptic domain; discrete fluid domain \\
 $P_{\mathrm{lid}}$ & mechanical power injected by the moving lid \\
-$Re$            & Reynolds number \\
-$S(\mathbf{u})$ & strain-rate tensor \\
-$U_{\mathrm{lid}}$ & lid velocity \\
-$\delta$        & near-wall band thickness \\
+$q_f$ & Bouzidi wall-distance fraction on a boundary link \\
+$r_0$ & junction-disk exclusion radius \\
+$r$ & excision-radius variable in junction-cutoff analyses \\
+$h$ & lattice spacing \\
+$w$ & curvature averaging window ($w=0.05L_c$) \\
+$\kappa_w$, $\kappa_{w,\max}$, $\kappa_{w,\mathrm{rms}}$ & wall curvature and its maximum / root-mean-square over the window \\
+$f_{\mathrm{sharp}}$ & boundary fraction with $\kappa_w$ above twice its mean \\
 $\varepsilon_D$ & relative dissipation discrepancy on a common support \\
-$\kappa_w$      & wall curvature \\
-$\nu$           & kinematic viscosity \\
-$\Omega_n$      & superelliptic domain \\
-$M$             & gradient-valid integration mask \\
-$\Gamma$        & cavity boundary \\
-$\mathbf{u}$    & velocity field \\
-$\rho$          & density \\
-$p$             & pressure \\
-$\tau$          & relaxation time (lattice units) \\
-$q_f$           & Bouzidi wall-distance fraction on a boundary link \\
-$r_0$           & junction-disk exclusion radius \\
-$\theta$        & polar angle \\
-\end{tabular}
+$\varepsilon_{\nabla u}$ & relative velocity-gradient discrepancy \\
+$R_{u,\max}$ & maximum temporal residual over the audit windows \\
+$n_{\mathrm{ref}}$ & FEM refinement level \\
+$x_k$ & lattice/FEM sample point $k$ in mask sums \\
+$\theta$ & polar angle \\
+\end{longtable}
 \color{black}
 \section{Introduction}
 \label{sec:intro}
