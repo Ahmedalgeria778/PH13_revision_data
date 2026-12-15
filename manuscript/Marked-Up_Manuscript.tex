@@ -585,7 +585,7 @@ reused from production. Values correspond to Supplementary Table~S34.}
 $N$ & $D_{\rm diff}(r_0=0.5)$ & $D_{\rm core}(0.05L_c)$ & $D_{\rm core}(0.10L_c)$ \\
 \midrule\color{black}
 \color{revred}Total       &126 &                        &                          \\ \color{black}
-\color{revblue}128 & 0.015117 & 0.008958 & 0.002817 \\ \color{black}
+\color{revblue}128 & 0.015117 & 0.008958 & 0.002817 \\
 256 & 0.017176 & 0.008796 & 0.002675 \\
 384 & 0.017859 & 0.008674 & 0.002645 \\
 512 & 0.018179 & 0.008714 & 0.002641\color{black} \\
@@ -630,19 +630,18 @@ both junctions. The FEM junction contribution is also mesh-sensitive.
 We also examined whether the macroscopic fields can close an energy budget on
 the excised domain. This test uses the discrete fields only; it does not test the continuous identity or the exact discrete LBM balance. For the LBM
 fields the pressure is $p_{\rm LBM}=c_s^2(\rho_{\rm LBM}-1)$ with $c_s^2=1/3$;
-because the velocities are lid-normalized with $U_{\rm lid}=0.05$, the
-paper-unit pressure used in the energy check is $p=(\rho-1)/(3U_{\rm lid}^2)$.
+because the velocities are lid-normalized, the
+paper-unit pressure used in the energy check is $p=(\rho-1)/(3U_{\rm lid}^2)$
+with $U_{\rm lid}$ the lattice lid speed of the field concerned.
 The continuum identity
 $\nabla\cdot[(|\mathbf{u}|^2/2+p)\mathbf{u}-2\nu S\mathbf{u}]=-2\nu S:S$ requires
 this scaling, central gradients evaluated on the same support and interface
-fluxes on the artificial circular cuts. For $n=4$, $Re=1000$, the flux computed
-from these fields divided by $-\int 2\nu S:S$ is $-4.419$ instead of $+1$, and
-the pressure scale required for closure is $-0.0783$ instead of $+1$. The
-pressure coefficient needed for closure is about thirteen times
-smaller than the computed one, and of opposite sign; the likely contributors are the weakly compressible LBM
-pressure field, finite-difference gradients on a near-wall mask and
-interpolation on the artificial cuts. No empirical pressure adjustment is made.
-No global power-balance closure is claimed, and the interface-flux estimate remains unverified.
+fluxes on the artificial circular cuts. Applied to the archived macroscopic
+fields, this check does not establish a closed balance; the likely
+contributors are the weakly compressible LBM pressure field,
+finite-difference gradients on a near-wall mask and interpolation on the
+artificial cuts. No empirical pressure adjustment is made.
+No global power-balance closure is claimed, and the interface-flux estimate remains unverified. The estimator comparisons of the original power-balance analysis were independently reproduced and are retained as numerical comparisons on their stated supports, not as evidence of closure.
 
 \begin{figure}[H]
 \color{black}\centering
