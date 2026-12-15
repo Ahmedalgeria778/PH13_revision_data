@@ -2311,6 +2311,8 @@ only partially, to $1.24\times10^{-2}$ at a depth of $8h$, the value quoted as `
 elsewhere in this supplement. An upwind convective flux changes the local residuals and is not used for
 the quoted values.
 
+Over the full domain, the reconstructed lid power and the reconstructed viscous contributions (shear, bulk and pressure-dilatation terms included, Sec.~S20.7 conventions) differ by relative reconstruction discrepancies of $20.96\%$, $23.47\%$ and $22.97\%$ for $n=2$, $4$ and $8$, respectively, at $Re=1000$, $N=256$. These discrepancies are reported as differences between finite-resolution reconstructions, not as unaccounted physical energy losses: the momentum-exchange power and the Chapman--Enskog dissipation reconstruction are distinct diagnostics, and their equality is not an algebraic identity of the discrete scheme. Their association with the discontinuous lid-velocity transition is supported by the regularized-lid control tests summarized in the response to the referee.
+
 The endpoint residual coincides with the region in which the moving lid meets the stationary sidewalls and
 with the enhancement of the non-hydrodynamic MRT moments. This is consistent with a corner singularity
 associated with the discontinuous lid velocity, but the present calculations do not establish the
