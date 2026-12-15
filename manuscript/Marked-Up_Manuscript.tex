@@ -611,7 +611,7 @@ the gradient-valid mask. The dependence on excision radius is the expected
 consequence of a discontinuous lid law without regularization.}
 \label{fig:junction}
 \end{figure}
-\noindent{\small\textit{Alt text:} Fixed-wall-cutoff comparison, junction contribution versus $\ln(r/h)$, and descriptive $D(N)=a+b\ln N$ fits. The excluded fit support is $r=16h$ and is not a fixed physical $r_0=0.5$. These panels quantify cutoff sensitivity; they are not evidence of converged continuum dissipation or an asymptotic logarithmic law.}\par
+\noindent{\small\textit{Alt text:} Dissipation inside the two junction disks, normalized by the total on the gradient-valid mask. The dependence on excision radius is the expected consequence of a discontinuous lid law without regularization.}\par
 \color{black}
 \color{revblue}
 The same discontinuity is imposed in the Taylor--Hood verification without
@@ -637,10 +637,12 @@ The continuum identity
 $\nabla\cdot[(|\mathbf{u}|^2/2+p)\mathbf{u}-2\nu S\mathbf{u}]=-2\nu S:S$ requires
 this scaling, central gradients evaluated on the same support and interface
 fluxes on the artificial circular cuts. Applied to the archived macroscopic
-fields, this check does not establish a closed balance; the likely
-contributors are the weakly compressible LBM pressure field,
-finite-difference gradients on a near-wall mask and interpolation on the
-artificial cuts. No empirical pressure adjustment is made.
+fields, this check does not establish a closed balance. The reconstructed
+balance does not establish global closure. The available post-processing
+does not provide a sufficiently reliable decomposition of the remaining
+discrepancy among the near-wall reconstruction and artificial-interface
+contributions. No empirical pressure adjustment or additional dissipation
+term is introduced.
 No global power-balance closure is claimed, and the interface-flux estimate remains unverified. The estimator comparisons of the original power-balance analysis were independently reproduced and are retained as numerical comparisons on their stated supports, not as evidence of closure.
 
 \begin{figure}[H]
@@ -653,7 +655,7 @@ sensitivity; they are not evidence of converged continuum dissipation or an
 asymptotic logarithmic law.}
 \label{fig:juncut}
 \end{figure}
-\noindent{\small\textit{Alt text:} Dissipation inside the two junction disks, normalized by the total on the gradient-valid mask. The dependence on excision radius is the expected consequence of a discontinuous lid law without regularization.}\par
+\noindent{\small\textit{Alt text:} Fixed-wall-cutoff comparison, junction contribution versus $\ln(r/h)$, and descriptive $D(N)=a+b\ln N$ fits. The excluded fit support is $r=16h$ and is not a fixed physical $r_0=0.5$. These panels quantify cutoff sensitivity; they are not evidence of converged continuum dissipation or an asymptotic logarithmic law.}\par
 
 
 \noindent The difference $d_{\mathrm{mask}}(n=8)-d_{\mathrm{mask}}(n=4)$ remains between $0.3907\times10^{-3}$ and $0.4078\times10^{-3}$ over the $N=256,512,728$ B-diffusive sequence (Supplementary Sec.~S19). Although the absolute full-mask densities increase with refinement, this contrast between two geometries is comparatively stable under the tested resolutions. It does not establish convergence of the absolute values or locate the global minimum over $n$.
@@ -859,7 +861,7 @@ not make the $N=128$ absolute dissipation converged.
 \subsection{Scope and limitations}
 \color{black}\label{sec:discussion}
 
-\color{revblue}The local energy-budget reconstruction closes to within about $1\%$ in the central and intermediate lid regions after removal of the mean pressure gauge, but retains a residual of order $1.2\times10^{-2}$ near the lid junctions that is only partly reduced by the reconstructed trace contribution. Enhanced non-hydrodynamic MRT moments are also concentrated there. These observations locate the unresolved part of the discrete energy balance at the junctions; they do not establish a unique mechanism or a global energy closure, which is not claimed.
+\color{revblue}The local energy-budget reconstruction closes to within about $1\%$ in the central and intermediate lid regions after removal of the mean pressure gauge, but retains a residual of order $1.2\times10^{-2}$ near the lid junctions that is only partly reduced by the reconstructed trace contribution. Enhanced non-hydrodynamic MRT moments are also concentrated there. These observations locate the unresolved part of the reconstructed local energy-budget discrepancy at the junctions; they do not establish a unique mechanism or a global energy closure, which is not claimed.
 \color{black}
 \color{revred}The supporting campaigns give these statements a controlled status. The
 three-resolution series quantifies the discretization bias of the reference
@@ -1049,16 +1051,16 @@ budget, or a causal separation of geometry and forcing.
 \color{black}\section*{Supplementary Material}
 \color{revblue}\label{sec:supplementary}
 The supplementary material is supplied as a single PDF document and is uploaded
-separately as ``Supplementary Online Material''. It is organized into nineteen
-numbered sections (S1--S19) and contains: reference-solver verification and
+separately as ``Supplementary Online Material''. It is organized into twenty-one
+numbered sections (S1--S21) and contains: reference-solver verification and
 dataset consistency checks; definitions of the physical observables and the
 reference-field atlas; the wall-curvature measure; the additive wall/core
 dissipation budget; common-support LBM/FEM dissipation; the finite-element
 mesh, iteration and junction budget; the energy identity, pressure convention
 and field-data check; moving-wall geometry and lid-power assessment;
 campaign inventories and matched-grid counts; fit-window and crossing tests; the
-corner-eddy study and vortex maps; the targeted projected-lid control; the detailed tables moved from the main article; a production-family diffusive-scaling check on a fixed physical wall support; temporal-convergence certificates for the $N=728$ continuations; and the certified B-diffusive spatial triplets, including the $n=4$, $N=728$ field accepted under the separate a posteriori assessment.
-The supplement (Secs.~S1--S19) contains the solver verification, the data tables, the junction and resolution tests, and the projected-lid and diffusive-scaling controls.
+corner-eddy study and vortex maps; the targeted projected-lid control; the detailed tables moved from the main article; a production-family diffusive-scaling check on a fixed physical wall support; temporal-convergence certificates for the $N=728$ continuations; and the certified B-diffusive spatial triplets, including the $n=4$, $N=728$ field accepted under the separate a posteriori assessment; the independent wall-power reconstruction and local energy-budget diagnostics (S20); and the robustness of the principal physical results to junction exclusion (S21).
+The supplement (Secs.~S1--S21) contains the solver verification, the data tables, the junction and resolution tests, the projected-lid and diffusive-scaling controls, the wall-power and local energy-budget diagnostics (S20), and the junction-exclusion robustness analysis (S21).
 \color{black}
 \section*{Acknowledgments}
 \color{revred}\addcontentsline{toc}{section}{Acknowledgments}
