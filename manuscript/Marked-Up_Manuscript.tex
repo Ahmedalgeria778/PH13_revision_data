@@ -96,11 +96,15 @@ lattice Boltzmann method; finite element method; curvature; wall/core budget.
 \par\smallskip
 \noindent\begin{tabular}{@{}ll@{}}
 \textbf{Abbreviation} & \textbf{Definition} \\[2pt]
+D2Q9 & two-dimensional nine-velocity lattice \\
+DOF  & degree(s) of freedom \\
+FD   & finite difference \\
 FEM  & finite-element method \\
 KE   & integrated kinetic energy \\
 LBM  & lattice Boltzmann method \\
 MRT  & multiple-relaxation-time \\
 P2/P1 & quadratic velocity / linear pressure Taylor--Hood interpolation \\
+RMS  & root-mean-square \\
 \color{black}\end{tabular}
 
 \color{revblue}\bigskip
@@ -125,6 +129,15 @@ $\varepsilon_D$ & relative dissipation discrepancy on a common support \\
 $\kappa_w$      & wall curvature \\
 $\nu$           & kinematic viscosity \\
 $\Omega_n$      & superelliptic domain \\
+$M$             & gradient-valid integration mask \\
+$\Gamma$        & cavity boundary \\
+$\mathbf{u}$    & velocity field \\
+$\rho$          & density \\
+$p$             & pressure \\
+$\tau$          & relaxation time (lattice units) \\
+$q_f$           & Bouzidi wall-distance fraction on a boundary link \\
+$r_0$           & junction-disk exclusion radius \\
+$\theta$        & polar angle \\
 \end{tabular}
 \color{black}
 \section{Introduction}
@@ -618,7 +631,7 @@ consequence of a discontinuous lid law without regularization.}
 \color{black}
 \color{revblue}
 The same discontinuity is imposed in the Taylor--Hood verification without
-interpolation: each boundary velocity DOF receives
+interpolation: each boundary velocity degree of freedom (DOF) receives
 $U_{\rm lid}(m_y,-m_x)$ if $y>0$ and zero otherwise (Fig.~\ref{fig:femjunction}).
 The radial mesh retains cardinal nodes at $(\pm1,0)$ to machine precision. In
 the executed meshes the right junction has $y=0$ and is assigned to the
@@ -685,7 +698,7 @@ $5.125$ at $n=8$. At fixed Reynolds number, the Pearson correlation between
 $\kappa_{w,\rm rms}$ and $D/A_{\rm mask}$ is positive but weakens from $+0.834$
 at $Re=100$ to $+0.709$ at $Re=1000$; its Spearman coefficient at $Re=1000$ is
 $+0.115$. The sharp-set fraction is negatively correlated at $Re=500$ and
-$Re=1000$ ($-0.068$ and $-0.238$). Figure~\ref{fig:curvature} shows that the maximum and RMS window curvatures vary
+$Re=1000$ ($-0.068$ and $-0.238$). Figure~\ref{fig:curvature} shows that the maximum and root-mean-square (RMS) window curvatures vary
 non-monotonically with $n$; wall curvature alone does not locate the
 $D/A_{\rm mask}$ minimum. The dissipation-weighted curvature is a separate measure reported in Supplementary Sec.~S5 and Table~S13.
 
@@ -836,7 +849,7 @@ $n_{\rm ref}=4,5,6$ (not geometric exponents): $1\,024$, $4\,096$ and
 $16\,384$ triangles, with $4\,771$, $18\,755$ and $74\,371$ velocity-plus-pressure
 unknowns. The column $\varepsilon_{\nabla u}$ is the relative $L_2$ difference
 between central-difference gradients reconstructed from saved FEM samples and
-P2 shape-function gradients at the same lattice points. The gradient-reconstruction column is
+P2 shape-function gradients at the same lattice points. The gradient-reconstruction column (FD denoting the finite-difference reconstruction) is
 $|D_{\rm FD,lattice}-D_{\rm exact,lattice}|/D_{\rm exact,lattice}$: a comparison
 of two gradient reconstructions on the same lattice, not an LBM/FEM validation.
 The Picard iteration uses a relative $L_2$ velocity tolerance of $10^{-9}$;
