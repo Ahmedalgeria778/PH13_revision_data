@@ -2044,6 +2044,110 @@ $n$ & $N$ & $d_{\mathrm{core}}$ & $d_{\mathrm{mask}}$ & $d_{\mathrm{total}}$ & $
 \end{table}
 \noindent{\small\textit{Alt text:} B-diffusive spatial datasets at Re=1000 for n=2, n=4 and n=8, listing core-support, full-mask and indicative total-mean dissipation densities at N=256, 512 and 728; the core quantity is comparatively stable whereas the full-mask quantity still increases with refinement.}\par
 
+\section{Independent wall-power reconstruction and local energy-budget diagnostics}
+\label{sec:wallpower}
+
+\subsection{Momentum-exchange convention and sign}
+
+The momentum-exchange wall power is evaluated as
+\[
+P_{\mathrm{M1}}=\sum_{\ell}\mathbf F_{\ell,\mathrm{fluid}\rightarrow\mathrm{wall}}\cdot\mathbf u_{w,\ell},
+\]
+where $\mathbf F_{\ell,\mathrm{fluid}\rightarrow\mathrm{wall}}$ is the momentum-exchange force assigned to
+boundary link $\ell$ and $\mathbf u_{w,\ell}$ is the prescribed wall velocity on that link. With this
+convention a negative value of $P_{\mathrm{M1}}$ corresponds to positive work transferred from the moving
+wall to the fluid, and the wall-to-fluid power is $P_{\mathrm{wall}\rightarrow\mathrm{fluid}}=-P_{\mathrm{M1}}$.
+
+For $n=2$, $N=256$, the two large contributions entering the linkwise decomposition are approximately
+$+0.10031$ and $-0.10043$, while their net is approximately $-1.2216\times10^{-4}$. The ratio of either
+individual contribution to the absolute net power is approximately $8.2\times10^{2}$, whereas the ratio of
+the sum of their absolute values to the absolute net power is approximately $1.64\times10^{3}$. These ratios
+quantify the strong cancellation and conditioning of the decomposition; they are not estimates of the actual
+error in M1.
+
+\subsection{Independent M1--M2 comparison}
+
+M1 was compared with M2, which reconstructs the wall traction from the non-equilibrium MRT stress moments
+with the factor $C_\nu=1-1/(2\tau)$ and extrapolates it to the wall from fluid nodes at normal distances
+$h,2h,3h$. Both methods were evaluated on common central supports.
+
+At $N=256$ the two- and three-point M2 estimates lie within about $9\%$ of M1 on the tested central windows
+for $n=2,4,8$; at $N=512$ within about $2\%$; and at $N=728$ within about $1.2\%$. This comparison is
+spatially restricted. Over the full covered lid, M2 recovers only approximately $72$--$84\%$ of the M1 power
+in the tested cases, because the endpoint contributions are not resolved by the stress extrapolation. The
+M1--M2 comparison therefore supports the central-support reconstruction but does not validate the total wall
+power.
+
+The $(n=4,\mathrm{Re}=1000,N=728)$ field requires an additional qualification. Its post-processed
+continuation exhibits stable residual and observable diagnostics, but its parent initialization did not
+satisfy the prescribed standard pre-convergence protocol (Sec.~\ref{sec:spatial}). It is consequently
+retained as an a posteriori verification field and is not reclassified as a standard protocol-accepted
+simulation.
+
+\subsection{Equilibrium-pressure background}
+
+To assess whether the large cancelling M1 contributions contain a net equilibrium-pressure background term,
+the wall power was decomposed into equilibrium-background and fluctuation-population contributions, with
+reference density $\rho_0=1$ (and, in parallel, the measured mean density). For $n=2$, $N=256$, the summed
+background contribution is zero to numerical round-off ($|P_0|\lesssim3\times10^{-17}$) in both choices, and
+the fluctuation reconstruction reproduces $P_{\mathrm{M1}}-P_0$ exactly. At the endpoints the two Bouzidi
+branches carry background contributions of approximately $\pm5.03\times10^{-3}$ that cancel between
+branches. The equilibrium-pressure background therefore does not explain the net M1 power or the endpoint
+energy residual in this case. This concerns the net contribution; individual linkwise or branchwise
+components are not negligible.
+
+\subsection{Bouzidi second-neighbour treatment}
+
+For links with $q_f<1/2$, the implementation uses a second fluid neighbour when available and falls back to
+the local post-collision population otherwise (lines 106--114 of the solver). All $545$ second-neighbour
+nodes of the moving-lid links in the $(n=2,N=256)$ case are fluid, so the fallback branch is never
+activated. A direct replay of the population reconstruction reproduces the stored incoming populations to a
+maximum absolute difference of approximately $1.4\times10^{-17}$, and the linkwise contributions sum to the
+reported M1 power. The solid-second-neighbour fallback is therefore not a cause of the endpoint residual in
+this case. This does not exclude other boundary-treatment sensitivities, including intersection accuracy,
+the position at which the wall velocity is evaluated, or the time level of the populations.
+
+\subsection{Sensitivity to the Bouzidi intersection parameter}
+
+The analytical derivative of the reconstructed M1 power with respect to $q_f$ was evaluated link by link and
+checked against centred finite differences (maximum relative discrepancy $8.4\times10^{-8}$). For
+$n=2$, $N=256$, the summed derivative is $\mathrm{d}P_{\mathrm{M1}}/\mathrm{d}q_f=3.506\times10^{-3}$, with
+regional contributions of approximately $1.080\times10^{-3}$ (central), $4.73\times10^{-4}$ (intermediate)
+and $1.954\times10^{-3}$ (endpoints). A hypothetical systematic shift $\Delta q_f=0.01$ would change the net
+power by $3.51\times10^{-5}$, about $28.7\%$ of $|P_{\mathrm{M1}}|$; independent per-link perturbations of
+the same size would change it by only about $1.4\%$. This is a conditioning scenario, not an uncertainty
+estimate: the reconstructed intersections lie on the exact circular boundary to within
+$2.2\times10^{-16}$, so the justified geometric uncertainty on $q_f$ is far below $0.01$.
+
+\subsection{MRT spectral diagnostics near the endpoints}
+
+The non-equilibrium MRT moments were examined by family and by distance from the lid. The conserved moments
+vanish to approximately $10^{-17}$, as required. In the first fluid layer, the RMS amplitudes at the
+endpoints exceed those in the central region by factors of approximately $3.5$ (shear family
+$(m_7,m_8)$), $26$ (trace/energy family $(m_1,m_2)$) and $14$ (energy-flux family $(m_4,m_6)$); all families
+decay with distance from the boundary. These amplitudes are reported as descriptive indicators only. No
+scheme-consistent energetic identity has been established here that would convert them into a dissipation
+contribution, and they are not interpreted as such.
+
+\subsection{Local control-volume energy balance}
+
+The local balance was examined in central, intermediate and endpoint regions for control-volume depths of
+$1h$, $2h$, $4h$ and $8h$, with centred face interpolation for the convective flux and the mean pressure
+removed (the discrete divergence-theorem defect $\int_\Omega\nabla\cdot\mathbf u\,dA-\int_{\Gamma_{\rm art}}
+\mathbf u\cdot\mathbf n\,ds$ is $-3.28\times10^{-4}$, $+2.13\times10^{-4}$ and $+2.66\times10^{-3}$ in the
+three regions, in normalized units). With this gauge-consistent form, the central and intermediate regions
+close to within about $1\%$ of their wall-power scales. The endpoint region retains a residual of
+approximately $1.2$--$1.4\times10^{-2}$ over the tested depths; including the reconstructed trace
+contribution (factor $C_e=0.3$ for the energy mode) reduces it only partially, to about $1.24\times10^{-2}$
+at a depth of $8h$. An upwind convective flux changes the local residuals and is not used for the quoted
+values.
+
+The endpoint residual coincides with the region in which the moving lid meets the stationary sidewalls and
+with the enhancement of the non-hydrodynamic MRT moments. This is consistent with a corner singularity
+associated with the discontinuous lid velocity, but the present calculations do not establish the
+singularity exponent, a logarithmic divergence with grid refinement, or a unique mechanism for the residual.
+Consequently, no global energy-closure claim is made.
+
 \section*{Data availability}
 The post-processed data, analysis scripts, regenerated figures, result tables,
 the final supplementary document and a description of the directory structure
