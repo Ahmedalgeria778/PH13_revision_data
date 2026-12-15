@@ -659,6 +659,8 @@ asymptotic logarithmic law.}
 
 \noindent The difference $d_{\mathrm{mask}}(n=8)-d_{\mathrm{mask}}(n=4)$ remains between $0.3907\times10^{-3}$ and $0.4078\times10^{-3}$ over the $N=256,512,728$ B-diffusive sequence (Supplementary Sec.~S19). Although the absolute full-mask densities increase with refinement, this contrast between two geometries is comparatively stable under the tested resolutions. It does not establish convergence of the absolute values or locate the global minimum over $n$.
 
+The wall power was also evaluated by an independent stress reconstruction (M2) from the non-equilibrium MRT moments and compared with the momentum-exchange estimate (M1) on common central portions of the lid. At $N=728$ the two estimates agree within about $1.2\%$ there, and within a few percent at $N=256$ and $512$; over the full lid M2 recovers only $72$--$84\%$ of M1, because the endpoint contributions are not resolved by the stress extrapolation. The comparison is therefore a spatially restricted cross-check, not a validation of the total wall power (Supplementary Sec.~S20).
+
 \subsection{Wall curvature}
 The wall-curvature measure interpolates the full periodic arclength table
 and uses a wrapped tangent-angle difference. For the $n=2$ circle, whose exact
@@ -851,7 +853,37 @@ not make the $N=128$ absolute dissipation converged.
 \subsection{Scope and limitations}
 \color{black}\label{sec:discussion}
 
-\color{revblue}The results support three statements. First, geometry shifts dissipation
+\color{revblue}The local energy-budget reconstruction closes to within about $1\%$ in the central and intermediate lid regions after removal of the mean pressure gauge, but retains a residual of order $1.2\times10^{-2}$ near the lid junctions that is only partly reduced by the reconstructed trace contribution. Enhanced non-hydrodynamic MRT moments are also concentrated there. These observations locate the unresolved part of the discrete energy balance at the junctions; they do not establish a unique mechanism or a global energy closure, which is not claimed.
+\color{black}
+\color{revred}The supporting campaigns give these statements a controlled status. The
+three-resolution series quantifies the discretization bias of the reference
+$N=128$ grid ($19.5$--$25.6\,\%$ in $D/A$, increasing with $Re$, and
+$14$--$22\,\%$ in the wall-band
+shares over one refinement step) while preserving the ordering in $n$ at every
+resolution. The refinement factor is constant in $n$ to within $1.2\,\%$ at fixed
+$Re$ (Supplementary Table~S21), so the geometry-dependent response $g$ is
+resolution-independent to about $2\,\%$, and the relative physics is
+resolution-stable. The independent
+Taylor--Hood finite-element formulation cross-validates the reference
+kinematics. Each campaign therefore
+seals a different link of the same causal chain rather than adding a
+disconnected result.
+\color{black}
+\color{revred}\paragraph{Operator extrapolation in the physical picture.}
+The operator questions arise naturally from the physical benchmark assembled
+above. Because the geometry exponent reorganizes the flow rather than scaling
+it, a map that behaves well at one exponent need not behave well at another;
+because minimizing $D$ and minimizing $D/A$ select different members of the
+family, accuracy at one optimum does not transfer automatically to the other;
+and because the near-square limit is topologically distinct at the most
+sensitive threshold, it is the most demanding geometry of the family for a
+learned representation. The operator experiments probe whether a map trained
+on part of this family preserves the differential constraints of the reference
+solutions under coupled domain--boundary extrapolation. The physical
+statements above remain the benchmark being preserved; the random-placement
+and inference-only diagnostics are treated as operator-level evidence of that
+preservation, not as new physical mechanisms.
+\color{black}\color{revblue}The results support three statements. First, geometry shifts dissipation
 between the wall layer and the core, with opposite trends beyond $n\approx2$.
 Second, the two junctions carry a large share of $D$, and this share depends on
 the exclusion radius. Third, the minimum of $D/A_{\rm mask}$ is shallow and moves
