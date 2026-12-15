@@ -2359,6 +2359,192 @@ Table~\ref{tab:S21O2} reports the core dissipation fractions for the explicitly 
 \subsection{Hydrodynamic structure stability}
 Table~\ref{tab:S21O3} reports the kinetic energy and the minimum streamfunction (column-integrated from the lower boundary) across resolutions. Both observables are stable to about $0.1\%$ for each geometry, while vorticity extrema at the singular corners grow with resolution and are not used as converged observables. The flow structures underlying the physical interpretation are therefore independent of the unresolved energy-budget discrepancy at the junctions.
 
+\section{Junction-disk dissipation fractions}
+
+\label{sec:S22}
+
+Table~\ref{tab:S22a} gives the fraction of the masked dissipation contained in disks of radius $0.05L_c$ and $0.15L_c$ about the two lid junctions $(\pm1,0)$, for $Re=1000$; Table~\ref{tab:S22b} gives the $\delta=0.025L_c$ wall/core values quoted in Sec.~5.1 of the main article. Ranges over all archived cases are $7.27$--$15.52\%$ ($0.05L_c$) and $22.59$--$42.63\%$ ($0.15L_c$) at $N=128$, and $11.33$--$19.17\%$ / $28.51$--$45.24\%$ at $N=256$ on the available case sets, consistent with the intervals quoted in the main article.
+
+\begin{table}[H]
+
+\centering\small
+
+\caption{Junction-disk dissipation fractions at $Re=1000$ (production finite-difference definition on the gradient-valid mask). Disks of radius $0.05L_c$ and $0.15L_c$ are centred on the two moving/stationary junctions.}
+
+\begin{tabular}{@{}lcccc@{}}
+
+\toprule
+
+$n$ & \multicolumn{2}{c}{$N=128$} & \multicolumn{2}{c}{$N=256$} \\
+
+ & $0.05L_c$ & $0.15L_c$ & $0.05L_c$ & $0.15L_c$ \\
+
+\midrule
+
+1.25 & 11.59\% & 36.65\% & 16.16\% & 42.34\% \\
+
+1.5 & 10.50\% & 33.56\% & 15.51\% & 41.26\% \\
+
+1.75 & 9.45\% & 32.17\% & 14.90\% & 39.10\% \\
+
+2 & 8.83\% & 31.13\% & 14.27\% & 37.88\% \\
+
+2.5 & 8.53\% & 29.16\% & 13.46\% & 36.26\% \\
+
+3 & 8.43\% & 27.72\% & 13.19\% & 34.86\% \\
+
+4 & 8.12\% & 25.77\% & 12.64\% & 32.39\% \\
+
+5 & 7.82\% & 24.58\% & 12.20\% & 30.96\% \\
+
+6 & 7.60\% & 23.76\% & 11.83\% & 29.90\% \\
+
+8 & 7.27\% & 22.59\% & 11.33\% & 28.51\% \\
+
+\bottomrule
+
+\end{tabular}
+
+\label{tab:S22a}
+
+\end{table}
+
+\begin{table}[H]
+
+\centering\small
+
+\caption{Wall/core partition values at $Re=1000$, $N=256$, $\delta=0.025L_c$ (historical convention: distance-transform distance to solid cells), underpinning the values quoted in Sec.~5.1 of the main article. $D/A_{\mathrm{mask}}$ uses the common denominator $A_{\mathrm{mask}}$.}
+
+\begin{tabular}{@{}lccc@{}}
+
+\toprule
+
+$n$ & $D_{\mathrm{wall}}/A_{\mathrm{mask}}$ & $D_{\mathrm{core}}/A_{\mathrm{mask}}$ & $D_{\mathrm{mask}}/A_{\mathrm{mask}}$ \\
+
+\midrule
+
+2 & 0.006522 & 0.003768 & 0.010289 \\
+
+3.75 & 0.004601 & 0.004188 & 0.008789 \\
+
+8 & 0.004565 & 0.004635 & 0.009199 \\
+
+\bottomrule
+
+\end{tabular}
+
+\label{tab:S22b}
+
+\end{table}
+
+\section{Regularized-lid control tests}
+
+\label{sec:S23}
+
+Table~\ref{tab:S23a} collects the regularized-lid control results quoted in the main article. The regularized law multiplies the tangential lid velocity by the quintic smoothstep of the arc distance to the nearer endpoint, over a length $\ell$; only $2.6$--$5.3\%$ of lid links are modified, and the integrated forcing changes by at most $3.9\%$ in $\int U_w^2\,ds$ (Table~\ref{tab:S23b}). Global residuals use the complete-domain reconstruction of Sec.~S20 (shear, bulk and pressure--dilatation included); endpoint residuals are control-volume values at depth $8h$ under identical conventions. These are archived simulations with a different boundary condition; they are not a correction to the discontinuous-lid results.
+
+\begin{table}[H]
+
+\centering\small
+
+\caption{Regularized-lid controls: global reconstruction residuals and endpoint control-volume residuals, against the corresponding discontinuous-lid references. $\ell/L_c$ is the regularization length in units of $L_c=2$; $\ell/h$ is its size in lattice cells at the stated resolution.}
+
+\begin{tabular}{@{}lllcl@{}}
+
+\toprule
+
+Case & $\ell/L_c$ & $\ell/h$ & Global residual & Endpoint CV residual ($8h$) \\
+
+\midrule
+
+$n=4$, $N=256$ & $0.05$ & $6.4$ & $+0.42\%$ & $+14.5\%$ \\
+
+$n=4$, $N=512$ & $0.025$ & $12.8$ & $-1.78\%$ & $+8.4\%$ \\
+
+$n=4$, $N=512$ & $0.05$ & $25.6$ & $-3.95\%$ & $+5.0\%$ \\
+
+$n=2$, $N=512$ & $0.05$ & $25.6$ & $-7.99\%$ & --- \\
+
+discontinuous refs & -- & -- & $+23.47\%$ ($n{=}4$, $N{=}256$); $+17.11\%$ ($n{=}2$, $N{=}512$) & $+27.4\%$ ($n{=}4$, $N{=}512$) \\
+
+\bottomrule
+
+\end{tabular}
+
+\label{tab:S23a}
+
+\end{table}
+
+\begin{table}[H]
+
+\centering\small
+
+\caption{Forcing integrals under lid regularization, relative to the discontinuous law: $\int U_w\,ds/U$ and $\int U_w^2\,ds/U^2$ normalized by the discontinuous values ($L_{\mathrm{mov}}$ for $\int U_w ds$).}
+
+\begin{tabular}{@{}lcc@{}}
+
+\toprule
+
+$n$ & $\ell/L_c=0.025$ & $\ell/L_c=0.05$ \\
+
+\midrule
+
+2 & $0.9841$ / $0.9806$ & $0.9682$ / $0.9613$ \\
+
+4 & $0.9858$ / $0.9827$ & $0.9715$ / $0.9653$ \\
+
+8 & $0.9832$ / $0.9832$ & $0.9771$ / $0.9724$ \\
+
+\bottomrule
+
+\end{tabular}
+
+\label{tab:S23b}
+
+\end{table}
+
+\section{Original wall-power estimator comparisons (canonical square cavity)}
+
+\label{sec:S24}
+
+Table~\ref{tab:S24a} reproduces the original read-only diagnostic on the canonical square cavity at $N=256$: the production momentum-exchange power $P_{\mathrm{MEM}}$, a direct traction integral $P_{\mathrm{tr}}=U\int_{\mathrm{lid}}\nu(\partial_y u+\partial_x v)\,dl$ (pressure contributes nothing on the flat lid), and the production and layer-restored dissipations $\Phi$. ``Off junctions'' excludes the two lid-corner disks of radius $r_0=0.25$ for both the power integral and the dissipation support. These values were independently reproduced by replaying the original implementation and by an independent reconstruction (agreement to $10^{-13}$ or better on $P_{\mathrm{MEM}}$, $P_{\mathrm{tr}}$ and $\Phi_{\mathrm{prod}}$; the layer-restored $\Phi$ differs by $0.24\%$ off junctions under the alternative wall-velocity anchoring documented in Sec.~S20). They are retained as estimator comparisons on the stated supports, not as evidence of global energy closure: agreement on the excised domain omits the energy fluxes across the artificial disk interfaces.
+
+\begin{table}[H]
+
+\centering\small
+
+\caption{Original power-balance diagnostic on the canonical square cavity at $N=256$ (read-only post-processing of archived fields; no solver re-run).}
+
+\begin{tabular}{@{}lrr@{}}
+
+\toprule
+
+Quantity & $Re=100$ & $Re=1000$ \\
+
+\midrule
+
+Wall-layer share of restored $\Phi$ & $32.9\%$ & $34.0\%$ \\
+
+$\Phi_{\mathrm{prod}}/\Phi_{\mathrm{restored}}$ & $0.671$ & $0.660$ \\
+
+$P_{\mathrm{MEM}}/P_{\mathrm{tr}}$, whole lid & $0.998$ & $1.186$ \\
+
+$P_{\mathrm{MEM}}/P_{\mathrm{tr}}$, off junctions & $0.991$ & $0.996$ \\
+
+$P_{\mathrm{MEM}}/\Phi_{\mathrm{restored}}$, off junctions & $1.0078$ & $1.0028$ \\
+
+$P_{\mathrm{MEM}}/\Phi_{\mathrm{restored}}$, whole domain & $1.2075$ & $1.3125$ \\
+
+Junction share of $\Phi_{\mathrm{restored}}$ & $65.1\%$ & $52.0\%$ \\
+
+\bottomrule
+
+\end{tabular}
+
+\label{tab:S24a}
+
+\end{table}
+
 \section*{Data availability}
 The post-processed data, analysis scripts, regenerated figures, result tables,
 the final supplementary document and a description of the directory structure
