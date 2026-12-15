@@ -72,9 +72,12 @@ where $A_{\mathrm{mask}}$ is the gradient-valid integration area. $D/A_{\mathrm{
 $n\approx3$--$4$, whereas $D$ is smallest near
 $n\approx2.5$--$3$; neither is a resolved optimum. On matched supports, LBM
 and FEM dissipations differ by $0.06$--$6.52\%$. Absolute dissipation is not
-grid-converged: excluding disks of radius $0.5$ around the two
-moving/stationary junctions reduces the median change between $N=128$ and
-$N=256$ from $21\%$ to $9\%$, but does not remove it. Replacing the tangential
+grid-converged on the full support: excluding disks of radius $0.5$ around
+the two moving/stationary junctions reduces the median change between
+$N=128$ and $N=256$ from $21\%$ to $9\%$ on the production dataset, and on
+the diffusive sequence ($n=2,4,8$) the median changes fall from $16.5\%$
+($N=256\to512$) and $6.0\%$ ($N=512\to728$) on the full support to $5.1\%$
+and $1.6\%$ under the same exclusion. Replacing the tangential
 lid by its projection shifts the sampled minimum from $n=4$ to
 $n=2$, so the minimum depends on the forcing law. We describe how
 dissipation is redistributed, not a converged optimum.
