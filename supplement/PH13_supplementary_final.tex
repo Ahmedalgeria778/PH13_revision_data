@@ -12,6 +12,7 @@
 \usepackage{subcaption}
 \usepackage{array}
 \usepackage{multirow}
+\usepackage{longtable}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
@@ -43,58 +44,122 @@
 
 \noindent\textbf{List of abbreviations}
 \par\smallskip
-\noindent\begin{tabular}{@{}ll@{}}
+\begin{longtable}{@{}ll@{}}
 \textbf{Abbreviation} & \textbf{Definition} \\[2pt]
 D2Q9 & two-dimensional nine-velocity lattice \\
-DOF  & degree(s) of freedom \\
-FD   & finite difference \\
-FEM  & finite-element method \\
-GCI  & grid convergence index \\
-KE   & integrated kinetic energy \\
-LBM  & lattice Boltzmann method \\
-MEM  & momentum-exchange method \\
-MRT  & multiple-relaxation-time \\
+DOF & degree(s) of freedom \\
+FD & finite difference \\
+FEM & finite-element method \\
+GCI & grid convergence index \\
+KE & integrated kinetic energy \\
+LBM & lattice Boltzmann method \\
+M1 & momentum-exchange wall-power estimate (Sec.~S20) \\
+M2 & stress-reconstruction wall-power estimate (Sec.~S20) \\
+MEM & momentum-exchange method \\
+MRT & multiple-relaxation-time \\
 P2/P1 & quadratic velocity / linear pressure Taylor--Hood interpolation \\
-PDF  & Portable Document Format \\
-RMS  & root-mean-square \\
+PDF & Portable Document Format \\
+RMS & root-mean-square \\
 SHA-256 & Secure Hash Algorithm (256-bit) \\
-\end{tabular}
+\end{longtable}
 
 \bigskip
 \noindent\textbf{Nomenclature}
 \par\smallskip
-\noindent\begin{tabular}{@{}ll@{}}
+\begin{longtable}{@{}ll@{}}
 \textbf{Symbol} & \textbf{Meaning} \\[2pt]
-$A$, $A_{\mathrm{mask}}$ & cavity area; gradient-valid mask area \\
-$D$, $D_{\mathrm{core}}$, $D_{\mathrm{wall}}$ & integrated viscous dissipation and its core/wall-band parts \\
-$E_k$ & kinetic-energy mismatch in FEM/LBM comparisons \\
-$\mathcal{E}$ & enstrophy \\
-$F_s$ & GCI safety factor \\
-$h$ & measured FEM mesh size $\sqrt{A/N_{\mathrm{tri}}}$ \\
-$L_c$ & characteristic cavity length ($L_c=2$), $L_{\mathrm{char}}=N-1$ lattice units \\
-$n$ & superelliptic exponent; $n_{\mathrm{ref}}$ FEM refinement level \\
-$N$ & lattice resolution; $N_{\mathrm{tri}}$ FEM triangle count \\
-$p$ & pressure; $p^*$ paper-unit pressure $(\rho-1)/(3U_{\mathrm{lid}}^2)$ \\
+$x,\,y$ & Cartesian coordinates \\
+$n$ & superelliptic exponent in $|x|^n+|y|^n<1$ \\
+$N$ & lattice resolution (points per side) \\
+$Re$ & Reynolds number \\
+$U_{\mathrm{lid}}$ & imposed lid speed ($=1$ in continuous units) \\
+$U_{\max}$ & maximum velocity magnitude in the field \\
+$\mathrm{Ma}=U_{\mathrm{lid}}\sqrt{3}$ & lattice Mach number \\
+$\mathbf{u}=(u,v)$ & velocity field and its components \\
+$\mathbf{m}=(m_x,m_y)$ & outward unit normal components on the boundary \\
+$\mathbf{t}$ & unit tangent to the boundary; $e_x$ unit vector in the $x$ direction \\
+$S(\mathbf{u})$, $S_h$ & strain-rate tensor (continuous / discrete) \\
+$\nu$ & kinematic viscosity ($
+u=2/Re$ in continuous units) \\
+$\tau$ & relaxation time in lattice units \\
+$\rho$, $\rho_{\mathrm{LBM}}$ & density (lattice density in $p_{\mathrm{LBM}}$) \\
+$p$, $p_{\mathrm{LBM}}=c_s^2(\rho_{\mathrm{LBM}}-1)$ & pressure; lattice pressure with $c_s^2=1/3$ \\
+$KE$ & integrated kinetic energy, $\tfrac12\int|\mathbf{u}|^2\,dA$ \\
+$D$ & integrated viscous dissipation \\
+$D_{\mathrm{mask}}$ & dissipation on the gradient-valid mask $M$ \\
+$D_{\mathrm{wall}}$, $D_{\mathrm{core}}$ & wall-band and core contributions in the additive budget at band thickness $\delta$ \\
+$d_{\mathrm{mask}}=D_{\mathrm{mask}}/A_{\mathrm{mask}}$ & area-normalized masked dissipation \\
+$D_{\mathrm{diff}}(r_0)$ & junction-excised dissipation for exclusion radius $r_0$ \\
+$D_{\mathrm{FEM}}$, $D_{\mathrm{FEM}}^{\Omega}$, $D_{\mathrm{FEM}}^{M}$ & FEM dissipation (full domain; restricted to mask $M$) \\
+$D_{\mathrm{FD,lattice}}$, $D_{\mathrm{exact,lattice}}$ & finite-difference and shape-function lattice dissipation reconstructions \\
+$D_{128}$, $D_{256}$; $D_4,D_5,D_6$ & dissipation at $N=128,256$; at FEM refinement levels $n_{\mathrm{ref}}=4,5,6$ \\
+$A$ & exact cavity area $A(n)$ \\
+$A_{\mathrm{mask}}$ & gradient-valid mask area ($A_{\mathrm{fluid}}$: discrete fluid area) \\
+$M$, $M_{r_0}$ & gradient-valid mask; junction-excised mask \\
+$W_\delta$, $C_\delta$ & wall band $M\cap\{\mathrm{dist}\le\delta L_c\}$ and core $M\setminus W_\delta$ \\
+$\delta$ & wall-band thickness (in units of $L_c$ where stated) \\
+$L_c$ & characteristic cavity length ($L_c=2$) \\
+$L_{\mathrm{mov}}$ & moving-wall arclength \\
+$s$ & arclength coordinate along the boundary \\
+$\Gamma$, $\Gamma_{\mathrm{mov}}$ & cavity boundary; its moving (lid) part \\
+$\Omega_n$, $\Omega_{\mathrm{fluid}}^{\mathrm{grid}}$ & superelliptic domain; discrete fluid domain \\
 $P_{\mathrm{lid}}$ & mechanical power injected by the moving lid \\
 $q_f$ & Bouzidi wall-distance fraction on a boundary link \\
 $r_0$ & junction-disk exclusion radius \\
-$Re$ & Reynolds number \\
-$S$ & strain-rate tensor in $D=2\nu\int S{:}S$; relaxation-rate matrix $\mathbf{S}$ in Sec.~S1 \\
-$\tau$ & viscous stress tensor; relaxation time $\tau=3\nu_{\mathrm{lbm}}+0.5$ in lattice units \\
-$U_{\mathrm{lid}}$, $U_{\mathrm{ref}}$ & lid velocity (continuous / lattice reference value $0.05$) \\
-$\mathbf{u}=(u,v)$ & velocity field \\
-$\delta$ & near-wall band thickness \\
+$r$ & excision-radius variable in junction-cutoff analyses \\
+$h$ & lattice spacing \\
+$w$ & curvature averaging window ($w=0.05L_c$) \\
+$\kappa_w$, $\kappa_{w,\max}$, $\kappa_{w,\mathrm{rms}}$ & wall curvature and its maximum / root-mean-square over the window \\
+$f_{\mathrm{sharp}}$ & boundary fraction with $\kappa_w$ above twice its mean \\
 $\varepsilon_D$ & relative dissipation discrepancy on a common support \\
-$\kappa_w$ & wall curvature \\
-$\mu$, $\nu$ & dynamic and kinematic viscosity ($\nu=2/Re$ in paper units) \\
+$\varepsilon_{\nabla u}$ & relative velocity-gradient discrepancy \\
+$R_{u,\max}$ & maximum temporal residual over the audit windows \\
+$n_{\mathrm{ref}}$ & FEM refinement level \\
+$x_k$ & lattice/FEM sample point $k$ in mask sums \\
+$\theta$ & polar angle \\
+$\psi$, $\psi_{\max}$, $\psi_{\min}$ & streamfunction ($\nabla^2\psi=-\omega$ in Sec.~S3) and its extrema \\
+$\omega$ & vorticity $\partial v/\partial x-\partial u/\partial y$ (Sec.~S3); shear relaxation frequency $1/\tau$ (Sec.~S1) \\
+$\mathcal{E}$ & enstrophy $\tfrac12\int\omega^2dA$ \\
+$E_k$, $E_u$, $E_{\nabla u}$ & kinetic-energy, velocity and velocity-gradient mismatches (FEM/LBM comparisons) \\
+$h$ & FEM mesh size $\sqrt{A/N_{\mathrm{tri}}}$ (Sec.~S1.5); lattice spacing elsewhere \\
+$r_{21},r_{32}$; $h_1,h_2,h_3$ & measured FEM mesh ratios and mesh sizes \\
+$\Delta_{12},\Delta_{23}$; $\phi_i$ & successive grid differences; grid values of the observable \\
+$p$ & observed order of convergence (Sec.~S1.5); pressure elsewhere \\
+$F_s$ & safety factor ($F_s=1.25$) in the grid convergence index \\
+$N_{\mathrm{tri}}$ & number of FEM triangles \\
+$n_{\mathrm{refs}},n_{\mathrm{ref}}$ & FEM refinement levels ($4,5,6$) \\
+$L_{\mathrm{char}}$ & characteristic length in lattice units ($N-1$) \\
+$U_{\mathrm{ref}}$ & reference lattice velocity ($0.05$) \\
 $\nu_{\mathrm{lbm}}$ & lattice viscosity $U_{\mathrm{ref}}L_{\mathrm{char}}/Re$ \\
-$\omega$ & shear-mode relaxation frequency $1/\tau$; vorticity $\partial v/\partial x-\partial u/\partial y$ in Sec.~S3 \\
-$\rho$ & density \\
-$\psi$ & streamfunction ($\nabla^2\psi=-\omega$) \\
-$\Gamma$ & cavity boundary \\
-$M$ & gradient-valid integration mask \\
-$\Omega_n$ & superelliptic domain \\
-\end{tabular}
+$\mathbf{S}$ & MRT relaxation-rate matrix (Sec.~S1); strain-rate tensor elsewhere \\
+$m_1,\dots,m_8$ & non-equilibrium MRT moments (trace/energy, energy-flux and shear families) \\
+$C_\nu$, $C_e$ & shear stress factor $1-1/(2\tau)$; trace-mode factor $C_e=0.3$ \\
+$D_A$, $D_B$, $D_C$ & dissipation reconstructions: MRT Chapman--Enskog, production finite differences, direct stress contraction \\
+$D_{\mathrm{prod}}$ & production dissipation definition \\
+$D_{r_0}$, $D_{r_0=0.5,\infty}$ & junction-excised dissipation; Richardson-limit estimate at $r_0=0.5$ \\
+$D_{\mathrm{excl,16h}}$ & dissipation excluding a $16h$ junction neighbourhood \\
+$D_{\infty}^{\mathrm{Rich}}$ & Richardson-extrapolated dissipation limit \\
+$d_{\mathrm{core}}$, $d_{\mathrm{total}}$ & $D_{\mathrm{core}}/A_{\mathrm{core}}$ and $D_{\mathrm{total}}/A_{\mathrm{total}}$ (support-specific densities, Sec.~S6) \\
+$A_{\mathrm{core}}$, $A_{\mathrm{wall}}$, $A_{\mathrm{total}}$ & core, wall-band and total support areas with $A_{\mathrm{total}}=A_{\mathrm{core}}+A_{\mathrm{wall}}$ \\
+$f_{\mathrm{core}}$ & core dissipation fraction $D_{\mathrm{core}}/D_{\mathrm{total}}$ \\
+$D_{\mathrm{LBM}}^{M}$ & lattice dissipation restricted to the common mask $M$ \\
+$D_{\mathrm{core,FEM}}$, $D_{\mathrm{wall,FEM}}$ & FEM core and wall-band dissipations \\
+$P_{\mathrm{M1}}$ & momentum-exchange wall power, $\sum_\ell \mathbf{F}_{\ell,\mathrm{fluid}\to\mathrm{wall}}\cdot\mathbf{u}_{w,\ell}$ \\
+$P_{\mathrm{wall}\to\mathrm{fluid}}=-P_{\mathrm{M1}}$ & wall-to-fluid power under the Sec.~S20 sign convention \\
+$P_0$, $\rho_0$ & equilibrium-background power contribution; reference density \\
+$\rho_f$ & local fluid-node density \\
+$\mathbf{F}_{\ell,\mathrm{fluid}\to\mathrm{wall}}$, $\mathbf{u}_{w,\ell}$, $\mathbf{e}_q$ & per-link momentum-exchange force, wall velocity and lattice direction \\
+$f_i$, $f_i^{\mathrm{neq}}$, $f^{\mathrm{post}}$, $f^{\mathrm{new}}$ & populations, non-equilibrium part, post-collision and post-streaming populations \\
+$R_u$, $R_{u,\max}$, $R_{u,\mathrm{last}}$ & temporal velocity residual, its maximum and last-window values (Sec.~S18) \\
+$\tau$ (threshold) & vortex-detection threshold in Sec.~S3 (distinct from relaxation time) \\
+$s_{\mathrm{corner}}$, $r_c$ & corner arclength coordinate; FEM junction-cutoff radius \\
+$n_{\mathrm{vp}}$, $n_{\mathrm{vort}}^{1\%}$, $n_{\mathrm{vort}}^{5\%}$ & vortex counts and thresholded vortex counts in Sec.~S3 \\
+$\psi_{\mathrm{primary}}$, $\psi_{\mathrm{corner,max}}$ & primary streamfunction extremum; corner-vortex extremum (Sec.~S13) \\
+$\Delta_{\mathrm{coarse}}$, $\Delta_{\mathrm{fine}}$; $g_2$ & coarse/fine grid differences; two-grid observed order \\
+$M_{\delta,r_0}$ & mask with wall band $\delta$ and junction exclusion $r_0$ applied \\
+$\ell$ & lid-regularization length in the Campaign-C family ($\ell/L_c=0.025,0.05$) \\
+$\mu$ & dynamic viscosity \\
+\end{longtable}
 
 \section{Reference solver verification}\label{sec:solver}
 The reference fields are computed with the lattice-Boltzmann
