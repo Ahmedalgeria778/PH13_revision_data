@@ -2165,6 +2165,80 @@ associated with the discontinuous lid velocity, but the present calculations do 
 singularity exponent, a logarithmic divergence with grid refinement, or a unique mechanism for the residual.
 Consequently, no global energy-closure claim is made.
 
+\section{Robustness of the principal physical results to junction exclusion}
+\label{sec:robustness}
+
+The energy-budget limitation documented in Sec.~S20 concerns the lid-junction regions, where neither the momentum-exchange wall power nor the stress reconstructions are independently validated. This section tests whether the principal geometric conclusions of the article depend on those regions. All comparisons use the archived diffusive fields at $Re=1000$; the $n=4$, $N=728$ field is the a-posteriori continuation field of Sec.~S19 and is not presented as a standard protocol-accepted third level.
+
+\subsection{Geometric contrasts on restricted supports}
+Table~\ref{tab:S21O1} reports the contrasts $D(n{=}8)-D(n{=}4)$ and $D(n{=}4)-D(n{=}2)$ for the production finite-difference dissipation as the junction neighborhoods are progressively excluded, using fixed physical radii and grid-layer radii. Both contrasts remain positive on every tested support and resolution, and the $n{=}4$--$n{=}2$ contrast increases under exclusion.
+
+\begin{table}[H]
+\centering\small
+\caption{Geometric contrasts of the masked dissipation, $D(n{=}8)-D(n{=}4)$ and $D(n{=}4)-D(n{=}2)$ (production finite-difference definition, gradient-valid mask), as functions of junction-exclusion support and resolution. Physical supports exclude disks of radius $r_0$ about $(\pm1,0)$; cell supports exclude disks of radius $kh$. All contrasts are positive on every tested support and resolution. The $n=4$, $N=728$ field is the a-posteriori continuation field of Supplementary Sec.~S19.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Support & \multicolumn{3}{c}{$D(8)-D(4)$} & \multicolumn{3}{c}{$D(4)-D(2)$} \\
+ & $N=256$ & $N=512$ & $N=728$ & $N=256$ & $N=512$ & $N=728$ \\
+\midrule
+phys0 & 3.2256e-03 & 3.6602e-03 & 3.7432e-03 & 2.4657e-04 & 3.7847e-04 & 4.8026e-04 \\
+phys.0625 & 3.2474e-03 & 3.7178e-03 & 3.8185e-03 & 3.8766e-04 & 7.0385e-04 & 8.9308e-04 \\
+phys.125 & 3.3127e-03 & 3.8120e-03 & 3.9211e-03 & 1.0645e-03 & 1.2997e-03 & 1.3654e-03 \\
+phys.25 & 3.4804e-03 & 4.0238e-03 & 4.1480e-03 & 1.6567e-03 & 1.9642e-03 & 2.0321e-03 \\
+cell2 & 3.2256e-03 & 3.6602e-03 & 3.7432e-03 & 2.4657e-04 & 3.7847e-04 & 4.8026e-04 \\
+cell4 & 3.2319e-03 & 3.6698e-03 & 3.7515e-03 & 2.6511e-04 & 4.1449e-04 & 5.1292e-04 \\
+cell8 & 3.2474e-03 & 3.6862e-03 & 3.7677e-03 & 3.8766e-04 & 4.7098e-04 & 5.6290e-04 \\
+cell16 & 3.3131e-03 & 3.7178e-03 & 3.7945e-03 & 1.0655e-03 & 7.0406e-04 & 7.0155e-04 \\
+\bottomrule
+\end{tabular}
+\label{tab:S21O1}
+\end{table}
+\begin{table}[H]
+\centering\small
+\caption{Core dissipation fractions $f_{\rm core}=D_{\rm core}/D_{\rm total}$ for the explicitly stated partition (core: wall distance $>0.2$; support B: junction disks $r_0=0.0625$ excluded), from three dissipation reconstructions on the same fields: $D_A$ (MRT Chapman--Enskog), $D_B$ (production finite differences), $D_C$ (direct nonequilibrium-stress contraction). The three reconstructions share the same velocity fields, so their errors may be correlated; they are reported as a reconstruction-sensitivity check, not as independent validations.}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+$n$ & $N$ & $D_A$ & $D_B$ & $D_C$ \\
+\midrule
+2 & 256 & 0.0151 & 0.0152 & 0.0151 \\
+2 & 512 & 0.0137 & 0.0138 & 0.0137 \\
+2 & 728 & 0.0134 & 0.0134 & 0.0134 \\
+4 & 256 & 0.0997 & 0.1003 & 0.1000 \\
+4 & 512 & 0.0894 & 0.0895 & 0.0895 \\
+4 & 728 & 0.0868 & 0.0868 & 0.0868 \\
+8 & 256 & 0.1674 & 0.1683 & 0.1679 \\
+8 & 512 & 0.1503 & 0.1505 & 0.1504 \\
+8 & 728 & 0.1453 & 0.1454 & 0.1454 \\
+\bottomrule
+\end{tabular}
+\label{tab:S21O2}
+\end{table}
+\begin{table}[H]
+\centering\small
+\caption{Hydrodynamic observables across resolutions ($Re=1000$): kinetic energy $E_k$, minimum streamfunction $\psi_{\min}$ (column-integrated from the lower boundary) and its position. Vorticity extrema, which grow with resolution at the singular corners, are not used as converged observables.}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+$n$ & $N$ & $E_k$ & $\psi_{\min}$ & $\psi_{\min}$ position $(x,y)$ & $u_{\max}/U_{\rm lid}$ \\
+\midrule
+2 & 256 & 0.369240 & -0.34612 & (0.04313725490196085, 0.05882352941176472) & 0.9907 \\
+2 & 512 & 0.368785 & -0.34595 & (0.03718199608610551, 0.05675146771037176) & 0.9960 \\
+2 & 728 & 0.368894 & -0.34592 & (0.03988995873452539, 0.056396148555708514) & 0.9969 \\
+4 & 256 & 0.416321 & -0.36581 & (0.0352941176470587, 0.07450980392156858) & 0.9971 \\
+4 & 512 & 0.415903 & -0.36534 & (0.03718199608610551, 0.07240704500978468) & 0.9990 \\
+4 & 728 & 0.416098 & -0.36525 & (0.03988995873452539, 0.07290233837689142) & 0.9994 \\
+8 & 256 & 0.422060 & -0.36676 & (0.0352941176470587, 0.08235294117647052) & 0.9953 \\
+8 & 512 & 0.423304 & -0.36639 & (0.03718199608610551, 0.08414872798434425) & 0.9985 \\
+8 & 728 & 0.423730 & -0.36633 & (0.037138927097661645, 0.08390646492434661) & 0.9992 \\
+\bottomrule
+\end{tabular}
+\label{tab:S21O3}
+\end{table}
+\subsection{Core--wall redistribution under three reconstructions}
+Table~\ref{tab:S21O2} reports the core dissipation fractions for the explicitly stated partition (support with junction disks $r_0=0.0625$ excluded; core defined by wall distance larger than $0.2$), recomputed with the MRT Chapman--Enskog reconstruction ($D_A$), the production finite-difference definition ($D_B$) and the direct nonequilibrium-stress contraction ($D_C$). The fraction increases systematically with the superellipse exponent under all three reconstructions. The three reconstructions share the same velocity fields, so their errors may be correlated.
+
+\subsection{Hydrodynamic structure stability}
+Table~\ref{tab:S21O3} reports the kinetic energy and the minimum streamfunction (column-integrated from the lower boundary) across resolutions. Both observables are stable to about $0.1\%$ for each geometry, while vorticity extrema at the singular corners grow with resolution and are not used as converged observables. The flow structures underlying the physical interpretation are therefore independent of the unresolved energy-budget discrepancy at the junctions.
+
 \section*{Data availability}
 The post-processed data, analysis scripts, regenerated figures, result tables,
 the final supplementary document and a description of the directory structure

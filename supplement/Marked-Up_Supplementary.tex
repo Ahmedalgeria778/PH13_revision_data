@@ -1683,8 +1683,19 @@ extrapolated & --- & $3.34\times10^{-3}$ & 0.2717 & --- \\
 \end{table}
 \color{revblue}\noindent{\small\textit{Alt text:} Multi-resolution corner analysis at $n=8$, $Re=1000$. $f_{\mathrm{corner}}$ is the dissipation fraction in the $0.20\,L_c$ corner bands; $\psi_{\mathrm{corner,max}}$ is the strongest non-primary extremum within $0.25\,L_c$ of a corner; $s_{\mathrm{corner}}$ is its corner distance in units of $L$; $n_{\mathrm{vp}}$ is the number of extrema above the $1\%$ threshold.}\par
 \color{black}
-
-\color{revblue}At $N=128$, the $1\%$ count is one only at $Re=1000$, confirming the
+\color{revred}A sweep of $Re$ in steps of $50$ at $N=128$ keeps the $1\%$ count at one only
+for $Re=1000$, confirming the onset bracket of the main text.
+\color{black}
+\color{revred}Across the four grids the corner extremum is always recovered, and its
+magnitude falls monotonically with $N$: the feature identified in the main
+text is a persistent physical structure of the converged flow, not a
+discretization artifact. The refined series places its asymptotic magnitude at
+$3.34\times10^{-3}$, against $3.39\times10^{-3}$ at $N=512$, roughly $0.9\%$ of
+the primary circulation, and the $1\%$ count takes the value one only for
+$N\le128$. At $N=128$ the corner-band share of the integrated dissipation
+rises from about $14\%$ at $Re=100$ to $18$--$19\%$ at $Re=1000$, and the
+eddy-core distance settles at $0.272\,L$ with a relative residual of $0.2\%$.
+\color{black}\color{revblue}At $N=128$, the $1\%$ count is one only at $Re=1000$, confirming the
 $1\%$ detection-threshold crossing bracket. The corner extremum is recovered on
 all four grids, and its magnitude decreases from $4.41\times10^{-3}$ at $N=64$
 to $3.39\times10^{-3}$ at $N=512$; the $1\%$ count crosses between $N=128$ and
@@ -1692,20 +1703,20 @@ $N=256$. This is a threshold-sensitivity observation at the $1\%$ detection leve
 $Re=100$ to $18$--$19\%$ at $Re=1000$, and the extremum location settles near
 $0.272\,L$. No causal link between this weak extremum and the dissipation
 increase is inferred.
-
-\section{Corner-eddy vortex maps}
+\color{black}
+\color{revblue}\section{Corner-eddy vortex maps}
 \label{sec:corner_maps}
-
-The multi-resolution analysis of Sec.~\ref{sec:corner} are complemented by
+\color{black}
+\color{revblue}The multi-resolution analysis of Sec.~\ref{sec:corner} are complemented by
 the vortex map on which the $1\%$ count is evaluated.
 Figure~\ref{fig:cornerbracket} shows the $n=8$ detection-threshold crossing
 bracket. The secondary corner extremum is drawn at the $1\%$ threshold of the primary
 circulation; at the $3\%$ and $5\%$ thresholds no secondary structure is
 detected on these fields.
-
-\begin{figure}[H]
-\centering
-\begin{subfigure}[b]{0.31\textwidth} \includegraphics[width=\textwidth]{se_n8p0_Re900_N128_vortices.png} \caption{$n=8,\;Re=900$ --- one extremum} \end{subfigure} \hfill \begin{subfigure}[b]{0.31\textwidth} \includegraphics[width=\textwidth]{se_n8p0_Re950_N128_vortices.png} \caption{$n=8,\;Re=950$ --- one extremum} \end{subfigure} \hfill \begin{subfigure}[b]{0.31\textwidth} \includegraphics[width=\textwidth]{se_n8p0_Re1000_N128_vortices.png} \caption{$n=8,\;Re=1000$ --- two extrema} \end{subfigure}
+\color{black}
+\color{revblue}\begin{figure}[H]
+\color{black}\centering
+\color{revblue}\begin{subfigure}[b]{0.31\textwidth} \includegraphics[width=\textwidth]{se_n8p0_Re900_N128_vortices.png} \caption{$n=8,\;Re=900$ --- one extremum} \end{subfigure} \hfill \begin{subfigure}[b]{0.31\textwidth} \includegraphics[width=\textwidth]{se_n8p0_Re950_N128_vortices.png} \caption{$n=8,\;Re=950$ --- one extremum} \end{subfigure} \hfill \begin{subfigure}[b]{0.31\textwidth} \includegraphics[width=\textwidth]{se_n8p0_Re1000_N128_vortices.png} \caption{$n=8,\;Re=1000$ --- two extrema} \end{subfigure}
 \caption{Secondary corner extremum at $n=8$. Of the 190 cases on the grid, one
 resolves a second extremum above the $1\%$ threshold of the primary circulation.
 At $N=128$, the count changes from one to two between $Re=950$ and $Re=1000$;
@@ -1715,10 +1726,10 @@ this is a $1\%$ detection-threshold crossing bracket.}
 
 
 \label{fig:cornerbracket}
-\end{figure}
-\noindent{\small\textit{Alt text:} $n=8,\;Re=900$ --- one extremum}\par
-
-
+\color{black}\end{figure}
+\color{revblue}\noindent{\small\textit{Alt text:} $n=8,\;Re=900$ --- one extremum}\par
+\color{black}
+\color{revblue}
 \section{Targeted projected-lid control}\label{sec:lidlaw}
 The reference forcing is the tangential law
 $\mathbf{u}_{\rm lid}=U_{\rm lid}(m_y,-m_x)$ on the upper arc. For comparison
@@ -1746,8 +1757,8 @@ while $KE/A$ uses the exact geometric area. Relative $L_2(u)$ is evaluated on
 the common fluid support.
 
 \begin{table}[H]
-\centering
-\caption{Targeted tangential/projected lid comparison. Ratios are projected
+\color{black}\centering
+\color{revblue}\caption{Targeted tangential/projected lid comparison. Ratios are projected
 over tangential; $D/A_{\rm mask}$ uses the gradient-valid area and $KE/A$ uses
 the exact geometric area. The last column divides the $D/A$ ratio by the
 $\int u_{\rm lid}^2ds$ ratio ($0.5$ on the sampled geometries), giving a direct
@@ -1771,10 +1782,10 @@ from $N=256$ (squares). The sampled low-loss band moves toward $n=2$, but the
 projected continuous argmin is only bracketed by the sampled exponents $n=1.5$
 and $n=4$.}
 \label{fig:projtarget}
-\end{figure}
-\noindent{\small\textit{Alt text:} Dissipation density versus $n$ for the tangential and projected lid laws: (a) $N=128$ and (b) $N=256$; (c) forcing-normalized $D/A$ ratio (raw ratio divided by $0.5$), with the dotted line at unity. Solid lines are $Re=100$, dashed lines are $Re=1000$; circles denote tangential and squares projected results in (a,b), while markers in (c) distinguish $N=128$ (circles) from $N=256$ (squares). The sampled low-loss band moves toward $n=2$, but the projected continuous argmin is only bracketed by the sampled exponents $n=1.5$ and $n=4$.}\par
-
-
+\color{black}\end{figure}
+\color{revblue}\noindent{\small\textit{Alt text:} Dissipation density versus $n$ for the tangential and projected lid laws: (a) $N=128$ and (b) $N=256$; (c) forcing-normalized $D/A$ ratio (raw ratio divided by $0.5$), with the dotted line at unity. Solid lines are $Re=100$, dashed lines are $Re=1000$; circles denote tangential and squares projected results in (a,b), while markers in (c) distinguish $N=128$ (circles) from $N=256$ (squares). The sampled low-loss band moves toward $n=2$, but the projected continuous argmin is only bracketed by the sampled exponents $n=1.5$ and $n=4$.}\par
+\color{black}
+\color{revblue}
 The projected law lowers raw $D/A_{\rm mask}$ at every sampled design, with
 projected/tangential ratios of $0.391$--$0.906$ (Table~\ref{tab:projtarget}).
 The raw ratio, however, compares unequal forcings. For the sampled
@@ -1827,8 +1838,8 @@ common-support LBM/FEM values of the former main-text table are already given
 in Table~\ref{tab:commonsupport} and are not duplicated.
 
 \begin{table}[H]
-\centering
-\caption{Integrated kinetic energy at $Re=1000$, $N=128$, with the two area
+\color{black}\centering
+\color{revblue}\caption{Integrated kinetic energy at $Re=1000$, $N=128$, with the two area
 normalizations kept distinct.}
 \label{tab:kinetic_moved}
 \tabbox{\input{kinetic_table}}
@@ -1955,10 +1966,10 @@ $(3,1000)$ and $(8,1000)$; the panels show $D/A_{\rm mask}$ and the wall-band
 shares for $\delta=0.025L_c$ and $\delta=0.05L_c$. These curves support ordering of the values only; no asymptotic rate or grid-converged amplitude
 is claimed.}
 \label{fig:wallrefine}
-\end{figure}
-\noindent{\small\textit{Alt text:} Resolution sensitivity of the near-wall tests on the archived $N=64,128,256$ ladder. The three sampled cases are $(n,Re)=(1.25,300)$, $(3,1000)$ and $(8,1000)$; the panels show $D/A_{\rm mask}$ and the wall-band shares for $\delta=0.025L_c$ and $\delta=0.05L_c$. These curves support ordering of the values only; no asymptotic rate or grid-converged amplitude is claimed.}\par
-
-
+\color{black}\end{figure}
+\color{revblue}\noindent{\small\textit{Alt text:} Resolution sensitivity of the near-wall tests on the archived $N=64,128,256$ ladder. The three sampled cases are $(n,Re)=(1.25,300)$, $(3,1000)$ and $(8,1000)$; the panels show $D/A_{\rm mask}$ and the wall-band shares for $\delta=0.025L_c$ and $\delta=0.05L_c$. These curves support ordering of the values only; no asymptotic rate or grid-converged amplitude is claimed.}\par
+\color{black}
+\color{revblue}
 \section{Production-family diffusive-scaling check}
 \label{sec:diffusive}
 To test whether the residual resolution drift of the production family is a
@@ -1979,8 +1990,8 @@ resolution drift. This check is not a continuum certification. It only excludes
 a simple Mach/acoustic explanation of the remaining drift.
 
 \begin{table}[H]
-\centering
-\caption{Production-family diffusive-scaling check at $n=4$, $Re=1000$:
+\color{black}\centering
+\color{revblue}\caption{Production-family diffusive-scaling check at $n=4$, $Re=1000$:
 $U_{\mathrm{lid}}(N)=0.05\times128/N$ and nearly fixed $\tau\simeq0.519$.
 $D_{\rm prod}$ and $D_{\rm diff}$ denote the original production fields and the
 diffusively scaled reruns; $r_0$ is the physical junction-disk radius, with
@@ -2000,8 +2011,8 @@ $D_{\rm prod}(0.5)$ & $D_{\rm diff}(0.5)$ \\
 \end{tabular}}
 \end{table}
 \noindent{\small\textit{Alt text:} Production-family diffusive-scaling check at $n=4$, $Re=1000$: $U_{\mathrm{lid}}(N)=0.05\times128/N$ and nearly fixed $\tau\simeq0.519$. $D_{\rm prod}$ and $D_{\rm diff}$ denote the original production fields and the diffusively scaled reruns; $r_0$ is the physical junction-disk radius, with $r_0=0$ the unexcised gradient-valid mask.}\par
-
-
+\color{black}
+\color{revblue}
 
 \subsection*{Fixed-physical-wall-support check}
 To separate a wall-support effect from a resolved-gradient drift, we recomputed
@@ -2020,14 +2031,14 @@ remains after junction excision, not with a first-order drift of the core
 gradients on a fixed physical support. This check does not demonstrate convergence.
 
 \begin{table}[H]
-\centering
-\caption{Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This test separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}
+\color{black}\centering
+\color{revblue}\caption{Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This test separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}
 \label{tab:dcore}
 \tabbox{\input{dcore_fixed_wall_table}}
 \end{table}
 \noindent{\small\textit{Alt text:} Dissipation on a core support of fixed physical wall thickness, $D_{\rm core}(\delta)=2\nu\sum_{M\cap\{\mathrm{dist}(x,\Gamma)>\delta\}}S:S\,\Delta x^2$, with $\mathrm{dist}$ the exact distance to the superellipse boundary ($n=4$, $Re=1000$). $\delta=0.05$ and $0.1$ ($L_c=2$). Observed orders use successive doublings. This test separates the wall-support effect from the resolved-gradient drift and is not a continuum certification.}\par
-
-\section{Temporal residual-acceptance checks for the $Re=1000$, $N=728$ continuations}
+\color{black}
+\color{revblue}\section{Temporal residual-acceptance checks for the $Re=1000$, $N=728$ continuations}
 \label{sec:temporal}
 The threshold $R_u<10^{-8}$ is an operational tolerance adopted for this study, not a universal definition of exact temporal convergence. Passing the ten-window audit establishes acceptance under the present numerical protocol, together with the monitored residual history and the observable-stability checks. The historical production diagnostic $\mathrm{d}u_{\max}$ (scalar, streamwise) and the normalized fieldwise residual $R_u$ are distinct quantities: $\mathrm{d}u_{\max}$ was the stopping test of the original production runs, whereas $R_u$ is the criterion of the ten-window audit used for the B-diffusive fields. The two families of fields therefore do not share an identical acceptance protocol, and this is stated where each result is reported.
 
@@ -2071,8 +2082,8 @@ absolute value. Density positivity is a complementary check and is not
 used as an acceptance criterion.
 
 \begin{table}[H]
-\centering
-\caption{Temporal convergence certificate for the two Campaign-B
+\color{black}\centering
+\color{revblue}\caption{Temporal convergence certificate for the two Campaign-B
 $Re=1000$, $N=728$ continuations. $R_{u,\max}$ and
 $R_{u,\mathrm{last}}$ are the ten-window audit values;
 $\mathrm{d}u_{\max}$ is the historical scalar streamwise measure and the
@@ -2081,11 +2092,11 @@ number of consecutive trailing $100$-step windows with $R_u<10^{-8}$ at the
 end of the continuation.}
 \label{tab:temporal}
 \tabbox{\begin{tabular}{@{}lccccccc@{}}
-\toprule
-Case & $n$ & Iterations & $R_{u,\max}$ & $R_{u,\mathrm{last}}$ &
+\toprule\color{black}
+\color{revred}\color{black}\color{revblue}Case & $n$ & Iterations & $R_{u,\max}$ & $R_{u,\mathrm{last}}$ &
 $\mathrm{d}u_{\max}$ (scalar) & $\mathrm{d}u_{\max}$ (vector) & Streak \\
-\midrule
-Campaign B & 2 & $3\,916\,800$ & $6.149\times10^{-9}$ & $4.209\times10^{-9}$ & $8.743\times10^{-11}$ & $8.744\times10^{-11}$ & 1453 \\
+\midrule\color{black}
+\color{revblue}Campaign B & 2 & $3\,916\,800$ & $6.149\times10^{-9}$ & $4.209\times10^{-9}$ & $8.743\times10^{-11}$ & $8.744\times10^{-11}$ & 1453 \\
 Campaign B & 8 & $3\,292\,700$ & $6.836\times10^{-9}$ & $6.836\times10^{-9}$ & $1.313\times10^{-10}$ & $1.316\times10^{-10}$ & 1338 \\
 \bottomrule
 \end{tabular}}
@@ -2319,21 +2330,89 @@ associated with the discontinuous lid velocity, but the present calculations do 
 singularity exponent, a logarithmic divergence with grid refinement, or a unique mechanism for the residual.
 Consequently, no global energy-closure claim is made.
 
-\color{black}\section*{Data availability}
-\color{revred}The data availability statement of the main manuscript applies to this
-document. All per-case tables, field panels and training artifacts reported
-here are part of the public repository and archival dataset described there;
-the reference-field archive is available as stated in the main text
-before the archival DOI is assigned.
-\color{black}\color{revblue}The post-processed data, analysis scripts, regenerated figures, result tables,
+\section{Robustness of the principal physical results to junction exclusion}
+\label{sec:robustness}
+
+The energy-budget limitation documented in Sec.~S20 concerns the lid-junction regions, where neither the momentum-exchange wall power nor the stress reconstructions are independently validated. This section tests whether the principal geometric conclusions of the article depend on those regions. All comparisons use the archived diffusive fields at $Re=1000$; the $n=4$, $N=728$ field is the a-posteriori continuation field of Sec.~S19 and is not presented as a standard protocol-accepted third level.
+
+\subsection{Geometric contrasts on restricted supports}
+Table~\ref{tab:S21O1} reports the contrasts $D(n{=}8)-D(n{=}4)$ and $D(n{=}4)-D(n{=}2)$ for the production finite-difference dissipation as the junction neighborhoods are progressively excluded, using fixed physical radii and grid-layer radii. Both contrasts remain positive on every tested support and resolution, and the $n{=}4$--$n{=}2$ contrast increases under exclusion.
+
+\begin{table}[H]
+\centering\small
+\caption{Geometric contrasts of the masked dissipation, $D(n{=}8)-D(n{=}4)$ and $D(n{=}4)-D(n{=}2)$ (production finite-difference definition, gradient-valid mask), as functions of junction-exclusion support and resolution. Physical supports exclude disks of radius $r_0$ about $(\pm1,0)$; cell supports exclude disks of radius $kh$. All contrasts are positive on every tested support and resolution. The $n=4$, $N=728$ field is the a-posteriori continuation field of Supplementary Sec.~S19.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Support & \multicolumn{3}{c}{$D(8)-D(4)$} & \multicolumn{3}{c}{$D(4)-D(2)$} \\
+ & $N=256$ & $N=512$ & $N=728$ & $N=256$ & $N=512$ & $N=728$ \\
+\midrule
+phys0 & 3.2256e-03 & 3.6602e-03 & 3.7432e-03 & 2.4657e-04 & 3.7847e-04 & 4.8026e-04 \\
+phys.0625 & 3.2474e-03 & 3.7178e-03 & 3.8185e-03 & 3.8766e-04 & 7.0385e-04 & 8.9308e-04 \\
+phys.125 & 3.3127e-03 & 3.8120e-03 & 3.9211e-03 & 1.0645e-03 & 1.2997e-03 & 1.3654e-03 \\
+phys.25 & 3.4804e-03 & 4.0238e-03 & 4.1480e-03 & 1.6567e-03 & 1.9642e-03 & 2.0321e-03 \\
+cell2 & 3.2256e-03 & 3.6602e-03 & 3.7432e-03 & 2.4657e-04 & 3.7847e-04 & 4.8026e-04 \\
+cell4 & 3.2319e-03 & 3.6698e-03 & 3.7515e-03 & 2.6511e-04 & 4.1449e-04 & 5.1292e-04 \\
+cell8 & 3.2474e-03 & 3.6862e-03 & 3.7677e-03 & 3.8766e-04 & 4.7098e-04 & 5.6290e-04 \\
+cell16 & 3.3131e-03 & 3.7178e-03 & 3.7945e-03 & 1.0655e-03 & 7.0406e-04 & 7.0155e-04 \\
+\bottomrule\color{black}
+\end{tabular}
+\color{revblue}\label{tab:S21O1}
+\color{black}\end{table}
+\color{revblue}\begin{table}[H]
+\centering\small
+\caption{Core dissipation fractions $f_{\rm core}=D_{\rm core}/D_{\rm total}$ for the explicitly stated partition (core: wall distance $>0.2$; support B: junction disks $r_0=0.0625$ excluded), from three dissipation reconstructions on the same fields: $D_A$ (MRT Chapman--Enskog), $D_B$ (production finite differences), $D_C$ (direct nonequilibrium-stress contraction). The three reconstructions share the same velocity fields, so their errors may be correlated; they are reported as a reconstruction-sensitivity check, not as independent validations.}
+\begin{tabular}{@{}llccc@{}}
+\toprule\color{black}
+\color{revred}\color{black}\color{revblue}$n$ & $N$ & $D_A$ & $D_B$ & $D_C$ \\
+\midrule\color{black}
+\color{revblue}2 & 256 & 0.0151 & 0.0152 & 0.0151 \\
+2 & 512 & 0.0137 & 0.0138 & 0.0137 \\
+2 & 728 & 0.0134 & 0.0134 & 0.0134 \\
+4 & 256 & 0.0997 & 0.1003 & 0.1000 \\
+4 & 512 & 0.0894 & 0.0895 & 0.0895 \\
+4 & 728 & 0.0868 & 0.0868 & 0.0868 \\
+8 & 256 & 0.1674 & 0.1683 & 0.1679 \\
+8 & 512 & 0.1503 & 0.1505 & 0.1504 \\
+8 & 728 & 0.1453 & 0.1454 & 0.1454 \\
+\bottomrule\color{black}
+\end{tabular}
+\color{revblue}\label{tab:S21O2}
+\color{black}\end{table}
+\color{revblue}\begin{table}[H]
+\centering\small
+\caption{Hydrodynamic observables across resolutions ($Re=1000$): kinetic energy $E_k$, minimum streamfunction $\psi_{\min}$ (column-integrated from the lower boundary) and its position. Vorticity extrema, which grow with resolution at the singular corners, are not used as converged observables.}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+$n$ & $N$ & $E_k$ & $\psi_{\min}$ & $\psi_{\min}$ position $(x,y)$ & $u_{\max}/U_{\rm lid}$ \\
+\midrule
+2 & 256 & 0.369240 & -0.34612 & (0.04313725490196085, 0.05882352941176472) & 0.9907 \\
+2 & 512 & 0.368785 & -0.34595 & (0.03718199608610551, 0.05675146771037176) & 0.9960 \\
+2 & 728 & 0.368894 & -0.34592 & (0.03988995873452539, 0.056396148555708514) & 0.9969 \\
+4 & 256 & 0.416321 & -0.36581 & (0.0352941176470587, 0.07450980392156858) & 0.9971 \\
+4 & 512 & 0.415903 & -0.36534 & (0.03718199608610551, 0.07240704500978468) & 0.9990 \\
+4 & 728 & 0.416098 & -0.36525 & (0.03988995873452539, 0.07290233837689142) & 0.9994 \\
+8 & 256 & 0.422060 & -0.36676 & (0.0352941176470587, 0.08235294117647052) & 0.9953 \\
+8 & 512 & 0.423304 & -0.36639 & (0.03718199608610551, 0.08414872798434425) & 0.9985 \\
+8 & 728 & 0.423730 & -0.36633 & (0.037138927097661645, 0.08390646492434661) & 0.9992 \\
+\bottomrule
+\end{tabular}
+\label{tab:S21O3}
+\end{table}
+\subsection{Core--wall redistribution under three reconstructions}
+Table~\ref{tab:S21O2} reports the core dissipation fractions for the explicitly stated partition (support with junction disks $r_0=0.0625$ excluded; core defined by wall distance larger than $0.2$), recomputed with the MRT Chapman--Enskog reconstruction ($D_A$), the production finite-difference definition ($D_B$) and the direct nonequilibrium-stress contraction ($D_C$). The fraction increases systematically with the superellipse exponent under all three reconstructions. The three reconstructions share the same velocity fields, so their errors may be correlated.
+
+\subsection{Hydrodynamic structure stability}
+Table~\ref{tab:S21O3} reports the kinetic energy and the minimum streamfunction (column-integrated from the lower boundary) across resolutions. Both observables are stable to about $0.1\%$ for each geometry, while vorticity extrema at the singular corners grow with resolution and are not used as converged observables. The flow structures underlying the physical interpretation are therefore independent of the unresolved energy-budget discrepancy at the junctions.
+
+\section*{Data availability}
+The post-processed data, analysis scripts, regenerated figures, result tables,
 the final supplementary document and a description of the directory structure
 are publicly available at
 \url{https://github.com/Ahmedalgeria778/PH13_revision_data}. The repository
 does not contain the manuscript source or the raw simulation fields. It is
 distributed under the MIT License; see the \texttt{LICENSE} and \texttt{README.md}
 files in the repository.
-\color{black}
-\end{document}
-\color{revblue}
 
+\end{document}
 \color{black}
+
