@@ -137,7 +137,7 @@ $C_\nu$, $C_e$ & shear stress factor $1-1/(2\tau)$; trace-mode factor $C_e=0.3$ 
 $D_A$, $D_B$, $D_C$ & dissipation reconstructions: MRT Chapman--Enskog, production finite differences, direct stress contraction \\
 $D_{\mathrm{prod}}$ & production dissipation definition \\
 $D_{r_0}$, $D_{r_0=0.5,\infty}$ & junction-excised dissipation; Richardson-limit estimate at $r_0=0.5$ \\
-$D_{\mathrm{excl,16h}}$ & dissipation excluding a $16h$ junction neighbourhood \\
+$D_{\mathrm{excl,16h}}$ & dissipation excluding a $16h$ junction neighborhood \\
 $D_{\infty}^{\mathrm{Rich}}$ & Richardson-extrapolated dissipation limit \\
 $d_{\mathrm{core}}$, $d_{\mathrm{total}}$ & $D_{\mathrm{core}}/A_{\mathrm{core}}$ and $D_{\mathrm{total}}/A_{\mathrm{total}}$ (support-specific densities, Sec.~S6) \\
 $A_{\mathrm{core}}$, $A_{\mathrm{wall}}$, $A_{\mathrm{total}}$ & core, wall-band and total support areas with $A_{\mathrm{total}}=A_{\mathrm{core}}+A_{\mathrm{wall}}$ \\
@@ -545,7 +545,7 @@ To quantify this directly, we recompute $E_{\nabla u}(r_c)=\|\nabla u_{\rm LBM}-
 \caption{Spatial breakdown of the FEM/LBM velocity-gradient discrepancy at $n=8$ (FEM levels $n_{\rm refs}=4,5,6$). (a) RMS gradient error versus distance to the wall; (b) share of the squared gradient error within $\delta=0.1$ of the wall; (c) pointwise $|\Delta\nabla u|$ map at the finest mesh; (d) $E_{\nabla u}$ recomputed after excluding disks of radius $r_c$ around the two moving/fixed-wall junctions $(\pm1,0)$. The error is concentrated in the wall band and, within it, in the immediate junction neighborhood; removing that neighborhood lowers the finest-mesh value from 15.11\% to 4.31\% at $r_c=0.1$.}
 \label{fig:gradspatial_c}
 \end{figure}
-\noindent{\small\textit{Alt text:} Four-panel figure of the spatial distribution of the n=8 FEM/LBM gradient error: RMS error versus wall distance, near-wall share of the squared error, a pointwise error map, and the gradient error recomputed after removing junction disks of increasing radius. The last panel shows the error falling from 15.11\% to 4.31\% when junction neighbourhoods within 0.1 are excluded.}\par
+\noindent{\small\textit{Alt text:} Four-panel figure of the spatial distribution of the n=8 FEM/LBM gradient error: RMS error versus wall distance, near-wall share of the squared error, a pointwise error map, and the gradient error recomputed after removing junction disks of increasing radius. The last panel shows the error falling from 15.11\% to 4.31\% when junction neighborhoods within 0.1 are excluded.}\par
 
 Limitations. (i) Three grids estimate an order but do not certify asymptoticity; the reported GCI provides an estimate of discretization uncertainty. (ii) Where the sequence is non-monotone, the increments do not decay, or the observed order falls outside $[0.3,6]$, the GCI is withheld. (iii) The wall-band split uses a fixed physical $\delta=0.1$ and is applied identically on every mesh. (iv) $\varepsilon_D$ is a support-matched cross-method mismatch and is never presented as a FEM self-convergence error.
 
@@ -1477,7 +1477,7 @@ Sec.~\ref{sec:lidlaw}.
 
 The minimum estimator is the sampled argmin followed by an ordinary-least-squares
 quadratic on either the argmin and one neighbor on each side (three points) or
-two neighbours on each side (five points). Non-finite values are excluded
+two neighbors on each side (five points). Non-finite values are excluded
 before fitting; a vertex is accepted only if $a>0$ and it lies inside the
 support. The $D/A_{\rm mask}$ denominator is $A_{\rm mask}$, the exact support
 of the quadrature.
@@ -2230,21 +2230,21 @@ $p^*=(\rho-1)/(3U^2)$, and a constant offset is removed in the local balances of
 not distinguish a mass drift from the gauge inherited from the seed checkpoint, which these records
 alone do not separate.
 
-\subsection{Bouzidi second-neighbour treatment}
+\subsection{Bouzidi second-neighbor treatment}
 
 For links with $q_f<1/2$, the implementation uses a second fluid neighbour when available and falls back to
-the local post-collision population otherwise (lines 106--114 of the solver). All $545$ second-neighbour
+the local post-collision population otherwise (lines 106--114 of the solver). All $545$ second-neighbor
 nodes of the moving-lid links in the $(n=2,N=256)$ case are fluid, so the fallback branch is never
 activated. A direct replay of the population reconstruction reproduces the stored incoming populations to a
 maximum absolute difference of approximately $1.4\times10^{-17}$, and the linkwise contributions sum to the
-reported M1 power. The solid-second-neighbour fallback is therefore not a cause of the endpoint residual in
+reported M1 power. The solid-second-neighbor fallback is therefore not a cause of the endpoint residual in
 this case. This does not exclude other boundary-treatment sensitivities, including intersection accuracy,
 the position at which the wall velocity is evaluated, or the time level of the populations.
 
 \subsection{Sensitivity to the Bouzidi intersection parameter}
 
 The analytical derivative of the reconstructed M1 power with respect to $q_f$ was evaluated link by link and
-checked against centred finite differences (maximum relative discrepancy $8.4\times10^{-8}$). For
+checked against centered finite differences (maximum relative discrepancy $8.4\times10^{-8}$). For
 $n=2$, $N=256$, the summed derivative is $\mathrm{d}P_{\mathrm{M1}}/\mathrm{d}q_f=3.506\times10^{-3}$, with
 regional contributions of approximately $1.080\times10^{-3}$ (central), $4.73\times10^{-4}$ (intermediate)
 and $1.954\times10^{-3}$ (endpoints). A hypothetical systematic shift $\Delta q_f=0.01$ would change the net
@@ -2266,7 +2266,7 @@ contribution, and they are not interpreted as such.
 \subsection{Local control-volume energy balance}
 
 The local balance was examined in central, intermediate and endpoint regions for control-volume depths of
-$1h$, $2h$, $4h$ and $8h$, with centred face interpolation for the convective flux and the mean pressure
+$1h$, $2h$, $4h$ and $8h$, with centered face interpolation for the convective flux and the mean pressure
 removed. All residuals quoted in this section are the demeaned (gauge-consistent) ones: a constant
 pressure offset is removed from both the pressure flux and the dilatation term, and changing the
 density reference then moves the endpoint residual by only about $3\%$. With this form, the central and intermediate
@@ -2369,7 +2369,7 @@ Table~\ref{tab:S22a} gives the fraction of the masked dissipation contained in d
 
 \centering\small
 
-\caption{Junction-disk dissipation fractions at $Re=1000$ (production finite-difference definition on the gradient-valid mask). Disks of radius $0.05L_c$ and $0.15L_c$ are centred on the two moving/stationary junctions.}
+\caption{Junction-disk dissipation fractions at $Re=1000$ (production finite-difference definition on the gradient-valid mask). Disks of radius $0.05L_c$ and $0.15L_c$ are centered on the two moving/stationary junctions.}
 
 \begin{tabular}{@{}lcccc@{}}
 
