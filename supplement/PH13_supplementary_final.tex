@@ -1998,12 +1998,7 @@ gradients on a fixed physical support. This check does not demonstrate convergen
 The threshold $R_u<10^{-8}$ is an operational tolerance adopted for this study, not a universal definition of exact temporal convergence. Passing the ten-window audit establishes acceptance under the present numerical protocol, together with the monitored residual history and the observable-stability checks. The historical production diagnostic $\mathrm{d}u_{\max}$ (scalar, streamwise) and the normalized fieldwise residual $R_u$ are distinct quantities: $\mathrm{d}u_{\max}$ was the stopping test of the original production runs, whereas $R_u$ is the criterion of the ten-window audit used for the B-diffusive fields. The two families of fields therefore do not share an identical acceptance protocol, and this is stated where each result is reported.
 
 
-The two Campaign-B fields at $Re=1000$ and $N=728$ ($n=2$ and $n=8$) were
-continued from their archived states ($3\,766\,800$ and $3\,142\,700$
-iterations, respectively) for up to $150\,000$ additional steps. No
-iteration cap was applied: each continuation stopped only when the ten-window
-criterion was met, and the recorded stopping reason is
-\texttt{threshold\_streak\_reached} in both cases. The parent fields and
+The two Campaign-B fields at $Re=1000$ and $N=728$ ($n=2$ and $n=8$) were continued from their archived states ($3\,766\,800$ and $3\,142\,700$ iterations, respectively) for a fixed additional $150\,000$ steps each ($3\,916\,800$ and $3\,292\,700$ total), and audited a posteriori: the trailing passing streaks extend over $1453$ and $1338$ consecutive windows (within the $1500$ windows run), so the ten-window criterion was already satisfied long before the fixed duration elapsed; the recorded stopping reason is \texttt{threshold\_streak\_reached} in both cases. The parent fields and
 their negative audit are preserved unchanged; the continuations carry
 separate identifiers (\texttt{\_ext1}), and only these continuation fields
 are considered here.
@@ -2277,7 +2272,7 @@ only partially, to $1.24\times10^{-2}$ at a depth of $8h$, the value quoted as `
 elsewhere in this supplement. An upwind convective flux changes the local residuals and is not used for
 the quoted values.
 
-Over the full domain, the reconstructed lid power and the reconstructed viscous contributions (shear, bulk and pressure-dilatation terms included, Sec.~S20.7 conventions) differ by relative reconstruction discrepancies of $20.96\%$, $23.47\%$ and $22.97\%$ for $n=2$, $4$ and $8$, respectively, at $Re=1000$, $N=256$. These discrepancies are reported as differences between finite-resolution reconstructions, not as unaccounted physical energy losses: the momentum-exchange power and the Chapman--Enskog dissipation reconstruction are distinct diagnostics, and their equality is not an algebraic identity of the discrete scheme. Their association with the discontinuous lid-velocity transition is supported by the regularized-lid control tests summarized in the response to the referee.
+Over the full domain, the reconstructed lid power and the reconstructed viscous contributions (shear, bulk and pressure-dilatation terms included, Sec.~S20.7 conventions) differ by relative reconstruction discrepancies of $20.96\%$, $23.47\%$ and $22.97\%$ for $n=2$, $4$ and $8$, respectively, at $Re=1000$, $N=256$. These discrepancies are reported as differences between finite-resolution reconstructions, not as unaccounted physical energy losses: the momentum-exchange power and the Chapman--Enskog dissipation reconstruction are distinct diagnostics, and their equality is not an algebraic identity of the discrete scheme. Their association with the discontinuous lid-velocity transition is supported by the regularized-lid control tests of Sec.~S23.
 
 The endpoint residual coincides with the region in which the moving lid meets the stationary sidewalls and
 with the enhancement of the non-hydrodynamic MRT moments. This is consistent with a corner singularity
