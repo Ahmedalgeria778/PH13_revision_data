@@ -3,6 +3,7 @@
 \usepackage{longtable}
 \usepackage{longtable}
 \usepackage{longtable}
+\usepackage{longtable}
 \usepackage{xcolor}
 \definecolor{revblue}{HTML}{003366}
 \definecolor{revred}{HTML}{B00020}
@@ -705,7 +706,7 @@ at $Re=100$ to $+0.709$ at $Re=1000$; its Spearman coefficient at $Re=1000$ is
 $+0.115$. The sharp-set fraction is negatively correlated at $Re=500$ and
 $Re=1000$ ($-0.068$ and $-0.238$). Figure~\ref{fig:curvature} shows that the maximum and root-mean-square (RMS) window curvatures vary
 non-monotonically with $n$; wall curvature alone does not locate the
-$D/A_{\rm mask}$ minimum. The dissipation-weighted curvature is a separate measure reported in Supplementary Sec.~S5 and Table~S13.
+$D/A_{\rm mask}$ minimum. The dissipation-weighted curvature is a separate measure reported in Supplementary Sec.~S5 and Tables~S16--S17.
 
 \begin{figure}[H]
 \centering
@@ -724,10 +725,10 @@ the moving wall; the in-panel label is rounded to two significant figures.}
 interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at
 $Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for
 $Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are
-reported separately in Supplementary Sec.~S5 and Table~S13.}
+reported separately in Supplementary Sec.~S5 and Tables~S16--S17.}
 \label{fig:curvature}
 \color{black}\end{figure}
-\color{revblue}\noindent{\small\textit{Alt text:} Window curvature from the final periodic arclength interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at $Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for $Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are reported separately in Supplementary Sec.~S5 and Table~S13.}\par
+\color{revblue}\noindent{\small\textit{Alt text:} Window curvature from the final periodic arclength interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at $Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for $Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are reported separately in Supplementary Sec.~S5 and Tables~S16--S17.}\par
 \color{black}
 
 \color{revblue}\section{Resolution, fit windows and finite-element validation}
@@ -738,8 +739,7 @@ The minima in Table~\ref{tab:minima} are discrete values, not continuous optima.
 three points (the grid minimum and one neighboring point on each side) or five
 points (two neighbours on each side), excluding non-finite entries. The fitted
 vertex is accepted only if the parabola is convex and the vertex lies inside
-the fitted support; otherwise the grid minimum is retained and flagged. The
-supports, exclusions and estimator are reported in Supplementary Sec.~S12.
+the fitted support; otherwise the grid minimum is retained and flagged. The supports, exclusions and estimator are reported in Supplementary Sec.~S12, i.e. the descriptive log-fits of Table~S21 and the bracketed crossings of Table~S24.
 \color{black}
 \color{revred}The same interaction appears in the rotational content of the flow, which was
 not used to define the criterion. The sampled minimum of the volume-integrated
@@ -848,7 +848,7 @@ both the junction discussion and these FEM solves.
 \noindent{\small\textit{Alt text:} The two tangential-lid junctions. The FEM Dirichlet assignment uses $y>0$ without interpolation; at the right junction $y=0$ is fixed, while the mapped left-junction coordinate has $y=+1.22\times10^{-16}$ and is assigned to the moving wall; the in-panel label is rounded to two significant figures.}\par
 
 
-Figure~\ref{fig:fem} and Supplementary Table~S30 keep the separate gradient test.
+Figure~\ref{fig:fem} and Supplementary Table~S32 keep the separate gradient test.
 In that table $D_4,D_5,D_6$ denote dissipation at FEM mesh levels
 $n_{\rm ref}=4,5,6$ (not geometric exponents): $1\,024$, $4\,096$ and
 $16\,384$ triangles, with $4\,771$, $18\,755$ and $74\,371$ velocity-plus-pressure
@@ -860,7 +860,7 @@ of two gradient reconstructions on the same lattice, not an LBM/FEM validation.
 The Picard iteration uses a relative $L_2$ velocity tolerance of $10^{-9}$;
 all 36 solves converged in 14--34 iterations.
 
-The directly integrated values are collected in Supplementary Table~S30.
+The directly integrated values are collected in Supplementary Table~S32.
 
 \begin{figure}[H]
 \centering
@@ -948,8 +948,7 @@ neither removes the resolution dependence of the absolute levels.
 \color{black}
 \color{revblue}The analysis is limited to steady two-dimensional Newtonian flow, unit aspect
 ratio and $Re\le1000$; geometry and wall kinematics are coupled in this family.
-The completed projected-lid control (Supplementary Sec.~S15,
-Table~S26 and Fig.~S16) compares the reference tangential law with the
+The completed projected-lid control (Supplementary Sec.~S15, Table~S28 and Fig.~S16) compares the reference tangential law with the
 impermeable horizontal projection on $13$ matched design fields: $n=1.5,2,4,8$
 at $Re=100$ and $1000$ on $N=128$, plus $n=4$ at $Re=100$ and all four exponents
 at $Re=1000$ on $N=256$. It lowers raw $D/A_{\rm mask}$ at every design considered
