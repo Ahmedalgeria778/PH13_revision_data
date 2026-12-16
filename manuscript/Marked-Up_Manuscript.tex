@@ -6,6 +6,7 @@
 \usepackage{longtable}
 \usepackage{longtable}
 \usepackage{longtable}
+\usepackage{longtable}
 \usepackage{xcolor}
 \definecolor{revblue}{HTML}{003366}
 \definecolor{revred}{HTML}{B00020}
@@ -63,7 +64,7 @@ physics-informed operator evaluated on $n=5$--$8$ retains
 $R^2=0.9754\pm0.0014$ and, with an extended physics-collocation pool, lowers the
 divergence residual by an order of magnitude, but recovers the integrated
 dissipation only to within $30$--$50\,\%$.
-\color{black}\color{revblue}How is viscous dissipation redistributed when a circular lid-driven cavity is deformed toward a square? We study the superelliptic family $|x|^n+|y|^n<1$ ($n=1.25$--$8$, $Re\le1000$) with multiple-relaxation-time lattice Boltzmann (LBM) simulations ($N=128$--$512$), Taylor--Hood finite-element (FEM) calculations, and a projected-lid control. On a common gradient-valid support, dissipation splits additively into wall-band and core parts. The wall contribution generally decreases with $n$ to a shallow minimum/plateau depending on band thickness, whereas the core increases beyond $n\approx2$. At $Re=1000$, $N=256$, the core accounts for $88\%$ of the increase in $D/A_{\mathrm{mask}}$ between $n=4$ and $n=8$ ($74\%$ at $N=128$), where $A_{\mathrm{mask}}$ is the gradient-valid area; $D/A_{\mathrm{mask}}$ has a shallow low-loss band near $n\approx3$--$4$ and $D$ is smallest near $n\approx2.5$--$3$, neither a resolved optimum. On matched supports, LBM and FEM dissipations differ by $0.06$--$6.52\%$. Absolute dissipation is not grid-converged on the full support: excluding disks of radius $0.5$ at the junctions reduces the median $N=128\to256$ change from $21\%$ to $9\%$ (production), and on the diffusive sequence from $16.5\%$/$6.0\%$ ($256\to512$/$512\to728$) to $5.1\%$/$1.6\%$. Replacing the tangential lid by its projection shifts the sampled minimum from $n=4$ to $n=2$. The geometric contrasts and core--wall redistribution persist under junction exclusion and across reconstructions, so the reorganization conclusions do not rest on unresolved junction contributions.
+\color{black}\color{revblue}How is viscous dissipation redistributed when a circular lid-driven cavity is deformed toward a square? We study the superelliptic family $|x|^n+|y|^n<1$ ($n=1.25$--$8$, $Re\le1000$) with multiple-relaxation-time lattice Boltzmann (LBM) simulations ($N=128$--$512$), Taylor--Hood finite-element (FEM) calculations, and a projected-lid control. On a common gradient-valid support, dissipation splits additively into wall-band and core parts. The wall contribution generally decreases with $n$ to a shallow minimum/plateau depending on band thickness, whereas the core increases beyond $n\approx2$. At $Re=1000$, $N=256$, the core accounts for $88\%$ of the increase in $D/A_{\mathrm{mask}}$ between $n=4$ and $n=8$ ($74\%$ at $N=128$), where $A_{\mathrm{mask}}$ is the gradient-valid area; $D/A_{\mathrm{mask}}$ has a shallow low-loss band near $n\approx3$--$4$ and $D$ is smallest near $n\approx2.5$--$3$, neither a resolved optimum. On matched supports, LBM and FEM dissipations differ by $0.06$--$6.52\%$ over the full comparison set ($2.6$--$3.9\%$ for the production tangential lid at $Re=1000$; Supplementary Table~S18). Absolute dissipation is not grid-converged on the full support: excluding disks of radius $0.5$ at the junctions reduces the median $N=128\to256$ change from $21\%$ to $9\%$ (production), and on the diffusive sequence from $16.5\%$/$6.0\%$ ($256\to512$/$512\to728$) to $5.1\%$/$1.6\%$ (Supplementary Table~S35). Replacing the tangential lid by its projection shifts the sampled minimum from $n=4$ to $n=2$. The geometric contrasts and core--wall redistribution persist under junction exclusion and across reconstructions, so the reorganization conclusions do not rest on unresolved junction contributions.
 \color{black}\end{abstract}
 
 \color{revred}
@@ -495,10 +496,7 @@ The same denominator is used in all three terms. The identity holds to
 machine precision in all $506$ wall/core rows (maximum residual
 $2.78\times10^{-17}$). Figure~\ref{fig:budget} and Table~\ref{tab:budget} show
 that the wall term falls strongly with $n$ and has a shallow
-band-thickness-dependent minimum, whereas the core term increases beyond
-$n\approx2$. In the detailed $Re=1000$, $N=256$, $\delta=0.05L_c$ case,
-$87.8\%$ of the increase from $n=4$ to $n=8$ is accounted for by the core term
-($0.000353$ of $0.000403$ from unrounded values). Wherever both $n=4$ and $n=8$ are available in the
+band-thickness-dependent minimum, whereas the core term increases beyond $n\approx2$. In the detailed $Re=1000$, $N=256$, $\delta=0.05L_c$ case (distance-transform partition of Supplementary Table~S16), $87.8\%$ of the increase from $n=4$ to $n=8$ is accounted for by the core term ($0.000353$ of $0.000403$ from unrounded values); with the exact wall distance of Table~S36 the same increment is carried more than entirely by the core, so the quoted share is tied to the declared partition. Wherever both $n=4$ and $n=8$ are available in the
 $506$-row dataset, the core share of the increase lies between $61.5\%$ and
 $99.8\%$; this share depends on $Re$, resolution and band thickness, and no
 universal causal claim is made. At $Re=100$, $N=256$, $n=8$ is absent, so this
@@ -683,7 +681,7 @@ asymptotic logarithmic law.}
 The wall power was also evaluated by an independent stress reconstruction (M2) from the non-equilibrium MRT moments and compared with the momentum-exchange estimate (M1) on common central portions of the lid. At $N=728$ the two estimates agree within about $1.2\%$ there, and within a few percent at $N=256$ and $512$; over the full lid M2 recovers only $72$--$84\%$ of M1, because the endpoint contributions are not resolved by the stress extrapolation. The comparison is therefore a spatially restricted cross-check, not a validation of the total wall power (Supplementary Sec.~S20).
 
 \paragraph{Energy-budget verification and junction-related limitations.}
-The lid-power estimates reported in the Supplementary Material are reproducible and agree within $0.4$--$0.9\%$ under the specified reconstruction and support conventions. The sub-percent agreement reported for the junction-excised domain ($0.28$--$0.78\%$) is likewise retained as a comparison over that restricted domain. However, agreement between estimators over an excised support does not, by itself, establish global energy closure, because the excluded junction regions introduce artificial interfaces and contain contributions that are not reliably quantified by the present reconstruction.
+The lid-power estimates reported for the canonical square cavity in the Supplementary Material (Table~S46) are reproducible and agree within $0.4$--$0.9\%$ under the specified reconstruction and support conventions; these are canonical-cavity comparisons, not superelliptic-family results. The sub-percent agreement reported for the junction-excised domain ($0.28$--$0.78\%$) is likewise retained as a comparison over that restricted domain. However, agreement between estimators over an excised support does not, by itself, establish global energy closure, because the excluded junction regions introduce artificial interfaces and contain contributions that are not reliably quantified by the present reconstruction.
 
 To further assess this limitation, we compared the complete-domain wall power with the reconstructed shear and bulk viscous contributions, including the pressure--dilatation term. At $Re=1000$ and $N=256$, the resulting relative power--dissipation reconstruction discrepancies are $20.96\%$, $23.47\%$, and $22.97\%$ for $n=2$, $4$, and $8$, respectively. These differences are reported as discrepancies between finite-resolution estimators and are not interpreted as unaccounted physical energy losses or violations of an exact discrete conservation law. The local control-volume analysis shows agreement within approximately $1\%$ in the central and intermediate regions, whereas a persistent residual remains near the lid endpoints. Accordingly, global energy closure is not claimed.
 
@@ -1064,8 +1062,7 @@ budget, or a causal separation of geometry and forcing.
 \color{black}\section*{Supplementary Material}
 \color{revblue}\label{sec:supplementary}
 The supplementary material is supplied as a single PDF document and is uploaded
-separately as ``Supplementary Online Material''. It is organized into twenty-one
-numbered sections (S1--S21) and contains: reference-solver verification and
+separately as ``Supplementary Online Material''. It is organized into twenty-four numbered sections (S1--S24) and contains: reference-solver verification and
 dataset consistency checks; definitions of the physical observables and the
 reference-field atlas; the wall-curvature measure; the additive wall/core
 dissipation budget; common-support LBM/FEM dissipation; the finite-element
@@ -1073,7 +1070,7 @@ mesh, iteration and junction budget; the energy identity, pressure convention
 and field-data check; moving-wall geometry and lid-power assessment;
 campaign inventories and matched-grid counts; fit-window and crossing tests; the
 corner-eddy study and vortex maps; the targeted projected-lid control; the detailed tables moved from the main article; a production-family diffusive-scaling check on a fixed physical wall support; temporal-convergence certificates for the $N=728$ continuations; and the certified B-diffusive spatial triplets, including the $n=4$, $N=728$ field accepted under the separate a posteriori assessment; the independent wall-power reconstruction and local energy-budget diagnostics (S20); and the robustness of the principal physical results to junction exclusion (S21).
-The supplement (Secs.~S1--S21) contains the solver verification, the data tables, the junction and resolution tests, the projected-lid and diffusive-scaling controls, the wall-power and local energy-budget diagnostics (S20), and the junction-exclusion robustness analysis (S21).
+The supplement (Secs.~S1--S24) contains the solver verification, the data tables, the junction and resolution tests, the projected-lid and diffusive-scaling controls, the wall-power and local energy-budget diagnostics (S20), the junction-exclusion robustness analysis (S21), the junction-disk fractions (S22), the regularized-lid controls (S23) and the original estimator comparisons (S24).
 \color{black}
 \section*{Acknowledgments}
 \color{revred}\addcontentsline{toc}{section}{Acknowledgments}
