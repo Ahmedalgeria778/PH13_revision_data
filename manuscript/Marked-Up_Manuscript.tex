@@ -2,6 +2,7 @@
 \usepackage{longtable}
 \usepackage{longtable}
 \usepackage{longtable}
+\usepackage{longtable}
 \usepackage{xcolor}
 \definecolor{revblue}{HTML}{003366}
 \definecolor{revred}{HTML}{B00020}
@@ -59,31 +60,7 @@ physics-informed operator evaluated on $n=5$--$8$ retains
 $R^2=0.9754\pm0.0014$ and, with an extended physics-collocation pool, lowers the
 divergence residual by an order of magnitude, but recovers the integrated
 dissipation only to within $30$--$50\,\%$.
-\color{black}\color{revblue}How is viscous dissipation redistributed when a circular lid-driven cavity is
-deformed toward a square? We study the superelliptic family
-$|x|^n+|y|^n<1$, with $n=1.25$--$8$ and Reynolds numbers up to $1000$, using
-multiple-relaxation-time lattice Boltzmann (LBM) simulations at resolutions
-$N=128$--$512$, Taylor--Hood finite-element (FEM) calculations, and a control
-with a projected lid. On a common gradient-valid support, the dissipation
-splits additively into a wall-band and a core contribution. The wall-band
-contribution generally decreases with $n$ before reaching a shallow minimum or plateau whose
-location depends on the selected band thickness, whereas the core contribution
-increases beyond $n\approx2$. At $Re=1000$ and
-$N=256$, the core accounts for $88\%$ of the increase in the area-normalized
-dissipation $D/A_{\mathrm{mask}}$ between $n=4$ and $n=8$ ($74\%$ at $N=128$),
-where $A_{\mathrm{mask}}$ is the gradient-valid integration area. $D/A_{\mathrm{mask}}$ has a shallow low-loss band near
-$n\approx3$--$4$, whereas $D$ is smallest near
-$n\approx2.5$--$3$; neither is a resolved optimum. On matched supports, LBM
-and FEM dissipations differ by $0.06$--$6.52\%$. Absolute dissipation is not
-grid-converged on the full support: excluding disks of radius $0.5$ around
-the two moving/stationary junctions reduces the median change between
-$N=128$ and $N=256$ from $21\%$ to $9\%$ on the production dataset, and on
-the diffusive sequence ($n=2,4,8$) the median changes fall from $16.5\%$
-($N=256\to512$) and $6.0\%$ ($N=512\to728$) on the full support to $5.1\%$
-and $1.6\%$ under the same exclusion. Replacing the tangential
-lid by its projection shifts the sampled minimum from $n=4$ to
-$n=2$, so the minimum depends on the forcing law. We describe how
-dissipation is redistributed, not a converged optimum.
+\color{black}\color{revblue}How is viscous dissipation redistributed when a circular lid-driven cavity is deformed toward a square? We study the superelliptic family $|x|^n+|y|^n<1$ ($n=1.25$--$8$, $Re\le1000$) with multiple-relaxation-time lattice Boltzmann (LBM) simulations ($N=128$--$512$), Taylor--Hood finite-element (FEM) calculations, and a projected-lid control. On a common gradient-valid support, dissipation splits additively into wall-band and core parts. The wall contribution generally decreases with $n$ to a shallow minimum/plateau depending on band thickness, whereas the core increases beyond $n\approx2$. At $Re=1000$, $N=256$, the core accounts for $88\%$ of the increase in $D/A_{\mathrm{mask}}$ between $n=4$ and $n=8$ ($74\%$ at $N=128$), where $A_{\mathrm{mask}}$ is the gradient-valid area; $D/A_{\mathrm{mask}}$ has a shallow low-loss band near $n\approx3$--$4$ and $D$ is smallest near $n\approx2.5$--$3$, neither a resolved optimum. On matched supports, LBM and FEM dissipations differ by $0.06$--$6.52\%$. Absolute dissipation is not grid-converged on the full support: excluding disks of radius $0.5$ at the junctions reduces the median $N=128\to256$ change from $21\%$ to $9\%$ (production), and on the diffusive sequence from $16.5\%$/$6.0\%$ ($256\to512$/$512\to728$) to $5.1\%$/$1.6\%$. Replacing the tangential lid by its projection shifts the sampled minimum from $n=4$ to $n=2$. The geometric contrasts and core--wall redistribution persist under junction exclusion and across reconstructions, so the reorganization conclusions do not rest on unresolved junction contributions.
 \color{black}\end{abstract}
 
 \color{revred}
