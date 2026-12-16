@@ -5,6 +5,7 @@
 \usepackage{longtable}
 \usepackage{longtable}
 \usepackage{longtable}
+\usepackage{longtable}
 \usepackage{xcolor}
 \definecolor{revblue}{HTML}{003366}
 \definecolor{revred}{HTML}{B00020}
@@ -461,7 +462,7 @@ dissipation amplitudes.}
 \noindent{\small\textit{Alt text:} Integrated kinetic energy on the exponent grid. The saturation at high $n$ does not by itself determine the location of the dissipation minimum. Supplementary Fig.~S4 shows the LBM--P2/P1 comparison for the circle at $Re=100$, $N=32$--$96$, and Fig.~S17 shows wall-band tests that remain resolution-sensitive. They support only the stated velocity-agreement test and ordering, not grid-converged dissipation amplitudes.}\par
 
 
-Supplementary Table~S27 lists the two supports. With $A_{\rm fluid}$
+Supplementary Table~S29 lists the two supports. With $A_{\rm fluid}$
 the discrete fluid area and $A(n)$ the exact geometric area, the two
 normalizations differ by at most $0.948\%$ over this grid because the staircase
 area error is small, but they differ. The integrated kinetic
@@ -579,21 +580,18 @@ logarithmically, so no finite Richardson limit is expected at $r_0=0$. By
 contrast, for $r_0=0.5$ the increments between successive refinements decrease
 monotonically, with observed orders $0.71$ and $0.79$ that are not asymptotic
 (Richardson limit $\simeq0.0244$, with the $N=512$ value about $8.5\%$ below it;
-Supplementary Tables~S31--S32). For $n=4$, $Re=1000$, the observed order is
-about $1.0$ (Supplementary Sec.~S17). These orders and limits are
+Supplementary Tables~S33--S34). For $n=4$, $Re=1000$, the observed order is about $1.0$ (Supplementary Sec.~S17). These orders and limits are
 case-dependent estimates on archived grids, not continuum certifications. The
 apparent order near unity on the excised support $M_{r_0}$ is compatible with a
 first-order truncation error from the gradient-valid mask, whose distance to the
 wall scales with $h$; on the fixed physical core support the mean density changes
-by only $0.87\%$ and then $0.23\%$ ($n=4$), against $16.7\%$ and $6.2\%$ for
-$d_{\rm mask}$ (Supplementary Table~S36). To
+by only $0.87\%$ and then $0.23\%$ ($n=4$), against $16.7\%$ and $6.2\%$ for $d_{\rm mask}$ (Supplementary Table~S38). To
 test whether the remaining drift is a lattice-Mach effect, we reran $n=4$,
 $Re=1000$ on $N=128$--$512$ with $U_{\mathrm{lid}}(N)=0.05\times128/N$
 ($\tau\simeq0.519$). At $r_0=0.5$ the diffusively scaled values agree with the
 production values to within $5.3\times10^{-6}$ on $N=128$--$512$
 ($D=0.015117$, $0.017176$, $0.017859$ and $0.018179$), so lowering the Mach
-number does not remove the drift; it changes only the full-mask level ($r_0=0$), by
-$1.7$--$2.3\%$ for $N\ge256$ (Supplementary Table~S33). No Mach/acoustic
+number does not remove the drift; it changes only the full-mask level ($r_0=0$), by $1.7$--$2.3\%$ for $N\ge256$ (Supplementary Table~S35). No Mach/acoustic
 explanation is established.
 
 \begin{table}[H]
@@ -602,7 +600,7 @@ explanation is established.
 at $n=4$, $Re=1000$. $D_{\rm diff}(r_0=0.5)$ uses the junction-excised mask at
 physical radius $r_0=0.5$; $D_{\rm core}(\delta)$ uses the support at physical
 wall distance $\delta$, with $\delta=0.05L_c$ and $0.10L_c$. The $N=128$ field is
-reused from production. Values correspond to Supplementary Table~S34.}
+reused from production. Values correspond to Supplementary Table~S36.}
 \tabbox{\begin{tabular}{@{}lccc@{}}
 \toprule
 $N$ & $D_{\rm diff}(r_0=0.5)$ & $D_{\rm core}(0.05L_c)$ & $D_{\rm core}(0.10L_c)$ \\
@@ -616,15 +614,14 @@ $N$ & $D_{\rm diff}(r_0=0.5)$ & $D_{\rm core}(0.05L_c)$ & $D_{\rm core}(0.10L_c)
 \color{revblue}\end{tabular}}
 \label{tab:fixedwall}
 \color{black}\end{table}
-\color{revblue}\noindent{\small\textit{Alt text:} Fixed-physical-wall-support check for the diffusive-scaling control at $n=4$, $Re=1000$. $D_{\rm diff}(r_0=0.5)$ uses the junction-excised mask at physical radius $r_0=0.5$; $D_{\rm core}(\delta)$ uses the support at physical wall distance $\delta$, with $\delta=0.05L_c$ and $0.10L_c$. The $N=128$ field is reused from production. Values correspond to Supplementary Table~S34.}\par
+\color{revblue}\noindent{\small\textit{Alt text:} Fixed-physical-wall-support check for the diffusive-scaling control at $n=4$, $Re=1000$. $D_{\rm diff}(r_0=0.5)$ uses the junction-excised mask at physical radius $r_0=0.5$; $D_{\rm core}(\delta)$ uses the support at physical wall distance $\delta$, with $\delta=0.05L_c$ and $0.10L_c$. The $N=128$ field is reused from production. Values correspond to Supplementary Table~S36.}\par
 \color{black}
 \color{revblue}Table~\ref{tab:fixedwall} compares the excised and core supports. Relative
 to the $N=512$ value, the $N=128$ excised dissipation is $16.9\%$ lower, whereas
 the corresponding core values are only $2.8\%$ and $6.7\%$ higher at
 $\delta=0.05L_c$ and $0.10L_c$. The retained near-wall support after junction
 excision carries most of the remaining refinement sensitivity, while
-gradients on the fixed physical core support vary much less. This comparison quantifies spatial sensitivity but does not establish continuum convergence (Supplementary
-Sec.~S17 and Table~S34).
+gradients on the fixed physical core support vary much less. This comparison quantifies spatial sensitivity but does not establish continuum convergence (Supplementary Sec.~S17 and Table~S36).
 
 \begin{figure}[H]
 \color{black}\centering
@@ -707,7 +704,7 @@ at $Re=100$ to $+0.709$ at $Re=1000$; its Spearman coefficient at $Re=1000$ is
 $+0.115$. The sharp-set fraction is negatively correlated at $Re=500$ and
 $Re=1000$ ($-0.068$ and $-0.238$). Figure~\ref{fig:curvature} shows that the maximum and root-mean-square (RMS) window curvatures vary
 non-monotonically with $n$; wall curvature alone does not locate the
-$D/A_{\rm mask}$ minimum. The dissipation-weighted curvature is a separate measure reported in Supplementary Sec.~S5 and Tables~S16--S17.
+$D/A_{\rm mask}$ minimum. The dissipation-weighted curvature is a separate measure reported in Supplementary Sec.~S5 and Table~S15.
 
 \begin{figure}[H]
 \centering
@@ -726,10 +723,10 @@ the moving wall; the in-panel label is rounded to two significant figures.}
 interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at
 $Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for
 $Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are
-reported separately in Supplementary Sec.~S5 and Tables~S16--S17.}
+reported separately in Supplementary Sec.~S5 and Table~S15.}
 \label{fig:curvature}
 \color{black}\end{figure}
-\color{revblue}\noindent{\small\textit{Alt text:} Window curvature from the final periodic arclength interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at $Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for $Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are reported separately in Supplementary Sec.~S5 and Tables~S16--S17.}\par
+\color{revblue}\noindent{\small\textit{Alt text:} Window curvature from the final periodic arclength interpolation. Panel (a) shows the maximum and RMS curvature versus $n$ at $Re=1000$; panel (b) shows RMS curvature against $D/A_{\rm mask}$ for $Re=100,500,1000$. The dissipation-weighted curvature and wall-band share are reported separately in Supplementary Sec.~S5 and Table~S15.}\par
 \color{black}
 
 \color{revblue}\section{Resolution, fit windows and finite-element validation}
@@ -762,7 +759,7 @@ geometric contrast. The
 geometry-dependent part of the reorganization is therefore approximately
 Reynolds-number independent in shape, while the viscous penalty that it
 modulates decreases by a factor of about $4.6$ between $Re=100$ and $Re=1000$ ($\approx Re^{-0.67}$), less steep than $Re^{-1}$.
-\color{black}\color{revblue}Supplementary Table~S22 reports the fit-window sensitivity on matched
+\color{black}\color{revblue}Supplementary Tables~S24 and S30 report the fit-window sensitivity on matched
 fields, including the supports and exclusions; a dash means the vertex was
 rejected.
 \color{black}
@@ -786,15 +783,13 @@ conclusions are confined to the steady laminar window $100\le Re\le1000$; how
 the geometry-dependent reorganization persists once a cavity sheds its steady
 character at higher Reynolds numbers remains an active question
 \cite{Wang2025cavity}.
-\color{black}\color{revblue}Figure~\ref{fig:minima} and Supplementary Table~S22 show that the fitted optimum
-depends on the estimator and on the set of exponents included. On matched grids
+\color{black}\color{revblue}Figure~\ref{fig:minima} and Supplementary Tables~S24 and S30 show that the fitted optimum depends on the estimator and on the set of exponents included. On matched grids
 the five-point fitted integrated minimum is similar ($n^*_D=2.598$, $2.623$ and
 $2.670$ at $N=256$ for $Re=300$, $500$, $1000$), but the corresponding
 $D/A_{\rm mask}$ center moves from $3.521$ to $3.995$ over the same cases and
 absolute $D$ levels change substantially with resolution.
 \color{black}
-\color{revblue}The Reynolds crossings are equally qualified. Supplementary Table~S24 lists
-each bracketed crossing of the ratio between two adjacent exponents, estimated
+\color{revblue}The Reynolds crossings are equally qualified. Supplementary Tables~S26 and S31 list each bracketed crossing of the ratio between two adjacent exponents, estimated
 by linear interpolation of the log-ratio. The $D(2.5)/D(3)$ ratio crosses near
 $Re=893$ on the $N=128$ union grid but stays below unity on the $N=256$,
 $N=384$ and $N=512$ sets. The $D/A_{\rm mask}(3)/D/A_{\rm mask}(4)$
@@ -830,10 +825,7 @@ masked nodes were covered by the mesh. The full-domain value
 $D_{\rm FEM}^{\Omega}=2\nu\int_\Omega S_h:S_h\,dA$ is retained to show the
 effect of the near-wall support excluded by $M$.
 
-The common-support values are given in Supplementary Table~S16 and
-Fig.~S12; they are not repeated in the main article.
-
-Supplementary Table~S16 shows that the apparent LBM/FEM factor of about two is
+The common-support values are given in Supplementary Table~S18 and Fig.~S12; they are not repeated in the main article. Supplementary Table~S18 shows that the apparent LBM/FEM factor of about two is
 mainly a support effect: $D_{\rm FEM}^{\Omega}/D_{\rm FEM}^{M}=1.63$--$2.06$,
 so the layer omitted from $M$ carries about $39$--$52\%$ of the full-domain FEM
 dissipation, whereas the corrected common-support difference is
